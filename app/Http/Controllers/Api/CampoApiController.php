@@ -136,7 +136,7 @@ class CampoApiController extends Controller
     {
         $l = $this->access->entity($r, 'lote', $lote, true);
         $data = $r->validate([
-            'tipo_medicion' => 'required|in:temperatura,humedad_suelo,humedad_ambiente,radiacion_solar',
+            'tipo_medicion' => ['required', 'string', TelemetryRules::typeRule()],
             'valor' => 'required|numeric|between:-999999.99,999999.99', 'unidad' => 'required|string|max:10',
             'fecha_medicion' => 'required|date|before_or_equal:now', 'motivo' => 'required|string|max:1000',
         ]);
@@ -164,7 +164,17 @@ class CampoApiController extends Controller
         $this->access->entity($r, $type, $a->fileable_id);
         abort_unless($a->ruta_archivo, 404);
 
-        return Storage::disk($a->storage_disk)->download($a->ruta_archivo, 'evidencia-'.$a->id.'.'.pathinfo($a->ruta_archivo, PATHINFO_EXTENSION), ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        $disk = Storage::disk($a->storage_disk);
+        abort_unless($disk->exists($a->ruta_archivo), 404);
+        $download = $disk->download($a->ruta_archivo, $a->nombre_original ?? 'evidencia-'.$a->id.'.'.pathinfo($a->ruta_archivo, PATHINFO_EXTENSION), [
+            'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff',
+        ]);
+        DB::table('audit_entries')->insert([
+            'user_id' => $r->user()->id, 'resource_type' => ArchivoMultimedia::class, 'resource_id' => $a->id,
+            'action' => 'downloaded', 'before' => '{}', 'after' => '{}', 'created_at' => now(),
+        ]);
+
+        return $download;
     }
 
     public function dashboard(Request $r): JsonResponse

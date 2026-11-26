@@ -484,11 +484,11 @@
                 <label
                   >¿Qué mediste?<select
                     name="measurement"
-                    [(ngModel)]="readingForm.tipo_medicion"
-                    (ngModelChange)="readingUnit()"
+                    [ngModel]="readingForm.tipo_medicion"
+                    (ngModelChange)="changeReadingType($event)"
                   >
-                    @for (t of measurementTypes; track t) {
-                      <option [value]="t">{{ label(t) }}</option>
+                    @for (t of measurementTypes; track t.value) {
+                      <option [value]="t.value">{{ t.label }}</option>
                     }
                   </select></label
                 ><label
@@ -562,6 +562,15 @@
                   type="file"
                   (change)="chooseFile($event)"
               /></label>
+              @if (file?.type === 'application/pdf') {
+                <label>Tipo documental
+                  <select name="tipo_documental" [(ngModel)]="documentType">
+                    @for (type of documentTypes; track type[0]) {
+                      <option [value]="type[0]">{{ type[1] }}</option>
+                    }
+                  </select>
+                </label>
+              }
               <div class="actions">
                 <button
                   [disabled]="!mediaForm.modelo_id || (!mediaForm.texto.trim() && !file) || busy()"
@@ -616,7 +625,7 @@
             } @else if (previewType().startsWith('video/')) {
               <video [src]="preview()" controls></video>
             } @else {
-              <a [href]="preview()" download>Descargar documento</a>
+              <a [href]="preview()" [download]="previewName()">Descargar documento</a>
             }
           </section>
         }

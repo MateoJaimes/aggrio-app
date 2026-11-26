@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\ProductionRecord;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 /** Validated structured observations; does not diagnose or prescribe products. */
 class PlantHealthRecords
@@ -82,6 +83,10 @@ class PlantHealthRecords
             }
             if ($record->exists && $record->estado === 'aplicado' && $data['estado'] !== 'aplicado') {
                 $invalid('estado', 'Conserva la aplicación realizada; registra una nueva decisión por separado.');
+            }
+            if ($data['estado'] === 'aplicado' && isset($data['carencia_dias'])) {
+                $data['fin_carencia'] = Carbon::parse($data['fecha'], 'America/Bogota')
+                    ->addDays((int) $data['carencia_dias'])->toDateString();
             }
         } elseif (! empty($data['tratamiento_id'])) {
             $treatment = $production->find($request, $data['tratamiento_id']);

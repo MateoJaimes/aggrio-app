@@ -8,6 +8,7 @@ import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/auth/auth.service';
 import { AppSidebar } from '../../shared/app-sidebar';
 import { FarmContext } from '../../shared/farm-context';
+import { DOCUMENT_TYPES } from '../campo/campo-api';
 import { Subscription } from 'rxjs';
 
 interface Field {
@@ -43,6 +44,7 @@ interface Row {
   parametros?: Record<string, any>;
   total?: string;
   tipo_actividad?: string;
+  origen?: string | null;
   costo?: string;
   hectareas?: string;
   hectareas_totales?: string | number;
@@ -65,6 +67,19 @@ interface Bootstrap {
 interface Api<T> {
   success: boolean;
   data: T;
+}
+interface TimelinePage {
+  data: {
+    id: number;
+    lote_id: number | null;
+    modulo: string;
+    titulo: string;
+    recurso: string;
+    fecha: string;
+    deleted_at: string | null;
+  }[];
+  current_page: number;
+  last_page: number;
 }
 
 @Component({
@@ -105,26 +120,33 @@ export class Production implements OnInit, OnDestroy {
     cultivos: {
       title: 'Mis cultivos',
       intro: 'Lo que sembraste, dónde está y cómo va cada siembra.',
-      sections: ['cultivos', 'ciclos'],
+      sections: ['cultivos', 'ciclos', 'fenologia', 'monitoreos_plantas', 'variedades', 'material_vegetal', 'plantillas_siembra', 'planes_siembra'],
     },
     trabajo: {
       title: 'Trabajo del día',
       intro: 'Anota lo que hiciste y lo que recogiste de tu cultivo.',
-      sections: ['labores', 'cosechas', 'transportes'],
+      sections: ['labores', 'riegos', 'cosechas', 'transportes', 'recepciones'],
     },
     dinero: {
       title: 'Mi dinero',
       intro: 'Lleva tus gastos, ventas y pagos en un solo lugar.',
-      sections: ['resumen', 'costos', 'ventas', 'cobros'],
+      sections: ['resumen', 'presupuestos', 'costos', 'ventas', 'cobros'],
     },
     detalles: {
       title: 'Datos de mi finca',
       intro: 'Completa esta información por partes, cuando la tengas disponible.',
-      sections: ['parametros', 'analisis', 'certificaciones', 'catalogos'],
+      sections: ['parametros', 'analisis', 'certificaciones', 'fuentes_agua', 'catalogos'],
     },
   };
   readonly modal = signal(false);
   readonly detail = signal<Record<string, any> | null>(null);
+  readonly timeline = signal<TimelinePage | null>(null);
+  readonly timelineError = signal('');
+  readonly timelineLoading = signal(false);
+  timelineFilters = { lote_id: 0, modulo: '', desde: '', hasta: '' };
+  private timelineRequest = 0;
+  readonly documentTypes = DOCUMENT_TYPES;
+  documentType = 'otro';
   readonly evidence = signal<any[]>([]);
   readonly errors = signal<Record<string, string[]>>({});
   farmId = 0;
@@ -215,6 +237,7 @@ export class Production implements OnInit, OnDestroy {
     );
   }
   sectionLabel(key: string): string {
+    if (key === 'presupuestos') return 'Presupuestos por ciclo';
     return (
       (
         {
@@ -234,7 +257,18 @@ export class Production implements OnInit, OnDestroy {
           analisis: 'Análisis de suelo',
           certificaciones: 'Certificados',
           catalogos: 'Mis opciones',
+          variedades: 'Catálogo de variedades',
+          material_vegetal: 'Material vegetal',
+          planes_siembra: 'Planes de siembra',
+          plantillas_siembra: 'Plantillas de labores',
+          monitoreos_plantas: 'Mediciones por planta',
           repartos: 'Repartir un gasto',
+          mediciones: 'Mediciones',
+          evidencias: 'Evidencias',
+          fenologia: 'Etapas fenológicas',
+          fuentes_agua: 'Fuentes de agua',
+          riegos: 'Riegos',
+          recepciones: 'Recepción de cosechas',
         } as Record<string, string>
       )[key] ?? key
     );
@@ -271,6 +305,8 @@ export class Production implements OnInit, OnDestroy {
           semipermanente: 'Cultivo con varios cortes',
           terminado: 'Ya lo hice',
           pendiente: 'Lo voy a hacer',
+          no_planificada: 'No planificada',
+          planificada: 'Planificada',
           en_proceso: 'En proceso',
           cancelado: 'Cancelado',
           produccion: 'Gasto de producción',
@@ -388,6 +424,11 @@ export class Production implements OnInit, OnDestroy {
                 'temperatura',
               ],
             },
+            {
+              title: 'Relieve y orientación',
+              keys: ['topografia', 'pendiente_min', 'pendiente_max', 'orientacion'],
+            },
+            { title: 'Control sanitario', keys: ['control_carencia'] },
             { title: 'Infraestructura', keys: ['beneficiadero', 'bodega', 'secadero', 'vias'] },
           ]
         : [
@@ -396,8 +437,12 @@ export class Production implements OnInit, OnDestroy {
               keys: ['estado_agronomico', 'ambiente', 'tipo_suelo', 'pendiente', 'uso_anterior'],
             },
             {
+              title: 'Condiciones del suelo',
+              keys: ['profundidad_efectiva_cm', 'pedregosidad', 'exposicion_solar', 'drenaje'],
+            },
+            {
               title: 'Agua y cultivo',
-              keys: ['riego', 'drenaje', 'medio', 'control_riego', 'fertirriego'],
+              keys: ['riego', 'medio', 'control_riego', 'fertirriego'],
             },
             {
               title: 'Cubierta y equipos',
@@ -510,7 +555,7 @@ export class Production implements OnInit, OnDestroy {
         },
       ],
       cultivos: [
-        { title: '¿Qué sembraste?', keys: ['lote_id', 'tipo', 'especie', 'variedad'] },
+        { title: '¿Qué sembraste?', keys: ['lote_id', 'tipo', 'material_id', 'especie', 'variedad'] },
         { title: '¿Cómo está sembrado?', keys: ['area', 'numero_plantas', '$fecha'] },
       ],
       ciclos: [
@@ -550,7 +595,9 @@ export class Production implements OnInit, OnDestroy {
           title: '¿De qué cultivo recogiste?',
           keys: ['lote_id', 'cultivo_id', 'ciclo_id', '$fecha'],
         },
-        { title: '¿Cuánto recogiste?', keys: ['cantidad', 'unidad', 'calidad'] },
+        { title: '¿Cuánto recogiste?', keys: ['cantidad', 'unidad', 'calidad', 'perdida', 'causa_perdida'] },
+        { title: 'Pesaje y recolección', keys: ['peso_bruto', 'tara', 'unidad_peso', 'hora', 'metodo_recoleccion', 'madurez', 'responsable', 'variedad'] },
+        { title: 'Costos de recolección', keys: ['costo_mano_obra', 'costo_transporte_interno', 'costo_empaques'] },
       ],
       ventas: [
         { title: '¿Qué vendiste?', keys: ['cosecha_id', 'cantidad', 'precio_unitario', '$fecha'] },
@@ -626,6 +673,15 @@ export class Production implements OnInit, OnDestroy {
         } as Record<string, string>
       )[f.key] ?? f.label
     );
+  }
+  fieldRequired(field: Field): boolean {
+    if (field.required) return true;
+    if (this.section() === 'cultivos' && field.key === 'material_id') {
+      return !this.editing || this.editing.datos?.['material_id'] != null;
+    }
+    if (this.section() !== 'cosechas' || (this.editing && !this.editing.datos?.['cosecha_completa'])) return false;
+    return ['cultivo_id', 'ciclo_id', 'peso_bruto', 'tara', 'unidad_peso', 'hora', 'metodo_recoleccion',
+      'madurez', 'responsable', 'variedad'].includes(field.key);
   }
   currentContext() {
     const plot = this.data()?.lotes.find((p) => p.id === Number(this.model['lote_id']));
@@ -830,6 +886,26 @@ export class Production implements OnInit, OnDestroy {
     this.open();
     this.model['caso_id'] = row.id;
     this.modelChanged('caso_id');
+  }
+  async createRecommendationOrder(row: Row) {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      const result = await firstValueFrom(this.http.post<Api<Row>>(
+        `${this.base}/produccion/recomendaciones/${row.id}/orden`, {},
+      ));
+      this.farmId = row.finca_id ?? 0;
+      this.plotId = row.lote_id ?? 0;
+      this.cropId = row.cultivo_id ?? 0;
+      await this.changeSection('labores');
+      await this.reload();
+      this.notice.set(`Orden disponible en Trabajo del día: ${result.data.nombre}.`);
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.busy.set(false);
+    }
   }
   farmCrops() {
     return (this.data()?.records ?? []).filter(
@@ -1051,7 +1127,7 @@ export class Production implements OnInit, OnDestroy {
     return Array.isArray(field.options) ? field.options : [];
   }
   emptyRelationLabel(f: Field) {
-    return f.required
+    return this.fieldRequired(f)
       ? 'Elige una opción'
       : f.key === 'lote_id'
         ? 'Toda la finca'
@@ -1133,6 +1209,14 @@ export class Production implements OnInit, OnDestroy {
     });
   }
   modelChanged(key: string) {
+    if (key === 'material_id') {
+      const material = this.data()?.records.find((record) => record.id === Number(this.model['material_id']));
+      const variety = this.data()?.records.find((record) => record.id === Number(material?.datos?.['variedad_id']));
+      if (variety) {
+        this.model['especie'] = variety.datos?.['especie'];
+        this.model['variedad'] = variety.nombre;
+      }
+    }
     if (
       key === 'estado' &&
       !this.editing &&
@@ -1217,6 +1301,8 @@ export class Production implements OnInit, OnDestroy {
     const plot = this.data()?.lotes.find((p) => p.id === Number(this.model['lote_id']));
     const crop = this.data()?.records.find((p) => p.id === Number(this.model['cultivo_id']));
     if (!this.editing) {
+      if (this.section() === 'cosechas' && crop && (changed === 'cultivo_id' || !this.model['variedad']))
+        this.model['variedad'] = crop.datos?.['variedad'] ?? null;
       if (this.section() === 'cultivos' && (changed === 'lote_id' || !this.model['area']))
         this.model['area'] = Number(plot?.hectareas ?? 0) || null;
       if (this.section() === 'ciclos' && crop) {
@@ -1389,9 +1475,6 @@ export class Production implements OnInit, OnDestroy {
         this.model['fecha_cobro'] =
           this.model['cobrado'] > 0 ? this.model['fecha_cobro'] || this.model['fecha'] : null;
       }
-      if (this.section() === 'cosechas' && !this.model['lote_producto'])
-        this.model['lote_producto'] =
-          `CO-${this.model['fecha'].replaceAll('-', '')}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
       if (!this.model['nombre'] && this.section() !== 'parametros') {
         const subject =
           this.model['problema'] ||
@@ -1412,6 +1495,7 @@ export class Production implements OnInit, OnDestroy {
       if (this.lastWrite?.signature !== signature)
         this.lastWrite = { signature, key: crypto.randomUUID() };
       const headers = { 'Idempotency-Key': this.lastWrite.key };
+      let recordWarning = '';
       if (this.section() === 'parametros') {
         await firstValueFrom(
           this.http.put(
@@ -1425,11 +1509,17 @@ export class Production implements OnInit, OnDestroy {
           !this.editing && this.section() === 'cultivos'
             ? `${this.base}/produccion/siembras`
             : `${this.base}/produccion/registros/${this.section()}${this.editing ? '/' + this.editing.id : ''}`;
-        await firstValueFrom(
+        const saved = await firstValueFrom(
           this.editing
-            ? this.http.put(url, body, { headers })
-            : this.http.post(url, body, { headers }),
+            ? this.http.put<Api<Row>>(url, body, { headers })
+            : this.http.post<Api<Row>>(url, body, { headers }),
         );
+        const releaseDate = saved?.data?.datos?.['carencia_hasta'];
+        if (releaseDate) {
+          recordWarning = `Cosecha guardada como no conforme. Primera fecha habilitada: ${releaseDate}.`;
+        } else if (saved?.data?.datos?.['alerta_peso']) {
+          recordWarning = 'Recepción guardada con alerta por diferencia de peso superior al 2 %.';
+        }
       }
       this.lastWrite = null;
       this.modal.set(false);
@@ -1451,9 +1541,9 @@ export class Production implements OnInit, OnDestroy {
         });
       }
       this.notice.set(
-        this.section() === 'cultivos' && this.model['tipo'] === 'transitorio'
+        recordWarning || (this.section() === 'cultivos' && this.model['tipo'] === 'transitorio'
           ? 'Cultivo y primera siembra guardados. Ya puedes anotar el trabajo o registrar una cosecha.'
-          : 'Guardado correctamente.',
+          : 'Guardado correctamente.'),
       );
       await this.reload();
     } catch (e) {
@@ -1502,10 +1592,15 @@ export class Production implements OnInit, OnDestroy {
       this.busy.set(false);
     }
   }
-  async history(type: string, row: Row) {
+  async history(type: string, row: Pick<Row, 'id'>) {
     this.busy.set(true);
     this.detailType = type;
     this.detailId = row.id;
+    this.timelineRequest++;
+    this.timeline.set(null);
+    this.timelineError.set('');
+    this.timelineLoading.set(false);
+    this.timelineFilters = { lote_id: 0, modulo: '', desde: '', hasta: '' };
     this.archiveReason = '';
     this.note = '';
     this.file = null;
@@ -1520,6 +1615,7 @@ export class Production implements OnInit, OnDestroy {
           )
         ).data,
       );
+      if (type !== 'registro') void this.loadTimeline();
       this.evidence.set(
         (
           await firstValueFrom(
@@ -1531,6 +1627,27 @@ export class Production implements OnInit, OnDestroy {
       this.fail(e);
     } finally {
       this.busy.set(false);
+    }
+  }
+  async loadTimeline(page = 1) {
+    const current = ++this.timelineRequest;
+    const params = Object.fromEntries(
+      Object.entries(this.timelineFilters).filter(([, value]) => !!value),
+    );
+    this.timelineLoading.set(true);
+    this.timelineError.set('');
+    try {
+      const response = await firstValueFrom(this.http.get<Api<TimelinePage>>(
+        `${this.base}/produccion/cronologia/${this.detailType}/${this.detailId}`,
+        { params: { ...params, page } },
+      ));
+      if (current === this.timelineRequest) this.timeline.set(response.data);
+    } catch (error) {
+      if (current === this.timelineRequest) {
+        this.timelineError.set((error as any)?.error?.message ?? 'No se pudo cargar la cronología.');
+      }
+    } finally {
+      if (current === this.timelineRequest) this.timelineLoading.set(false);
     }
   }
   hasCostBreakdown(): boolean {
@@ -1605,6 +1722,9 @@ export class Production implements OnInit, OnDestroy {
       ? (this.data()?.schemas[entity?.tipo ?? '']?.fields ?? [])
       : (this.data()?.parameters[this.detailType] ?? []);
   }
+  printHarvestLabel(): void {
+    window.print();
+  }
   detailValue(field: Field): string {
     const row = this.detail()?.['entity'] as Row;
     const value = [
@@ -1661,6 +1781,7 @@ export class Production implements OnInit, OnDestroy {
   }
   chooseFile(event: Event) {
     this.file = (event.target as HTMLInputElement).files?.[0] ?? null;
+    this.documentType = 'otro';
   }
   captureGps() {
     if (!navigator.geolocation) {
@@ -1688,6 +1809,7 @@ export class Production implements OnInit, OnDestroy {
       form.set('modelo_id', String(this.detailId));
       form.set('texto', this.note);
       form.set('categoria', 'seguimiento');
+      if (this.file?.type === 'application/pdf') form.set('tipo_documental', this.documentType);
       form.set('captured_at', new Date().toISOString());
       if (this.gps)
         for (const [key, value] of Object.entries(this.gps)) form.set(key, String(value));
@@ -1707,13 +1829,13 @@ export class Production implements OnInit, OnDestroy {
       this.busy.set(false);
     }
   }
-  async download(id: number) {
+  async download(id: number, filename?: string | null) {
     try {
       this.saveBlob(
         await firstValueFrom(
           this.http.get(`${this.base}/campo/archivos/${id}/descargar`, { responseType: 'blob' }),
         ),
-        `evidencia-${id}`,
+        filename || `evidencia-${id}`,
       );
     } catch (e) {
       this.fail(e);

@@ -15,13 +15,6 @@ use Illuminate\Validation\ValidationException;
 
 class LecturaIotApiController extends Controller
 {
-    private const TIPOS_MEDICION = [
-        'temperatura',
-        'humedad_suelo',
-        'radiacion_solar',
-        'humedad_ambiente',
-    ];
-
     // La columna valor es decimal(8,2): fuera de este rango PostgreSQL rechaza
     // el insert y la API respondería 500 en lugar de 422.
     private const REGLA_VALOR = 'required|numeric|between:-999999.99,999999.99';
@@ -37,7 +30,7 @@ class LecturaIotApiController extends Controller
 
         $request->validate([
             'lote_id' => 'nullable|integer|exists:lotes,id',
-            'tipo_medicion' => 'nullable|in:'.implode(',', self::TIPOS_MEDICION),
+            'tipo_medicion' => ['nullable', 'string', TelemetryRules::typeRule()],
         ]);
 
         $lecturas = LecturaIot::with(['lote.finca.user'])
@@ -169,7 +162,7 @@ class LecturaIotApiController extends Controller
             'fecha_medicion' => 'nullable|date|before_or_equal:now',
             'lote_id' => [$dispositivo ? 'nullable' : 'required', 'integer'],
             'mac_dispositivo' => 'nullable|string|max:50',
-            'tipo_medicion' => 'required|string|in:'.implode(',', self::TIPOS_MEDICION),
+            'tipo_medicion' => ['required', 'string', TelemetryRules::typeRule()],
             'valor' => self::REGLA_VALOR,
             'unidad' => 'required|string|max:10',
         ]);
@@ -250,7 +243,7 @@ class LecturaIotApiController extends Controller
         return $request->validate([
             'lote_id' => 'required|integer|exists:lotes,id',
             'mac_dispositivo' => 'nullable|string|max:50',
-            'tipo_medicion' => 'required|in:'.implode(',', self::TIPOS_MEDICION),
+            'tipo_medicion' => ['required', 'string', TelemetryRules::typeRule()],
             'valor' => self::REGLA_VALOR,
             'unidad' => 'required|string|max:10',
             'fecha_medicion' => 'required|date|before_or_equal:now',

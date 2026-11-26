@@ -7,10 +7,12 @@ import { Observable } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { AppSidebar } from '../../shared/app-sidebar';
 import { FarmContext } from '../../shared/farm-context';
+import { TIPOS_MEDICION, TipoMedicion } from '../iot/models/lectura-iot.model';
 import {
   Activity,
   CampoApi,
   Evidence,
+  DOCUMENT_TYPES,
   Farm,
   Page,
   Plot,
@@ -58,6 +60,9 @@ export class Campo implements OnInit, OnDestroy {
   readonly notice = signal('');
   readonly preview = signal('');
   readonly previewType = signal('');
+  readonly previewName = signal('');
+  readonly documentTypes = DOCUMENT_TYPES;
+  documentType = 'otro';
   farmId = 0;
   plotId = 0;
   showArchived = false;
@@ -90,7 +95,7 @@ export class Campo implements OnInit, OnDestroy {
     observaciones: '',
   };
   readingForm = {
-    tipo_medicion: 'temperatura',
+    tipo_medicion: 'temperatura' as TipoMedicion,
     valor: null as number | null,
     unidad: '°C',
     fecha_medicion: '',
@@ -117,12 +122,7 @@ export class Campo implements OnInit, OnDestroy {
     'cosecha',
     'mantenimiento',
   ];
-  readonly measurementTypes = [
-    'temperatura',
-    'humedad_suelo',
-    'humedad_ambiente',
-    'radiacion_solar',
-  ];
+  readonly measurementTypes = TIPOS_MEDICION;
   private draftKey = `aggrio:draft:${this.auth.currentUser()?.id}:campo`;
   profilePhone = this.auth.currentUser()?.phone ?? '';
   private operations: Record<string, { hash: string; key: string }> = {};
@@ -170,6 +170,9 @@ export class Campo implements OnInit, OnDestroy {
     this.closePreview();
   }
   label(value: string) {
+    const measurement = this.measurementTypes.find((type) => type.value === value);
+    if (measurement) return measurement.label;
+
     return (
       (
         {
@@ -528,13 +531,11 @@ export class Campo implements OnInit, OnDestroy {
       },
     );
   }
-  readingUnit() {
-    this.readingForm.unidad =
-      this.readingForm.tipo_medicion === 'temperatura'
-        ? '°C'
-        : this.readingForm.tipo_medicion === 'radiacion_solar'
-          ? 'W/m2'
-          : '%';
+  changeReadingType(value: TipoMedicion) {
+    const measurement = this.measurementTypes.find((type) => type.value === value);
+    if (!measurement) return;
+    this.readingForm.tipo_medicion = measurement.value;
+    this.readingForm.unidad = measurement.unit;
   }
   saveReading() {
     const body = {
@@ -554,6 +555,7 @@ export class Campo implements OnInit, OnDestroy {
     );
   }
   chooseFile(e: Event) {
+    this.documentType = 'otro';
     const input = e.target as HTMLInputElement;
     const f = input.files?.[0] ?? null;
     if (f && f.size > (f.type.startsWith('video/') ? 50 : 10) * 1024 * 1024) {
@@ -585,9 +587,11 @@ export class Campo implements OnInit, OnDestroy {
     const form = new FormData();
     for (const [k, v] of Object.entries(this.mediaForm)) if (v !== null) form.append(k, String(v));
     form.append('archivo', this.file);
+    if (this.file.type === 'application/pdf') form.append('tipo_documental', this.documentType);
     const key = this.key('upload', {
       ...this.mediaForm,
       file: this.file.name,
+      documentType: this.documentType,
       size: this.file.size,
       lastModified: this.file.lastModified,
     });
@@ -617,6 +621,7 @@ export class Campo implements OnInit, OnDestroy {
       next: (blob) => {
         this.closePreview();
         this.previewType.set(blob.type);
+        this.previewName.set(a.nombre_original || `evidencia-${a.id}`);
         this.preview.set(URL.createObjectURL(blob));
       },
       error: (e) => this.fail(e),

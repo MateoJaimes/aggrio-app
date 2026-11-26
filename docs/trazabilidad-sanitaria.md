@@ -20,6 +20,6 @@ Los CSV incluyen identificadores de los registros y relaciones, UUID, fechas, da
 
 ## Aplicaciones
 
-Para aplicaciones químicas se exige producto, ingrediente activo, registro, lote del insumo, dosis y unidad, cantidad utilizada y unidad, periodos de carencia y reingreso. Son datos transcritos de la etiqueta y de la recomendación técnica: la app no prescribe productos, diagnósticos ni dosis. No reemplaza la revisión técnica ni calcula autorizaciones para cosechar.
+Para aplicaciones químicas se exige producto, ingrediente activo, registro, lote del insumo, dosis y unidad, cantidad utilizada y unidad, periodos de carencia y reingreso. La aplicación conserva los días de carencia consignados y calcula su fecha de fin. Al guardar una cosecha, Aggrio verifica los tratamientos aplicados que corresponden al contexto. El periodo con días positivos incluye la fecha de fin. La ficha de finca permite elegir entre bloquear el registro o guardarlo como no conforme con una advertencia. La validación usa los datos registrados por el productor y su equipo técnico.
 
 Referencia de diseño: [FAO, cómo practicar el manejo integrado de plagas](https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/scpi-home/managing-ecosystems/integrated-pest-management/ipm-how/en/), que conecta seguimiento, decisiones y evaluación de las medidas aplicadas.

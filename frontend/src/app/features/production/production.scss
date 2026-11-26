@@ -515,3 +515,23 @@ details[open] > summary {
     bottom: -1rem;
   }
 }
+.harvest-print-label {
+  display: none;
+}
+
+@media print {
+  .printing-harvest {
+    display: none !important;
+  }
+
+  .harvest-print-label {
+    display: block;
+    width: fit-content;
+    padding: 8mm;
+    border: 1px solid #000;
+    color: #000;
+    background: #fff;
+    text-align: center;
+    break-inside: avoid;
+  }
+}

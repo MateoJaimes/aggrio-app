@@ -5,6 +5,7 @@ namespace Tests\Feature\Field;
 use App\Enums\UserRole;
 use App\Jobs\TranscribeEvidence;
 use App\Models\AccessRequest;
+use App\Models\ArchivoMultimedia;
 use App\Models\DispositivoIot;
 use App\Models\Finca;
 use App\Models\Lote;
@@ -178,6 +179,11 @@ class FieldFlowsTest extends TestCase
         $this->postJson('/api/campo/lotes/'.$this->plot->id.'/lecturas', $payload)->assertCreated()->assertJsonPath('data.origen', 'manual');
         $this->postJson('/api/campo/lotes/'.$this->plot->id.'/lecturas', array_replace($payload, ['unidad' => '%']))->assertUnprocessable();
         $this->getJson('/api/campo/lotes/'.$this->plot->id.'/lecturas?tipo_medicion=temperatura')->assertOk()->assertJsonPath('data.total', 1);
+        foreach (['precipitacion' => 'mm', 'temperatura_maxima' => '°C', 'temperatura_minima' => '°C'] as $type => $unit) {
+            $this->postJson('/api/campo/lotes/'.$this->plot->id.'/lecturas', array_replace($payload, [
+                'tipo_medicion' => $type, 'unidad' => $unit,
+            ]))->assertCreated()->assertJsonPath('data.origen', 'manual')->assertJsonPath('data.tipo_medicion', $type);
+        }
     }
 
     public function test_note_and_private_upload_are_available_only_after_real_content_validation(): void
@@ -187,8 +193,14 @@ class FieldFlowsTest extends TestCase
         $this->postJson('/api/multimedia/subir', ['modelo_tipo' => 'lote', 'modelo_id' => $this->plot->id, 'texto' => 'Seguimiento', 'categoria' => 'enfermedad'])->assertCreated()->assertJsonPath('data.0.categoria', 'enfermedad');
         $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2ioAAAAASUVORK5CYII=');
         $response = $this->post('/api/campo/multimedia/archivo', ['modelo_tipo' => 'lote', 'modelo_id' => $this->plot->id, 'archivo' => UploadedFile::fake()->createWithContent('foto.png', $png)], ['Accept' => 'application/json'])->assertCreated();
-        $this->get('/api/campo/archivos/'.$response->json('data.0.id').'/descargar')->assertOk();
-        $this->assertDatabaseHas('archivos_multimedia', ['id' => $response->json('data.0.id'), 'peso_bytes' => strlen($png)]);
+        $imageId = $response->json('data.0.id');
+        $this->get('/api/campo/archivos/'.$imageId.'/descargar')->assertDownload('foto.png');
+        $this->assertDatabaseHas('archivos_multimedia', ['id' => $imageId, 'peso_bytes' => strlen($png), 'sha256' => hash('sha256', $png)]);
+        $this->assertDatabaseHas('audit_entries', ['resource_id' => $imageId, 'resource_type' => ArchivoMultimedia::class, 'action' => 'downloaded']);
+        $pdf = UploadedFile::fake()->createWithContent('Escritura.pdf', "%PDF-1.4\n%%EOF");
+        $this->post('/api/campo/multimedia/archivo', ['modelo_tipo' => 'finca', 'modelo_id' => $this->farm->id,
+            'archivo' => $pdf, 'tipo_documental' => 'escritura'], ['Accept' => 'application/json'])
+            ->assertCreated()->assertJsonPath('data.0.tipo_documental', 'escritura')->assertJsonPath('data.0.nombre_original', 'Escritura.pdf');
         $this->postJson('/api/multimedia/subir', ['modelo_tipo' => 'lote', 'modelo_id' => $this->plot->id, 'archivos_subidos' => [['ruta_archivo' => 'documentos/usuario_999/ajeno.png']]])->assertUnprocessable();
     }
 

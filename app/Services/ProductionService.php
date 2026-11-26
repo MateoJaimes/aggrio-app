@@ -6,6 +6,7 @@ use App\Models\Actividad;
 use App\Models\Finca;
 use App\Models\ProductionRecord;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -41,9 +42,26 @@ class ProductionService
                 'estado' => ['required', Rule::in($definition['states'] ?? ($type === 'ciclos' ? ['activo', 'cerrado'] : ['activo']))],
                 'observaciones' => 'nullable|string|max:5000', 'version' => $id ? 'required|integer|min:1' : 'nullable|integer',
             ];
+            if ($type === 'cosechas' && (! $id || ! empty($record->datos['cosecha_completa']))) {
+                foreach (['cultivo_id', 'ciclo_id', 'peso_bruto', 'tara', 'unidad_peso', 'hora', 'metodo_recoleccion', 'madurez', 'responsable'] as $field) {
+                    $rules[$field][0] = 'required';
+                }
+            }
             $data = $r->validate($rules);
+            if ($type === 'labores') {
+                $recommendation = $record->datos['recomendacion_id'] ?? $r->attributes->get('recomendacion_id');
+                if ($recommendation !== null) {
+                    $review = $this->scope($r)->withTrashed()->where('tipo', 'sanidad_seguimientos')->whereKey($recommendation)->firstOrFail();
+                    foreach (['finca_id', 'lote_id', 'cultivo_id', 'ciclo_id'] as $context) {
+                        if ((int) ($data[$context] ?? 0) !== (int) $review->$context) {
+                            $this->invalid($context, 'El contexto debe coincidir con el de la recomendación.');
+                        }
+                    }
+                    $data['recomendacion_id'] = $review->id;
+                }
+            }
             $farm = $this->access->entity($r, 'finca', $data['finca_id']);
-            Finca::whereKey($farm->id)->lockForUpdate()->firstOrFail();
+            $farm = Finca::whereKey($farm->id)->lockForUpdate()->firstOrFail();
             if ($type !== 'catalogos') {
                 $this->access->operational($farm);
             }
@@ -103,14 +121,67 @@ class ProductionService
                     }
                 }
             }
-            if (isset($linked['ciclo_id']) && $linked['ciclo_id']->estado === 'cerrado' && ! $id) {
+            if (isset($linked['ciclo_id']) && $linked['ciclo_id']->estado === 'cerrado') {
                 $this->invalid('ciclo_id', 'El ciclo está cerrado. Reábrelo antes de registrar operaciones.');
             }
             $total = 0;
+            if ($type === 'variedades') {
+                app(PlantingPlans::class)->profile($data, $farm->id, $id);
+            }
+            if (in_array($type, ['planes_siembra', 'material_vegetal', 'plantillas_siembra'], true)) {
+                $variety = $this->scope($r)->where('finca_id', $farm->id)->where('tipo', 'variedades')->findOrFail($data['variedad_id']);
+                if ($id && (int) ($record->datos['variedad_id'] ?? 0) !== $variety->id) {
+                    $this->invalid('variedad_id', 'La variedad pertenece al historial del registro.');
+                }
+                if ($type === 'planes_siembra') {
+                    if (($record->estado === 'aprobado' && $data['estado'] === 'borrador')
+                        || ($record->estado === 'cancelado' && $data['estado'] !== 'cancelado')) {
+                        $this->invalid('estado', 'Un plan aprobado se puede ajustar o cancelar. Un plan cancelado se conserva como historial.');
+                    }
+                    $data += app(PlantingPlans::class)->calculate($data, $variety, $plot, $id);
+                }
+                if ($type === 'material_vegetal' && $data['cantidad_material'] <= 0) {
+                    $this->invalid('cantidad_material', 'Registra una cantidad positiva.');
+                }
+                if ($type === 'plantillas_siembra' && $data['dias_desde_siembra'] > 3650) {
+                    $this->invalid('dias_desde_siembra', 'Usa un desplazamiento de hasta 3650 días.');
+                }
+            }
+            if ($type === 'cultivos' && (! $id || isset($data['material_id']) || ! empty($record->datos['material_id']))) {
+                if (empty($data['material_id'])) {
+                    $this->invalid('material_id', 'Selecciona el lote de material vegetal utilizado.');
+                }
+                $material = $this->scope($r)->where('finca_id', $farm->id)->where('tipo', 'material_vegetal')->findOrFail($data['material_id']);
+                if ($id && ! empty($record->datos['material_id']) && (int) $record->datos['material_id'] !== $material->id) {
+                    $this->invalid('material_id', 'El material de una siembra registrada es parte de su trazabilidad.');
+                }
+                $variety = $this->scope($r)->where('finca_id', $farm->id)->where('tipo', 'variedades')->findOrFail($material->datos['variedad_id']);
+                $data['especie'] = $variety->datos['especie'];
+                $data['variedad'] = $variety->nombre;
+                $data['proveedor'] = $material->datos['proveedor'];
+                $data['lote_semilla'] = $material->datos['lote_proveedor'];
+            }
+            if ($type === 'presupuestos') {
+                if (ProductionRecord::where('tipo', 'presupuestos')->where('ciclo_id', $linked['ciclo_id']->id)
+                    ->where('datos->rubro_presupuesto', $data['rubro_presupuesto'])
+                    ->where('id', '!=', $id ?? 0)->exists()) {
+                    $this->invalid('rubro_presupuesto', 'Ya hay un presupuesto para este rubro del ciclo. Edita el registro existente.');
+                }
+                $total = $data['monto_previsto'];
+            }
             if (str_starts_with($type, 'sanidad_')) {
                 app(PlantHealthRecords::class)->validate($r, $type, $data, $record, $this);
             }
-            if (in_array($type, ['costos', 'ventas', 'cobros', 'cosechas', 'transportes', 'analisis', 'certificaciones']) && $data['fecha'] > now('America/Bogota')->toDateString()) {
+            if ($type === 'monitoreos_plantas') {
+                if ($data['fecha'] < $linked['ciclo_id']->fecha || $data['fecha'] > now('America/Bogota')->toDateString()) {
+                    $this->invalid('fecha', 'La fecha debe estar entre la siembra del ciclo y hoy.');
+                }
+                if (ProductionRecord::where('tipo', $type)->where('ciclo_id', $linked['ciclo_id']->id)->where('fecha', $data['fecha'])
+                    ->where('datos->codigo_planta', $data['codigo_planta'])->where('id', '!=', $id ?? 0)->exists()) {
+                    $this->invalid('codigo_planta', 'Esa planta ya tiene una medición en la fecha indicada.');
+                }
+            }
+            if (in_array($type, ['costos', 'ventas', 'cobros', 'cosechas', 'transportes', 'analisis', 'certificaciones', 'riegos', 'fenologia', 'recepciones']) && $data['fecha'] > now('America/Bogota')->toDateString()) {
                 $this->invalid('fecha', 'Registra una fecha de ejecución hasta hoy. Las operaciones futuras se programan en el plan de trabajo.');
             }
             if ($type === 'cultivos' || $type === 'ciclos') {
@@ -121,6 +192,19 @@ class ProductionService
                     $this->invalid('area', 'El área debe ser positiva y no superar la del lote.');
                 }
                 if ($type === 'ciclos') {
+                    if ($record->exists && $record->estado === 'cerrado') {
+                        abort_unless($r->user()->isSuperAdmin(), 403, 'Solo el superadministrador puede reabrir un ciclo.');
+                        $reopening = $r->validate(['motivo' => 'required|string|max:1000']);
+                        if ($data['estado'] !== 'activo') {
+                            $this->invalid('estado', 'Reabre el ciclo antes de modificar sus datos.');
+                        }
+                        $data = array_replace($data, $record->datos, ['fecha' => $record->fecha, 'nombre' => $record->nombre,
+                            'observaciones' => $record->datos['observaciones'] ?? null, 'motivo_reapertura' => $reopening['motivo']]);
+                    }
+                    if ($record->exists && $data['estado'] === 'cerrado') {
+                        $data = array_replace($data, $record->datos, ['fecha' => $record->fecha, 'nombre' => $record->nombre,
+                            'observaciones' => $record->datos['observaciones'] ?? null]);
+                    }
                     if ($linked['cultivo_id']->fecha && $data['fecha'] < $linked['cultivo_id']->fecha) {
                         $this->invalid('fecha', 'El ciclo no puede comenzar antes del establecimiento del cultivo.');
                     }
@@ -129,6 +213,19 @@ class ProductionService
                     }
                     if ((float) $data['area'] > (float) ($linked['cultivo_id']->datos['area'] ?? 0)) {
                         $this->invalid('area', 'El ciclo supera el área del cultivo.');
+                    }
+                    if ($data['estado'] === 'cerrado') {
+                        if (! $id) {
+                            $this->invalid('estado', 'Registra el ciclo antes de cerrarlo.');
+                        }
+                        $closingRequest = Request::create('/api/produccion/reporte', 'GET', ['ciclo_id' => $id, 'finca_id' => $farm->id]);
+                        $closingRequest->setUserResolver(fn () => $r->user());
+                        $report = app(ProductionReport::class)->build($closingRequest);
+                        $data['cierre'] = [
+                            'fecha' => now('America/Bogota')->toIso8601String(), 'usuario_id' => $r->user()->id,
+                            'produccion' => $report['produccion_por_unidad'], 'rendimiento' => $report['rendimientos']->first(),
+                            'costos' => $report['costos_produccion'], 'ingresos' => $report['ventas'],
+                        ];
                     }
                 }
                 if ($type === 'cultivos' && $id && ProductionRecord::where('tipo', 'ciclos')->where('cultivo_id', $id)->get()->contains(fn ($c) => (float) ($c->datos['area'] ?? 0) > (float) $data['area'])) {
@@ -188,6 +285,30 @@ class ProductionService
                 if ($data['cantidad'] <= 0 || $available < 0 || ($id && $available < $this->sold($id))) {
                     $this->invalid('cantidad', 'Revisa las pérdidas y el producto ya vendido.');
                 }
+                $loss = (float) ($data['perdida'] ?? 0);
+                $unchangedLegacyLoss = $id && $loss === (float) ($record->datos['perdida'] ?? 0)
+                    && empty($record->datos['causa_perdida']);
+                if ($loss > 0 && empty($data['causa_perdida']) && ! $unchangedLegacyLoss) {
+                    $this->invalid('causa_perdida', 'Selecciona el motivo de la pérdida.');
+                }
+                $data['causa_perdida'] = $loss > 0 ? ($data['causa_perdida'] ?? null) : null;
+                $data['perdida_porcentaje'] = ProductionMeasurements::harvestLoss((float) $data['cantidad'], $loss);
+                $data['variedad'] = $data['variedad'] ?? $record->datos['variedad'] ?? $linked['cultivo_id']?->datos['variedad'] ?? null;
+                if ((! $id || ! empty($record->datos['cosecha_completa'])) && empty($data['variedad'])) {
+                    $this->invalid('variedad', 'Indica la variedad cosechada.');
+                }
+                if (! $id || ! empty($record->datos['cosecha_completa'])) {
+                    $data['cosecha_completa'] = true;
+                }
+                if (isset($data['peso_bruto']) || isset($data['tara']) || isset($data['unidad_peso'])) {
+                    if (! isset($data['peso_bruto'], $data['tara'], $data['unidad_peso'])) {
+                        $this->invalid('peso_bruto', 'Completa el peso bruto, la tara y la unidad de la báscula.');
+                    }
+                    if ($data['peso_bruto'] <= $data['tara']) {
+                        $this->invalid('tara', 'La tara debe ser inferior al peso bruto.');
+                    }
+                    $data['peso_neto_kg'] = round(ProductionMeasurements::kilograms((float) $data['peso_bruto'] - (float) $data['tara'], $data['unidad_peso']), 4);
+                }
                 if ($id && $record->datos['unidad'] !== $data['unidad'] && ProductionRecord::where('cosecha_id', $id)->exists()) {
                     $this->invalid('unidad', 'No cambies la unidad de una cosecha con movimientos.');
                 }
@@ -206,9 +327,48 @@ class ProductionService
                 if (isset($linked['cultivo_id']) && $linked['cultivo_id']->fecha && $data['fecha'] < $linked['cultivo_id']->fecha) {
                     $this->invalid('fecha', 'La cosecha no puede preceder al cultivo.');
                 }
-                if (ProductionRecord::where('tipo', 'cosechas')->where('finca_id', $farm->id)->where('id', '!=', $id ?? 0)->where('datos->lote_producto', $data['lote_producto'])->exists()) {
+                $this->validateHarvestInterval($farm, $data);
+                $data['codigo_cosecha'] = $record->datos['codigo_cosecha'] ?? $this->nextHarvestCode($data['fecha']);
+                $data['lote_producto'] ??= $record->datos['lote_producto'] ?? $data['codigo_cosecha'];
+                if (ProductionRecord::withTrashed()->where('tipo', 'cosechas')->where('finca_id', $farm->id)->where('id', '!=', $id ?? 0)->where('datos->lote_producto', $data['lote_producto'])->exists()) {
                     $this->invalid('lote_producto', 'Este código de producto ya existe en la finca.');
                 }
+            }
+            if ($type === 'fuentes_agua' && (isset($data['concesion']) !== isset($data['vencimiento']))) {
+                $this->invalid('vencimiento', 'Registra juntos el número y el vencimiento de la concesión.');
+            }
+            if ($type === 'riegos') {
+                $source = $this->scope($r)->where('tipo', 'fuentes_agua')->where('finca_id', $farm->id)->findOrFail($data['fuente_id']);
+                if ($id && (int) ($record->datos['fuente_id'] ?? 0) !== $source->id) {
+                    $this->invalid('fuente_id', 'La fuente de un riego registrado es parte de su historial.');
+                }
+                if ($data['area_regada_ha'] <= 0 || $data['area_regada_ha'] > (float) $plot->hectareas) {
+                    $this->invalid('area_regada_ha', 'El área regada debe ser positiva y no superar el área del lote.');
+                }
+                if ($data['duracion_minutos'] <= 0 || $data['volumen_m3'] <= 0) {
+                    $this->invalid('volumen_m3', 'El volumen y la duración del riego deben ser positivos.');
+                }
+                $data['volumen_mm'] = ProductionMeasurements::irrigationDepth((float) $data['volumen_m3'], (float) $data['area_regada_ha']);
+                $total = $data['costo_riego'];
+            }
+            if ($type === 'fenologia') {
+                if ($data['porcentaje_etapa'] > 100 || $data['fecha'] < $linked['ciclo_id']->fecha) {
+                    $this->invalid('porcentaje_etapa', 'La medición debe estar dentro del ciclo y el porcentaje entre 0 y 100.');
+                }
+                if (ProductionRecord::where('tipo', 'fenologia')->where('ciclo_id', $data['ciclo_id'])
+                    ->where('fecha', $data['fecha'])->where('id', '!=', $id ?? 0)->exists()) {
+                    $this->invalid('fecha', 'Ya se registró una etapa para este ciclo en esa fecha.');
+                }
+            }
+            if ($type === 'recepciones') {
+                $harvest = $linked['cosecha_id'];
+                if ($data['fecha'] < $harvest->fecha || ($data['fecha'] === $harvest->fecha && ! empty($harvest->datos['hora']) && $data['hora'] < $harvest->datos['hora'])) {
+                    $this->invalid('fecha', 'La recepción no puede preceder a la cosecha.');
+                }
+                if ($data['peso_despachado_kg'] <= 0) {
+                    $this->invalid('peso_despachado_kg', 'Registra un peso despachado mayor que cero.');
+                }
+                $data += ProductionMeasurements::weightDifference((float) $data['peso_despachado_kg'], (float) $data['peso_recepcion_kg']);
             }
             if ($type === 'transportes') {
                 $h = $linked['cosecha_id'];
@@ -223,8 +383,9 @@ class ProductionService
             if (in_array($type, ['ventas', 'transportes']) && $data['fecha'] < $linked['cosecha_id']->fecha) {
                 $this->invalid('fecha', 'La operación no puede preceder a la cosecha.');
             }
-            if ($type === 'analisis' && $data['ph'] > 14) {
-                $this->invalid('ph', 'El pH debe estar entre 0 y 14.');
+            if ($type === 'analisis' && ($data['ph'] < 3 || $data['ph'] > 10)
+                && (! $record->exists || (float) $data['ph'] !== (float) ($record->datos['ph'] ?? -1))) {
+                $this->invalid('ph', 'El pH del análisis de suelo debe estar entre 3 y 10.');
             }
             if ($type === 'certificaciones' && $data['vencimiento'] < $data['fecha']) {
                 $this->invalid('vencimiento', 'El vencimiento no puede preceder a la expedición.');
@@ -233,6 +394,13 @@ class ProductionService
                 $cost = $linked['costo_id'];
                 if ($cost->cultivo_id || $cost->ciclo_id || $cost->actividad_id) {
                     $this->invalid('costo_id', 'Solo se distribuyen gastos generales sin cultivo, ciclo o actividad.');
+                }
+                if (! isset($data['porcentaje'])) {
+                    if (! in_array($data['criterio'], ['area', 'produccion', 'jornales'], true)) {
+                        $this->invalid('porcentaje', 'Indica un porcentaje o elige área, producción o jornales para calcularlo.');
+                    }
+                    $data['porcentaje'] = app(IndirectCostShares::class)->percentage($cost, $data);
+                    $data['calculado'] = true;
                 }
                 $allocations = ProductionRecord::where('tipo', 'repartos')->where('costo_id', $cost->id)->where('id', '!=', $id ?? 0)->get();
                 $percent = $allocations->sum(fn ($a) => (float) $a->datos['porcentaje']);
@@ -252,6 +420,12 @@ class ProductionService
                 }
             }
             if ($type === 'labores') {
+                foreach (['plan_siembra_id', 'plantilla_siembra_id'] as $source) {
+                    if (isset($record->datos[$source])) {
+                        $data[$source] = $record->datos[$source];
+                        $data['dias_desde_siembra'] = $record->datos['dias_desde_siembra'];
+                    }
+                }
                 if ($id && $record->estado === 'terminado' && $data['estado'] !== 'terminado') {
                     $this->invalid('estado', 'La actividad ya fue ejecutada. Conserva su historial.');
                 }
@@ -263,6 +437,9 @@ class ProductionService
                         $this->invalid('fecha_real', 'Registra una fecha de ejecución válida.');
                     }
                     $activity = $record->actividad_id ? Actividad::findOrFail($record->actividad_id) : new Actividad;
+                    if (! $activity->exists) {
+                        $activity->origen = $record->exists ? 'planificada' : 'no_planificada';
+                    }
                     $activity->fill(['lote_id' => $data['lote_id'], 'tipo_actividad' => $data['tipo_actividad'], 'fecha' => $data['fecha_real'],
                         'costo' => $data['costo_real'] ?? 0, 'observaciones' => $data['observaciones'] ?? null]);
                     $activity->cultivo_id = $data['cultivo_id'] ?? null;
@@ -270,6 +447,7 @@ class ProductionService
                     $activity->save();
                     $data['actividad_id'] = $activity->id;
                     $data['costo_real'] = (float) $activity->costo;
+                    $data['origen_ejecucion'] = $activity->origen;
                 }
             }
             $record->fill(array_intersect_key($data, array_flip(['finca_id', 'nombre', 'fecha', 'estado', ...$relations])));
@@ -278,6 +456,13 @@ class ProductionService
             $record->version = $id ? $record->version + 1 : 1;
             $record->dispositivo = mb_substr((string) $r->userAgent(), 0, 255);
             $record->save();
+            if ($type === 'planes_siembra') {
+                app(PlantingPlans::class)->schedule($record);
+            }
+            if ($type === 'cultivos' && ! $id) {
+                $plot->parametros = array_replace($plot->parametros ?? [], ['estado_agronomico' => 'sembrado']);
+                $plot->save();
+            }
             $this->rememberCatalogs($r, $farm->id, $definition['fields'], $data);
             if ($type === 'costos' && $record->actividad_id) {
                 $this->syncActivityCosts($record->actividad_id);
@@ -364,6 +549,12 @@ class ProductionService
             }
             $data = Validator::make($r->all(), ProductionSchema::rules(ProductionSchema::parameters($type)))->validate();
             if ($type === 'finca') {
+                if (isset($data['pendiente_min']) !== isset($data['pendiente_max'])) {
+                    $this->invalid('pendiente_max', 'Indica los dos extremos del rango de pendiente.');
+                }
+                if (isset($data['pendiente_min'], $data['pendiente_max']) && $data['pendiente_min'] > $data['pendiente_max']) {
+                    $this->invalid('pendiente_max', 'La pendiente máxima debe ser igual o mayor que la mínima.');
+                }
                 $area = array_sum(array_map(fn ($key) => (float) ($data[$key] ?? 0), ['area_productiva', 'area_conservacion', 'area_infraestructura', 'area_sin_uso']));
                 if (round($area, 2) > (float) $entity->hectareas_totales) {
                     $this->invalid('area_productiva', 'El desglose supera la superficie total de la finca.');
@@ -401,6 +592,51 @@ class ProductionService
 
             return $entity->fresh();
         }, 3);
+    }
+
+    private function nextHarvestCode(string $date): string
+    {
+        $year = Carbon::parse($date)->year;
+        $sequence = DB::table('harvest_sequences')->where('year', $year);
+        DB::table('harvest_sequences')->insertOrIgnore(['year' => $year, 'last_number' => 0]);
+        $next = (int) $sequence->lockForUpdate()->first()->last_number;
+        do {
+            $code = sprintf('COS-%04d-%06d', $year, ++$next);
+        } while (ProductionRecord::withTrashed()->where('tipo', 'cosechas')
+            ->where(fn ($query) => $query->where('datos->codigo_cosecha', $code)->orWhere('datos->lote_producto', $code))->exists());
+        $sequence->update(['last_number' => $next]);
+
+        return $code;
+    }
+
+    private function validateHarvestInterval(Finca $farm, array &$data): void
+    {
+        $harvestDate = Carbon::parse($data['fecha'], 'America/Bogota')->startOfDay();
+        $releaseDate = ProductionRecord::where('tipo', 'sanidad_tratamientos')
+            ->where('finca_id', $farm->id)
+            ->where('lote_id', $data['lote_id'])
+            ->where('estado', 'aplicado')
+            ->where('fecha', '<=', $harvestDate->toDateString())
+            ->when(! empty($data['cultivo_id']), fn ($query) => $query->where('cultivo_id', $data['cultivo_id']))
+            ->when(! empty($data['ciclo_id']), fn ($query) => $query->where(
+                fn ($scope) => $scope->where('ciclo_id', $data['ciclo_id'])->orWhereNull('ciclo_id')
+            ))
+            ->get(['fecha', 'datos'])
+            ->filter(fn ($treatment) => ($treatment->datos['carencia_dias'] ?? 0) > 0)
+            ->max(fn ($treatment) => Carbon::parse($treatment->fecha, 'America/Bogota')
+                ->addDays((int) $treatment->datos['carencia_dias'] + 1)->toDateString());
+
+        $data['conforme_carencia'] = true;
+        if ($releaseDate === null || $harvestDate->toDateString() >= $releaseDate) {
+            return;
+        }
+
+        if (($farm->parametros['control_carencia'] ?? 'bloqueo') !== 'advertencia') {
+            $this->invalid('fecha', "La cosecha sigue en periodo de carencia. Primera fecha habilitada: {$releaseDate}.");
+        }
+
+        $data['conforme_carencia'] = false;
+        $data['carencia_hasta'] = $releaseDate;
     }
 
     private function validatePolygon(string $json): void

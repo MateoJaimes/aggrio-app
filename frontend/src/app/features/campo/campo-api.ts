@@ -58,6 +58,8 @@ export interface Reading {
   origen: string;
 }
 export interface Evidence {
+  nombre_original?: string | null;
+  tipo_documental?: string | null;
   id: number;
   tipo_archivo: string;
   contenido_texto: string | null;
@@ -68,6 +70,10 @@ export interface Evidence {
   transcription_status: string;
   transcription_text: string | null;
 }
+export const DOCUMENT_TYPES = [
+  ['escritura', 'Escritura'], ['certificado', 'Certificado'], ['mapa', 'Mapa'],
+  ['concesion', 'Concesión'], ['analisis', 'Análisis'], ['otro', 'Otro'],
+];
 export interface Page<T> {
   data: T[];
   current_page: number;

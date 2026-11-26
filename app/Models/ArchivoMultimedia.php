@@ -22,6 +22,7 @@ class ArchivoMultimedia extends Model
         'peso_bytes',
         'categoria', // 🚀 Añadimos la nueva columna aquí
         'storage_disk', 'transcription_status', 'transcription_text', 'captured_at', 'latitud', 'longitud', 'gps_precision',
+        'nombre_original', 'tipo_documental', 'sha256',
     ];
 
     // Relación polimórfica principal

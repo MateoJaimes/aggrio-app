@@ -43,6 +43,7 @@ class EvidenceService
                 'id' => (string) Str::uuid(), 'user_id' => $r->user()->id, 'modelo_tipo' => $data['modelo_tipo'], 'modelo_id' => $data['modelo_id'],
                 'storage_disk' => config('evidence.disk'),
                 'file_key' => 'documentos/usuario_'.$r->user()->id.'/'.Str::uuid().'.'.$ext,
+                'nombre_original' => $this->attachmentName($data['filename'], $ext),
                 'mime_type' => $data['mime_type'], 'size_bytes' => $data['size_bytes'] ?? $limit, 'expires_at' => now()->addMinutes(15),
             ]);
         }, 3);
@@ -100,6 +101,7 @@ class EvidenceService
             'archivos_subidos' => 'nullable|array|max:'.config('evidence.max_files'),
             'archivos_subidos.*.upload_id' => 'nullable|uuid', 'archivos_subidos.*.ruta_archivo' => 'required|string|max:255',
             'captured_at' => 'nullable|date|before_or_equal:now', 'latitud' => 'nullable|numeric|between:-90,90',
+            'tipo_documental' => 'nullable|in:escritura,certificado,mapa,concesion,analisis,otro',
             'longitud' => 'nullable|numeric|between:-180,180', 'gps_precision' => 'nullable|numeric|min:0|max:100000']);
         $entity = $this->access->entity($r, $data['modelo_tipo'], $data['modelo_id'], true);
         if (empty($data['archivos_subidos']) && ! $r->filled('texto')) {
@@ -129,12 +131,7 @@ class EvidenceService
                     if (! is_resource($stream)) {
                         abort(503, 'No se pudo verificar el archivo.');
                     }
-                    try {
-                        $prefix = fread($stream, 65536);
-                    } finally {
-                        fclose($stream);
-                    }
-                    $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer($prefix);
+                    [$mime, $checksum] = $this->inspect($stream);
                 } catch (ValidationException $e) {
                     throw $e;
                 } catch (\Throwable $e) {
@@ -154,18 +151,16 @@ class EvidenceService
                 $disk->setVisibility($finalKey, 'private');
                 $finalStream = $disk->readStream($finalKey);
                 abort_unless(is_resource($finalStream), 503, 'No se pudo verificar el archivo confirmado.');
-                try {
-                    $finalMime = (new \finfo(FILEINFO_MIME_TYPE))->buffer(fread($finalStream, 65536));
-                } finally {
-                    fclose($finalStream);
-                }
-                if ($disk->size($finalKey) !== $size || $finalMime !== $mime) {
+                [$finalMime, $finalChecksum] = $this->inspect($finalStream);
+                if ($disk->size($finalKey) !== $size || $finalMime !== $mime || $finalChecksum !== $checksum) {
                     $disk->delete($finalKey);
                     throw ValidationException::withMessages(['archivos_subidos' => 'La carga cambió durante la confirmación. Intenta de nuevo.']);
                 }
                 $kind = explode('/', $ticket->mime_type)[0];
                 $a = $entity->archivos()->create($metadata + [
                     'ruta_archivo' => $finalKey, 'storage_disk' => $ticket->storage_disk, 'peso_bytes' => $size,
+                    'nombre_original' => $ticket->nombre_original, 'sha256' => $finalChecksum,
+                    'tipo_documental' => in_array($kind, ['image', 'audio', 'video'], true) ? null : ($data['tipo_documental'] ?? 'otro'),
                     'tipo_archivo' => match ($kind) {
                         'image' => 'imagen', 'audio' => 'audio', 'video' => 'video', default => 'documento'
                     },
@@ -191,5 +186,36 @@ class EvidenceService
 
             return $result;
         }, 3);
+    }
+
+    private function inspect($stream): array
+    {
+        try {
+            $prefix = fread($stream, 65536);
+            if ($prefix === false) {
+                abort(503, 'No se pudo leer el archivo.');
+            }
+            $hash = hash_init('sha256');
+            hash_update($hash, $prefix);
+            hash_update_stream($hash, $stream);
+
+            return [(new \finfo(FILEINFO_MIME_TYPE))->buffer($prefix), hash_final($hash)];
+        } finally {
+            fclose($stream);
+        }
+    }
+
+    private function attachmentName(string $original, string $extension): string
+    {
+        $filename = basename(str_replace('\\', '/', $original));
+        $filename = trim(preg_replace('/[\p{C}\/]/u', '', $filename) ?? '');
+        $stem = pathinfo($filename, PATHINFO_FILENAME);
+        $suffix = pathinfo($filename, PATHINFO_EXTENSION);
+        $equivalents = ['jpg' => ['jpg', 'jpeg'], 'm4a' => ['m4a', 'mp4']];
+        if (! in_array(strtolower($suffix), $equivalents[$extension] ?? [$extension], true)) {
+            $suffix = $extension;
+        }
+
+        return (mb_substr($stem, 0, 240) ?: 'evidencia').'.'.$suffix;
     }
 }

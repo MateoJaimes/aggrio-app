@@ -1,6 +1,6 @@
 import { Lote } from '../../lots/models/lote.model';
 
-export type TipoMedicion = 'temperatura' | 'humedad_suelo' | 'radiacion_solar' | 'humedad_ambiente';
+export type TipoMedicion = (typeof TIPOS_MEDICION)[number]['value'];
 
 export interface LecturaIot {
   id: number;
@@ -24,16 +24,17 @@ export interface LecturaIotPayload {
   fecha_medicion: string;
 }
 
-export const TIPOS_MEDICION: ReadonlyArray<{ value: TipoMedicion; label: string }> = [
-  { value: 'temperatura', label: 'Temperatura' },
-  { value: 'humedad_suelo', label: 'Humedad del suelo' },
-  { value: 'radiacion_solar', label: 'Radiación solar' },
-  { value: 'humedad_ambiente', label: 'Humedad ambiente' },
-];
-
-export const UNIDADES_POR_MEDICION: Record<TipoMedicion, readonly string[]> = {
-  temperatura: ['°C'],
-  humedad_suelo: ['%'],
-  radiacion_solar: ['W/m2'],
-  humedad_ambiente: ['%'],
-};
+export const TIPOS_MEDICION = [
+  { value: 'temperatura', label: 'Temperatura', unit: '°C' },
+  { value: 'temperatura_maxima', label: 'Temperatura máxima', unit: '°C' },
+  { value: 'temperatura_minima', label: 'Temperatura mínima', unit: '°C' },
+  { value: 'temperatura_suelo', label: 'Temperatura del suelo', unit: '°C' },
+  { value: 'humedad_suelo', label: 'Humedad del suelo', unit: '%' },
+  { value: 'radiacion_solar', label: 'Radiación solar', unit: 'W/m2' },
+  { value: 'humedad_ambiente', label: 'Humedad ambiente', unit: '%' },
+  { value: 'precipitacion', label: 'Precipitación', unit: 'mm' },
+  { value: 'velocidad_viento', label: 'Velocidad del viento', unit: 'm/s' },
+  { value: 'direccion_viento', label: 'Dirección del viento', unit: '°' },
+  { value: 'ph_agua', label: 'pH del agua', unit: 'pH' },
+  { value: 'conductividad_agua', label: 'Conductividad eléctrica del agua', unit: 'mS/cm' },
+] as const;

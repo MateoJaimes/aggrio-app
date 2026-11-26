@@ -12,7 +12,6 @@ import {
   LecturaIotPayload,
   TipoMedicion,
   TIPOS_MEDICION,
-  UNIDADES_POR_MEDICION,
 } from '../models/lectura-iot.model';
 import { LecturaIotAdminService } from '../services/lectura-iot-admin.service';
 
@@ -116,7 +115,8 @@ export class IotReadingForm implements OnInit {
   }
 
   unidadesActuales(): readonly string[] {
-    return UNIDADES_POR_MEDICION[this.tipoMedicionSeleccionado()];
+    const unit = this.tiposMedicion.find((type) => type.value === this.tipoMedicionSeleccionado())?.unit;
+    return unit ? [unit] : [];
   }
 
   submit(): void {

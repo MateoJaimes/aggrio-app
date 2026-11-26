@@ -107,9 +107,11 @@ Route::middleware(['auth:sanctum', 'abilities:api:access', 'approved.account'])-
         Route::get('/exportar', 'export');
         Route::get('/exportar/{type}', 'exportRecords');
         Route::post('/guia', 'guide');
+        Route::post('/recomendaciones/{id}/orden', 'recommendationOrder')->whereNumber('id');
         Route::post('/siembras', 'planting');
         Route::put('/parametros/{type}/{id}', 'parameters')->where('type', 'finca|lote');
         Route::get('/historial/{type}/{id}', 'history')->where('type', 'finca|lote|registro');
+        Route::get('/cronologia/{type}/{id}', 'timeline')->where('type', 'finca|lote');
         Route::post('/registros/{type}', 'save');
         Route::put('/registros/{type}/{id}', 'save');
         Route::delete('/registros/{id}', 'archive');

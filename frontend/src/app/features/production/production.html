@@ -1,4 +1,4 @@
-<div class="production-shell">
+<div class="production-shell" [class.printing-harvest]="detail()?.['entity']?.tipo === 'cosechas'">
   <app-sidebar
     [variant]="auth.isSuperAdmin() ? 'admin' : 'producer'"
     activeSection="produccion"
@@ -331,25 +331,128 @@
                   <th>Esperado</th>
                   <th>Recogido</th>
                   <th>Unidad</th>
+                  <th>Esperado / real (kg)</th>
+                  <th>Esperado / real (kg/ha)</th>
+                  <th>Desviación</th>
                 </tr>
               </thead>
               <tbody>
                 @for (c of r['rendimientos']; track c.id) {
                   <tr>
-                    <td>{{ c.nombre }}</td>
+                    <td>{{ c.nombre }} <small>{{ plotName(c.lote_id) }}</small></td>
                     <td>{{ c.esperado }}</td>
                     <td>{{ c.real }}</td>
                     <td>{{ c.unidad }}</td>
+                    <td>{{ c.esperado_kg ?? '—' }} / {{ c.real_kg ?? '—' }}</td>
+                    <td>{{ c.esperado_kg_ha ?? '—' }} / {{ c.real_kg_ha ?? '—' }}</td>
+                    <td>{{ c.desviacion_porcentaje == null ? '—' : c.desviacion_porcentaje + ' %' }}</td>
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="4">Registra tu primera cosecha para ver la comparación.</td>
+                    <td colspan="7">Registra tu primera cosecha para ver la comparación.</td>
                   </tr>
                 }
               </tbody>
             </table>
           </div>
         </details>
+        @if (r['concesiones_por_vencer']?.length) {
+          <section class="card">
+            <h2>Concesiones de agua por vencer o vencidas</h2>
+            @for (source of r['concesiones_por_vencer']; track source.id) {
+              <p>{{ source.nombre }} · Vencimiento {{ source.datos.vencimiento }}
+                <button class="text-button" (click)="history('registro', source)">Ver fuente</button>
+              </p>
+            }
+          </section>
+        }
+        @if (r['riego_por_contexto']?.length) {
+          <details class="card">
+            <summary>Consumo de agua de riego</summary>
+            @for (item of r['riego_por_contexto']; track $index) {
+              <p>{{ plotName(item.lote_id) }} · {{ relationName(item.cultivo_id) }} · {{ relationName(item.ciclo_id) }}
+                · {{ item.volumen_m3 }} m³
+                @if (item.riego_l_kg !== null) {
+                  · {{ item.riego_l_kg }} L/kg
+                }
+              </p>
+            }
+          </details>
+        }
+        @if (r['costos_por_rubro']; as costGroups) {
+          <details class="card">
+            <summary>Costos por rubro</summary>
+            @for (rubro of costGroups; track rubro.rubro) {
+              <p>{{ label(rubro.rubro) }} · {{ currency(rubro.costo) }}</p>
+            } @empty {
+              <p>No hay costos en este periodo.</p>
+            }
+          </details>
+        }
+        @if (r['presupuesto_por_ciclo']?.length) {
+          <details class="card">
+            <summary>Presupuesto del ciclo frente al costo real</summary>
+            <p>Se compara el presupuesto total del ciclo con el gasto de las fechas seleccionadas.</p>
+            @for (plan of r['presupuesto_por_ciclo']; track plan.id) {
+              <h3>{{ plan.nombre }}</h3>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Rubro</th><th>Presupuesto</th><th>Costo real</th><th>Desviación</th><th>Desviación (%)</th></tr></thead>
+                <tbody>
+                  @for (item of plan.rubros; track item.rubro) {
+                    <tr><td>{{ label(item.rubro) }}</td><td>{{ currency(item.presupuesto) }}</td>
+                      <td>{{ currency(item.real) }}</td><td>{{ currency(item.desviacion) }}</td>
+                      <td>{{ item.desviacion_porcentaje === null ? '—' : item.desviacion_porcentaje + ' %' }}</td></tr>
+                  }
+                </tbody>
+              </table></div>
+            }
+          </details>
+        }
+        @if (r['monitoreos_plantas']?.length) {
+          <details class="card">
+            <summary>Estadísticas por lote y fecha de monitoreo</summary>
+            @for (sample of r['monitoreos_plantas']; track $index) {
+              <h3>{{ plotName(sample.lote_id) }} · {{ sample.fecha }} · {{ sample.plantas }} plantas</h3>
+              @for (measure of sample.variables | keyvalue; track measure.key) {
+                <p>{{ label(measure.key) }} · Media {{ $any(measure.value).media }} ·
+                  Desviación muestral {{ $any(measure.value).desviacion ?? '—' }} ·
+                  CV {{ $any(measure.value).cv === null ? '—' : $any(measure.value).cv + ' %' }}</p>
+              }
+            }
+          </details>
+        }
+        @if (r['proyeccion_mensual']?.length) {
+          <details class="card">
+            <summary>Proyección mensual de cosecha</summary>
+            @for (month of r['proyeccion_mensual']; track month.mes) {
+              <p><strong>{{ month.mes }}</strong> · {{ month.kg | number:'1.0-2' }} kg · {{ month.planes }} planes aprobados</p>
+              <ul>
+                @for (farm of month.fincas; track farm.finca_id) {
+                  <li>{{ farm.finca }} · {{ farm.kg | number:'1.0-2' }} kg</li>
+                }
+              </ul>
+            }
+          </details>
+        }
+        @if (r['establecimiento_por_lote']?.length) {
+          <details class="card">
+            <summary>Costos de establecimiento</summary>
+            @for (item of r['establecimiento_por_lote']; track item.lote_id) {
+              <p>{{ plotName(item.lote_id) }} · {{ currency(item.costo) }} · {{ currency(item.costo_ha) }}/ha</p>
+            }
+          </details>
+        }
+        @if (r['cumplimiento_labores']; as work) {
+          <details class="card">
+            <summary>Cumplimiento y productividad de labores</summary>
+            <p>{{ work.a_tiempo }} de {{ work.vencidas_o_ejecutadas }} labores programadas, vencidas o ejecutadas, se completaron a tiempo.
+              @if (work.porcentaje !== null) { <strong>{{ work.porcentaje }} %</strong> }
+            </p>
+            @for (item of work.productividad; track item.actividad + ':' + item.unidad) {
+              <p>{{ label(item.actividad) }} · {{ item.unidades_por_jornal }} {{ item.unidad }} por jornal</p>
+            }
+          </details>
+        }
       }
     } @else if (section() === 'parametros') {
       <div class="two-columns">
@@ -451,6 +554,15 @@
                     <span class="badge">{{
                       row.deleted_at ? 'Archivado' : label(row.estado)
                     }}</span>
+                    @if (row.datos?.['carencia_hasta']) {
+                      <strong>No conforme por carencia</strong>
+                    }
+                    @if (row.datos?.['origen_ejecucion']; as origin) {
+                      <small>{{ label(origin) }}</small>
+                    }
+                    @if (row.datos?.['alerta_peso']) {
+                      <strong>Alerta por diferencia de peso</strong>
+                    }
                   }
                 </td>
                 <td>
@@ -472,10 +584,13 @@
                         Revisar resultado
                       </button>
                     }
+                    @if (section() === 'sanidad_seguimientos' && !row.deleted_at && row.datos?.['siguiente_accion']) {
+                      <button type="button" class="secondary" [disabled]="busy()" (click)="createRecommendationOrder(row)">Crear orden de trabajo</button>
+                    }
                     <button
                       class="text-button"
                       (click)="open(row)"
-                      [disabled]="busy() || !!row.deleted_at"
+                      [disabled]="busy() || !!row.deleted_at || (section() === 'ciclos' && row.estado === 'cerrado' && !auth.isSuperAdmin())"
                     >
                       Editar
                     </button>
@@ -525,7 +640,10 @@
               <strong>{{ label(activity.tipo_actividad) }}</strong
               ><small
                 >{{ plotName(activity.lote_id) }} · {{ activity.fecha }} ·
-                {{ currency(activity.costo) }}</small
+                {{ currency(activity.costo) }}
+                @if (activity.origen) {
+                  · {{ label(activity.origen) }}
+                }</small
               >
             </article>
           }
@@ -612,7 +730,7 @@
                 *<input name="fecha" type="date" [(ngModel)]="model['fecha']" required
               /></label>
             }
-            @if (stepHas('$state') || (showOptional && editing && section() === 'ciclos')) {
+            @if (stepHas('$state') || section() === 'planes_siembra' || (showOptional && editing && section() === 'ciclos')) {
               <label
                 >{{
                   section() === 'labores'
@@ -667,10 +785,10 @@
           @for (f of currentFields(); track f.key) {
             @if (visible(f)) {
               <label [class.wide]="f.type === 'geojson'"
-                >{{ fieldLabel(f) }} {{ f.required ? '*' : '' }}
+                >{{ fieldLabel(f) }} {{ fieldRequired(f) ? '*' : '' }}
                 @switch (f.type) {
                   @case ('select') {
-                    <select [name]="f.key" [(ngModel)]="model[f.key]" [required]="f.required">
+                    <select [name]="f.key" [(ngModel)]="model[f.key]" [required]="fieldRequired(f)">
                       <option [ngValue]="null">Selecciona</option>
                       @for (o of options(f); track o) {
                         <option [value]="o">{{ label(o) }}</option>
@@ -682,7 +800,7 @@
                       [name]="f.key"
                       [(ngModel)]="model[f.key]"
                       (ngModelChange)="modelChanged(f.key)"
-                      [required]="f.required"
+                      [required]="fieldRequired(f)"
                       [disabled]="!!editing"
                     >
                       <option [ngValue]="null">{{ emptyRelationLabel(f) }}</option>
@@ -699,7 +817,7 @@
                       [(ngModel)]="model[f.key]"
                       (ngModelChange)="modelChanged(f.key)"
                       [attr.list]="'options-' + f.key"
-                      [required]="f.required"
+                      [required]="fieldRequired(f)"
                       maxlength="255"
                       placeholder="Selecciona o escribe una opción"
                     /><datalist [id]="'options-' + f.key">
@@ -720,7 +838,7 @@
                       [name]="f.key"
                       type="date"
                       [(ngModel)]="model[f.key]"
-                      [required]="f.required"
+                      [required]="fieldRequired(f)"
                     />
                   }
                   @case ('geojson') {
@@ -777,9 +895,9 @@
                     <input
                       [name]="f.key"
                       [type]="
-                        ['number', 'integer', 'money', 'temperature'].includes(f.type)
+                        ['number', 'integer', 'money', 'temperature', 'latitude', 'longitude'].includes(f.type)
                           ? 'number'
-                          : 'text'
+                          : f.type === 'time' ? 'time' : 'text'
                       "
                       [attr.min]="
                         f.type === 'temperature'
@@ -791,7 +909,7 @@
                       [attr.step]="f.type === 'integer' ? '1' : 'any'"
                       [readOnly]="f.key === 'costo_real' && hasCostBreakdown()"
                       [(ngModel)]="model[f.key]"
-                      [required]="f.required"
+                      [required]="fieldRequired(f)"
                     />
                   }
                 }
@@ -800,6 +918,11 @@
                 }
               </label>
             }
+          }
+          @if (editing?.estado === 'cerrado' && section() === 'ciclos' && model['estado'] === 'activo' && formStep === steps().length - 1) {
+            <label class="wide">Motivo de reapertura
+              <textarea name="motivo_reapertura" [(ngModel)]="model['motivo']" maxlength="1000" required></textarea>
+            </label>
           }
           @if (section() !== 'parametros' && formStep === steps().length - 1) {
             <label class="wide"
@@ -870,7 +993,7 @@
   </div>
 }
 @if (detail(); as d) {
-  <div class="overlay">
+  <div class="overlay" [class.printing-harvest]="d['entity'].tipo === 'cosechas'">
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="history-title">
       <header>
         <h2 id="history-title">Trazabilidad · {{ d['entity'].nombre }}</h2>
@@ -884,10 +1007,46 @@
         <div>
           <p>{{ d['entity'].uuid }}</p>
           <a [href]="d['url']">Abrir registro</a>
+          @if (d['entity'].tipo === 'cosechas') {
+            <button type="button" class="secondary" (click)="printHarvestLabel()">Imprimir etiqueta</button>
+          }
           <p>Versión {{ d['entity'].version ?? '—' }} · {{ d['entity'].dispositivo }}</p>
         </div>
       </div>
       <h3>Datos actuales</h3>
+      @if (d['entity'].tipo === 'planes_siembra') {
+        <p>Siembra prevista {{ d['entity'].fecha }} · Cosecha proyectada {{ d['entity'].datos.fecha_cosecha_proyectada }}</p>
+        <p>{{ d['entity'].datos.plantas_previstas }} plantas · {{ d['entity'].datos.densidad_prevista }} plantas/ha · {{ d['entity'].datos.produccion_proyectada_kg }} kg previstos</p>
+      }
+      @if (d['entity'].datos?.peso_neto_kg; as netWeight) {
+        <p>Peso neto <strong>{{ netWeight }} kg</strong></p>
+      }
+      @if (d['entity'].datos?.volumen_mm; as depth) {
+        <p>Lámina de riego <strong>{{ depth }} mm</strong></p>
+      }
+      @if (d['entity'].tipo === 'recepciones') {
+        <p>Diferencia de peso <strong>{{ d['entity'].datos.diferencia_kg }} kg ({{ d['entity'].datos.diferencia_porcentaje }} %)</strong></p>
+        @if (d['entity'].datos.alerta_peso) {
+          <p class="message error" role="status">Diferencia de peso superior al 2 %.</p>
+        }
+      }
+      @if (d['entity'].estado === 'cerrado' && d['entity'].datos?.cierre; as closure) {
+        <p>Cierre {{ closure.fecha }} · Costos {{ currency(closure.costos) }} · Ingresos {{ currency(closure.ingresos) }}</p>
+      }
+      @if (d['entity'].datos?.fin_carencia; as intervalEnd) {
+        <p>Fin del periodo de carencia registrado <strong>{{ intervalEnd }}</strong></p>
+      }
+      @if (d['entity'].tipo === 'cosechas') {
+        <p>Código de cosecha <strong>{{ d['entity'].datos?.codigo_cosecha ?? d['entity'].datos?.lote_producto }}</strong></p>
+        @if (d['entity'].datos?.perdida_porcentaje !== undefined) {
+          <p>Pérdida registrada <strong>{{ d['entity'].datos.perdida_porcentaje }} %</strong></p>
+        }
+        @if (d['entity'].datos?.carencia_hasta; as releaseDate) {
+          <p class="message error" role="status">Cosecha no conforme por carencia. Primera fecha habilitada: {{ releaseDate }}.</p>
+        } @else if (d['entity'].datos?.conforme_carencia === true) {
+          <p>Carencia verificada según las aplicaciones registradas.</p>
+        }
+      }
       @if (d['entity'].datos?.incidencia_porcentaje !== undefined) {
         <p>
           Incidencia registrada: <strong>{{ d['entity'].datos.incidencia_porcentaje }} %</strong>
@@ -907,13 +1066,95 @@
           {{ d['entity'].edad_anos }} años.
         </p>
       }
-      <h3>Registros relacionados</h3>
-      @for (r of d['related']; track r.id) {
-        <button class="list-link" (click)="history('registro', r)">
-          {{ r.nombre }} · {{ label(r.tipo) }} · {{ r.fecha }}
-        </button>
-      } @empty {
-        <p>No hay movimientos relacionados.</p>
+      @if (d['etapas']?.length) {
+        <h3>Historial fenológico</h3>
+        @for (stage of d['etapas']; track stage.id) {
+          <p>{{ stage.fecha }} · {{ label(stage.etapa) }} · {{ stage.porcentaje }} % · {{ stage.responsable }}
+            @if (stage.duracion_dias !== null) {
+              · {{ stage.duracion_dias }} días hasta la siguiente etapa
+            }
+          </p>
+        }
+      }
+      @if (d['rendimientos']?.length) {
+        <h3>Rendimiento de los ciclos del lote</h3>
+        @for (cycle of d['rendimientos']; track cycle.id) {
+          <p>{{ cycle.nombre }} · {{ cycle.real }} / {{ cycle.esperado }} {{ cycle.unidad }}
+            @if (cycle.real_kg_ha !== null) {
+              · {{ cycle.real_kg_ha }} kg/ha reales
+            }
+            <button type="button" class="text-button" (click)="history('registro', cycle)">Ver ciclo</button>
+          </p>
+        }
+      }
+      @if (detailType === 'registro') {
+        <h3>Registros relacionados</h3>
+        @for (r of d['related']; track r.id) {
+          <button class="list-link" (click)="history('registro', r)">
+            {{ r.nombre }} · {{ label(r.tipo) }} · {{ r.fecha }}
+          </button>
+        } @empty {
+          <p>No hay movimientos relacionados.</p>
+        }
+      } @else {
+        <h3>Línea de tiempo</h3>
+        <form class="form-grid" (ngSubmit)="loadTimeline()">
+          @if (detailType === 'finca') {
+            <label>Lote
+              <select name="lote_cronologia" [(ngModel)]="timelineFilters.lote_id">
+                <option [ngValue]="0">Todos los lotes</option>
+                @for (plot of data()?.lotes ?? []; track plot.id) {
+                  @if (plot.finca_id === detailId) {
+                    <option [ngValue]="plot.id">{{ plot.nombre }}</option>
+                  }
+                }
+              </select>
+            </label>
+          }
+          <label>Módulo
+            <select name="modulo_cronologia" [(ngModel)]="timelineFilters.modulo">
+              <option value="">Todos los módulos</option>
+              @for (module of (data()?.schemas ?? {}) | keyvalue; track module.key) {
+                @if (module.key !== 'catalogos') {
+                  <option [value]="module.key">{{ module.value.label }}</option>
+                }
+              }
+              <option value="mediciones">Mediciones</option>
+              <option value="evidencias">Evidencias</option>
+            </select>
+          </label>
+          <label>Desde <input type="date" name="inicio_cronologia" [(ngModel)]="timelineFilters.desde" /></label>
+          <label>Hasta <input type="date" name="fin_cronologia" [(ngModel)]="timelineFilters.hasta" /></label>
+          <button type="submit" class="secondary" [disabled]="timelineLoading()">Filtrar eventos</button>
+        </form>
+        @if (timelineError()) {
+          <p class="message error" role="alert">{{ timelineError() }}</p>
+        } @else if (timelineLoading()) {
+          <p role="status">Cargando eventos…</p>
+        } @else if (timeline(); as events) {
+          @for (event of events.data; track event.recurso + ':' + event.id) {
+            <p>
+              <strong>{{ event.fecha }}</strong> · {{ sectionLabel(event.modulo) }} · {{ label(event.titulo) }}
+              @if (event.lote_id) {
+                · {{ plotName(event.lote_id) }}
+              }
+              @if (event.deleted_at) {
+                · Archivado
+              }
+              @if (event.recurso === 'registro') {
+                <button type="button" class="text-button" (click)="history('registro', event)">Ver detalle</button>
+              }
+            </p>
+          } @empty {
+            <p>No hay eventos con esos filtros.</p>
+          }
+          @if (events.last_page > 1) {
+            <div class="actions">
+              <button type="button" class="secondary" [disabled]="events.current_page === 1" (click)="loadTimeline(events.current_page - 1)">Anterior</button>
+              <button type="button" class="secondary" [disabled]="events.current_page >= events.last_page" (click)="loadTimeline(events.current_page + 1)">Siguiente</button>
+            </div>
+          }
+        }
       }
       <h3>Evidencias</h3>
       @for (e of evidence(); track e.id) {
@@ -926,7 +1167,8 @@
             }
           </small>
           @if (e.ruta_archivo) {
-            <button class="secondary" (click)="download(e.id)">Descargar archivo</button>
+            <button class="secondary" (click)="download(e.id, e.nombre_original)">Descargar {{ e.nombre_original || 'archivo' }}</button>
+            @if (e.tipo_documental) { <small>{{ label(e.tipo_documental) }}</small> }
           }
         </article>
       } @empty {
@@ -941,6 +1183,15 @@
       ><label
         >Foto, documento, audio o video<input type="file" (change)="chooseFile($event)"
       /></label>
+      @if (file?.type === 'application/pdf') {
+        <label>Tipo documental
+          <select [(ngModel)]="documentType">
+            @for (type of documentTypes; track type[0]) {
+              <option [value]="type[0]">{{ type[1] }}</option>
+            }
+          </select>
+        </label>
+      }
       <div class="actions">
         <button class="secondary" (click)="captureGps()">Añadir ubicación GPS</button
         ><button
@@ -1003,4 +1254,13 @@
       }
     </section>
   </div>
+}
+@if (detail(); as printable) {
+  @if (printable['entity'].tipo === 'cosechas') {
+    <section class="harvest-print-label">
+      <h1>{{ printable['entity'].datos?.codigo_cosecha ?? printable['entity'].datos?.lote_producto }}</h1>
+      <p>{{ printable['entity'].nombre }} · {{ printable['entity'].fecha }}</p>
+      <img [src]="printable['qr']" alt="Código QR de la cosecha" width="140" height="140" />
+    </section>
+  }
 }
