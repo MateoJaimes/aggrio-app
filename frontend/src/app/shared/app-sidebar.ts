@@ -1,14 +1,16 @@
+import { BrandLogo } from './brand-logo';
 import { Component, Input, OnInit, inject, output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { SessionMenu } from '../core/auth/session-menu';
 import { AuthService } from '../core/auth/auth.service';
 import { ThemeService } from '../core/theme/theme.service';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, SessionMenu],
+  imports: [BrandLogo, RouterLink, RouterLinkActive, SessionMenu],
   templateUrl: './app-sidebar.html',
   styleUrl: './app-sidebar.scss',
 })
@@ -64,8 +66,10 @@ export class AppSidebar implements OnInit {
     '/accounts',
     '/configuracion',
   ].map((path) => this.adminItems.find((item) => item.path === path)!);
-  readonly supervisionItems = this.adminItems.filter((item) =>
-    ['/lots', '/activities', '/iot', '/multimedia'].includes(item.path),
+  readonly supervisionItems = this.adminItems.filter(
+    (item) =>
+      ['/lots', '/activities', '/multimedia'].includes(item.path) ||
+      (item.path === '/iot' && environment.iotEnabled),
   );
   readonly producerItems: {
     id: string;
@@ -104,15 +108,12 @@ export class AppSidebar implements OnInit {
       path: '/produccion',
       area: 'dinero',
     },
-    {
-      id: 'perfil',
-      label: 'Mi cuenta',
-      icon: 'M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
-    },
   ];
   ngOnInit() {
     this.title.setTitle(
-      this.variant === 'admin' ? 'Aggrio | Panel administrativo' : 'Aggrio | Mi campo',
+      this.variant === 'admin'
+        ? 'CAMPUS AGRO · IA LAB | Panel administrativo'
+        : 'CAMPUS AGRO · IA LAB | Mi campo',
     );
   }
   select(id: string) {

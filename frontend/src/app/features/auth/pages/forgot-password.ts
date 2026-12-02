@@ -1,3 +1,5 @@
+import { FIELD_VALIDATION } from '../../../shared/field-validation';
+import { BrandLogo } from '../../../shared/brand-logo';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +11,7 @@ import { errorMessage } from '../error-message';
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [...FIELD_VALIDATION, BrandLogo, CommonModule, FormsModule, RouterLink],
   templateUrl: './forgot-password.html',
   styleUrl: './auth-shell.scss',
 })

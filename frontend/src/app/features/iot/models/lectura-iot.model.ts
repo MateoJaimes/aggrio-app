@@ -1,4 +1,10 @@
 import { Lote } from '../../lots/models/lote.model';
+import measurementRanges from '../../../../../../resources/data/measurement-limits.json';
+
+export function measurementLimits(type: TipoMedicion) {
+  const [, min, max] = measurementRanges[type];
+  return { min: Number(min), max: Number(max) };
+}
 
 export type TipoMedicion = (typeof TIPOS_MEDICION)[number]['value'];
 

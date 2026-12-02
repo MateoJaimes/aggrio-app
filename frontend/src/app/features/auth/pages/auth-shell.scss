@@ -23,34 +23,14 @@
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-.brand-mark {
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  place-items: center;
-  border-radius: 0.8rem;
-  background: var(--aggrio-primary);
-  color: #fff;
-  font-weight: 800;
-}
-.brand strong {
-  display: block;
-  letter-spacing: -0.02em;
-}
-.brand small {
-  display: block;
-  color: var(--aggrio-muted);
-  font-size: 0.72rem;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto 2rem;
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--aggrio-primary);
+  color: var(--aggrio-link);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12rem;
@@ -81,14 +61,14 @@ h1 {
   width: 100%;
   padding: 0.8rem 0.9rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 0.75rem;
+  border-radius: var(--aggrio-control-radius);
   box-sizing: border-box;
   font: inherit;
   background: var(--aggrio-surface);
 }
 .field input:focus {
-  outline: 3px solid #bfdbfe;
-  border-color: var(--aggrio-primary);
+  outline: 3px solid var(--aggrio-focus-ring);
+  border-color: var(--aggrio-link);
 }
 .field input:disabled {
   background: var(--aggrio-surface-muted);
@@ -128,7 +108,7 @@ h1 {
 }
 .peek:hover {
   background: var(--aggrio-primary-soft);
-  color: #841319;
+  color: var(--aggrio-link);
 }
 .peek:focus-visible {
   outline: 2px solid var(--aggrio-primary);
@@ -150,7 +130,7 @@ h1 {
   width: 100%;
   padding: 0.85rem 1rem;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: var(--aggrio-control-radius);
   background: var(--aggrio-button-background);
   color: #fff;
   font: inherit;
@@ -158,7 +138,7 @@ h1 {
   cursor: pointer;
 }
 .button:hover:not(:disabled) {
-  filter: brightness(1.07);
+  background: var(--aggrio-action-hover);
 }
 .button:disabled {
   cursor: not-allowed;
@@ -186,7 +166,7 @@ a.button {
   width: 1rem;
   height: 1rem;
   margin: 0;
-  accent-color: var(--aggrio-primary);
+  accent-color: var(--aggrio-link);
 }
 .button.secondary {
   margin-top: 0.6rem;
@@ -194,13 +174,16 @@ a.button {
   color: var(--aggrio-ink);
   border: 1px solid var(--aggrio-border);
 }
+.button.secondary:hover:not(:disabled) {
+  background: var(--aggrio-surface-muted);
+}
 
 .linkish {
   display: inline-block;
   border: 0;
   padding: 0;
   background: none;
-  color: var(--aggrio-primary);
+  color: var(--aggrio-link);
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
@@ -218,7 +201,7 @@ a.button {
   margin-bottom: 1rem;
   padding: 0.85rem 1rem;
   border: 1px solid;
-  border-radius: 0.75rem;
+  border-radius: var(--aggrio-control-radius);
   font-size: 0.88rem;
 }
 .alert.error {
@@ -232,9 +215,9 @@ a.button {
   border-color: var(--aggrio-success-border);
 }
 .alert.info {
-  color: #075985;
-  background: #e0f2fe;
-  border-color: #bae6fd;
+  color: var(--aggrio-ink);
+  background: var(--aggrio-navy-soft);
+  border-color: var(--aggrio-border);
 }
 
 .steps {
@@ -247,7 +230,7 @@ a.button {
   justify-items: center;
   padding: 1rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 1rem;
+  border-radius: var(--aggrio-card-radius);
   background: var(--aggrio-surface-muted);
 }
 .qr-panel img {
@@ -260,7 +243,7 @@ a.button {
   width: 100%;
   padding: 0.65rem 0.75rem;
   border: 1px dashed var(--aggrio-border);
-  border-radius: 0.6rem;
+  border-radius: var(--aggrio-control-radius);
   background: var(--aggrio-surface);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82rem;
@@ -279,7 +262,7 @@ a.button {
 .recovery-list li {
   padding: 0.6rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 0.6rem;
+  border-radius: var(--aggrio-control-radius);
   background: var(--aggrio-surface-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85rem;

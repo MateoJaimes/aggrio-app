@@ -1,0 +1,93 @@
+<details class="context-selection">
+  <summary>
+    <span class="context-title"
+      ><small>Finca y lote seleccionados</small><strong>{{ context() }}</strong></span
+    >
+    <span class="context-action">
+      @if (includeArchived()) {
+        <span class="archive-indicator">Incluye archivados</span>
+      }
+      <span class="when-closed">Cambiar selección</span
+      ><span class="when-open">Ocultar filtros</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d="m5 7.5 5 5 5-5" />
+      </svg>
+    </span>
+  </summary>
+  <div class="context-fields">
+    <label
+      >Finca
+      <select [ngModel]="farmId()" (ngModelChange)="farmSelected.emit(+$event)">
+        <option [ngValue]="0">Todas las fincas</option>
+        @for (farm of farms(); track farm.id) {
+          <option [ngValue]="farm.id">{{ farm.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label
+      >Lote
+      <select [ngModel]="plotId()" (ngModelChange)="plotSelected.emit(+$event)">
+        <option [ngValue]="0">Todos los lotes</option>
+        @for (plot of plots(); track plot.id) {
+          <option [ngValue]="plot.id">{{ plot.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label
+      >Cultivo
+      <select [ngModel]="cropId()" (ngModelChange)="cropSelected.emit(+$event)">
+        <option [ngValue]="0">Todos los cultivos</option>
+        @for (crop of crops(); track crop.id) {
+          <option [ngValue]="crop.id">{{ cropLabel(crop) }}</option>
+        }
+      </select>
+    </label>
+    <label class="archive-toggle"
+      ><input
+        type="checkbox"
+        [ngModel]="includeArchived()"
+        (ngModelChange)="archivedChanged.emit($event)"
+      />
+      Incluir archivados</label
+    >
+  </div>
+</details>
+
+<div class="navigation">
+  <nav
+    class="group-navigation"
+    aria-label="Grupos de opciones"
+    [class.single-level]="activeGroup().sections.length === 1"
+    [style.grid-template-columns]="'repeat(' + groups().length + ', minmax(0, 1fr))'"
+  >
+    @for (group of groups(); track group.id) {
+      <button
+        type="button"
+        [class.selected]="activeGroup().id === group.id"
+        [attr.aria-pressed]="activeGroup().id === group.id"
+        (click)="chooseGroup(group.id)"
+      >
+        <strong>{{ group.label }}</strong
+        ><small>{{ group.description }}</small>
+      </button>
+    }
+  </nav>
+  @if (activeGroup().sections.length > 1) {
+    <nav
+      class="section-navigation"
+      [attr.aria-label]="'Opciones de ' + activeGroup().label.toLocaleLowerCase()"
+    >
+      @for (item of activeGroup().sections; track item.id) {
+        <button
+          type="button"
+          [class.current]="section() === item.id"
+          [attr.aria-current]="section() === item.id ? 'page' : null"
+          (click)="sectionSelected.emit(item.id)"
+        >
+          <strong>{{ item.label }}</strong
+          ><small>{{ item.description }}</small>
+        </button>
+      }
+    </nav>
+  }
+</div>

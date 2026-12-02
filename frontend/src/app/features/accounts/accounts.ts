@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION } from '../../shared/field-validation';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -35,7 +36,7 @@ interface AccountEvent {
 }
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, AdminSidebar],
+  imports: [...FIELD_VALIDATION, CommonModule, FormsModule, RouterLink, AdminSidebar],
   templateUrl: './accounts.html',
   styleUrls: ['../lots/pages/lots-shell.scss', './accounts.scss'],
 })

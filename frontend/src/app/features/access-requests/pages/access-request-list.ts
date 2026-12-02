@@ -1,6 +1,6 @@
 import { AdminSidebar } from '../../admin-sidebar';
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 
 import {
   AccessRequest,
@@ -16,7 +16,7 @@ import { AccessRequestAdminService } from '../services/access-request-admin.serv
   templateUrl: './access-request-list.html',
   styleUrl: './access-request-list.scss',
 })
-export class AccessRequestList implements OnInit {
+export class AccessRequestList implements OnInit, OnDestroy {
   private readonly accessRequestService = inject(AccessRequestAdminService);
 
   readonly requests = signal<AccessRequest[]>([]);
@@ -29,7 +29,8 @@ export class AccessRequestList implements OnInit {
   readonly filter = signal<AccessRequestStatus | 'all'>('all');
   readonly mailPreview = signal('');
   readonly deliveryReady = signal(true);
-  readonly consoleResetEnabled = signal(false);
+  private deliveryTimer: ReturnType<typeof setTimeout> | null = null;
+  private destroyed = false;
 
   invitationLabel(status?: string | null): string {
     return (
@@ -46,16 +47,16 @@ export class AccessRequestList implements OnInit {
       )[status ?? ''] ?? 'Sin invitación registrada'
     );
   }
-  resend(request: AccessRequest, resetPassword = false): void {
+  resend(request: AccessRequest): void {
     if (
       !window.confirm(
-        resetPassword ? '¿Generar una nueva contraseña temporal para esta cuenta de prueba? Se reemplazará su contraseña actual y se cerrarán sus sesiones. La nueva aparecerá en la consola del trabajador.' : '¿Reenviar las instrucciones de acceso? Si aún utiliza una contraseña temporal, se generará una nueva.',
+        '¿Reenviar las instrucciones de acceso por correo? Si aún utiliza una contraseña temporal, se generará una nueva.',
       )
     )
       return;
     this.processingId.set(request.id);
     this.error.set('');
-    this.accessRequestService.resend(request.id, resetPassword).subscribe({
+    this.accessRequestService.resend(request.id).subscribe({
       next: (r) => {
         if (r.data) this.replaceRequest(r.data);
         this.notice.set(r.message ?? 'Invitación encolada.');
@@ -99,6 +100,31 @@ export class AccessRequestList implements OnInit {
     this.loadRequests();
   }
 
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    if (this.deliveryTimer) clearTimeout(this.deliveryTimer);
+  }
+
+  private scheduleDeliveryRefresh(): void {
+    if (this.deliveryTimer) clearTimeout(this.deliveryTimer);
+    if (
+      this.destroyed ||
+      !this.requests().some((request) => request.invitation_status === 'queued')
+    )
+      return;
+    this.deliveryTimer = setTimeout(() => {
+      this.accessRequestService.getAccessRequests().subscribe({
+        next: (response) => {
+          if (this.destroyed) return;
+          this.requests.set(response.data ?? []);
+          this.deliveryReady.set(response.delivery?.configured ?? true);
+          this.scheduleDeliveryRefresh();
+        },
+        error: () => this.scheduleDeliveryRefresh(),
+      });
+    }, 5000);
+  }
+
   count(status?: AccessRequestStatus): number {
     return status
       ? this.requests().filter((request) => request.status === status).length
@@ -113,7 +139,7 @@ export class AccessRequestList implements OnInit {
       next: (response) => {
         this.requests.set(response.data ?? []);
         this.deliveryReady.set(response.delivery?.configured ?? true);
-        this.consoleResetEnabled.set(response.delivery?.console_reset ?? false);
+        this.scheduleDeliveryRefresh();
         this.isLoading.set(false);
       },
       error: (error) => {
@@ -189,6 +215,7 @@ export class AccessRequestList implements OnInit {
     this.requests.update((requests) =>
       requests.map((request) => (request.id === updatedRequest.id ? updatedRequest : request)),
     );
+    this.scheduleDeliveryRefresh();
 
     if (this.selectedRequest()?.id === updatedRequest.id) {
       this.selectedRequest.set(updatedRequest);

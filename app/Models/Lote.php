@@ -28,6 +28,15 @@ class Lote extends Model
             }
             $this->unsetRelation('finca');
 
+            if (! $this->exists || $this->isDirty('hectareas') || $this->isDirty('finca_id')) {
+                $productiveArea = $this->finca?->parametros['area_productiva'] ?? null;
+                if ($productiveArea !== null && (float) $this->hectareas > (float) $productiveArea) {
+                    throw ValidationException::withMessages([
+                        'hectareas' => 'El lote no puede superar el área productiva de la finca ('.$productiveArea.' ha).',
+                    ]);
+                }
+            }
+
             return parent::save($options);
         }, 3);
     }

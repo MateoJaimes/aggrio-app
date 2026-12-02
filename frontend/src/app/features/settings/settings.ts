@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION } from '../../shared/field-validation';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
@@ -42,7 +43,7 @@ interface Response<T> {
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, AdminSidebar],
+  imports: [...FIELD_VALIDATION, CommonModule, FormsModule, AdminSidebar],
   templateUrl: './settings.html',
   styleUrl: './settings.scss',
 })

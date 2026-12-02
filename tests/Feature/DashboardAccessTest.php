@@ -31,7 +31,7 @@ class DashboardAccessTest extends TestCase
 
     public function test_superadmin_receives_aggregates_from_real_records_without_join_duplication(): void
     {
-        config(['dashboard.sensor_stale_minutes' => 45]);
+        config(['dashboard.sensor_stale_minutes' => 45, 'iot.enabled' => true]);
 
         $owner = User::factory()->create(['role' => UserRole::Productor]);
         DB::table('fincas')->insert([['user_id' => $owner->id, 'nombre' => 'Primera', 'estado' => 'aprobado'], ['user_id' => $owner->id, 'nombre' => 'Segunda', 'estado' => 'pendiente']]);

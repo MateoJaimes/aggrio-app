@@ -18,6 +18,13 @@ class DispositivoIotAdminTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['iot.enabled' => true]);
+    }
+
     public function test_el_superadmin_registra_un_dispositivo_y_recibe_la_key_una_vez(): void
     {
         $this->comoSuperadmin();

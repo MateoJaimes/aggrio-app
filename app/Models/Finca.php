@@ -35,8 +35,12 @@ class Finca extends Model
                     throw ValidationException::withMessages(['hectareas_totales' => 'La superficie no puede ser menor que la asignada a sus lotes, incluidos los archivados.']);
                 }
                 if ($this->isDirty('hectareas_totales')) {
+                    $breakdown = array_sum(array_map(fn ($key) => (float) ($this->parametros[$key] ?? 0), ['area_productiva', 'area_conservacion', 'area_infraestructura', 'area_sin_uso']));
+                    if (round($breakdown, 4) > (float) $this->hectareas_totales) {
+                        throw ValidationException::withMessages(['hectareas_totales' => 'La superficie total debe cubrir el desglose de área productiva, conservación, infraestructura y área sin uso.']);
+                    }
                     $reserved = $this->reservedArea();
-                    if (round((float) $this->lotes()->withTrashed()->sum('hectareas') + $reserved, 2) > (float) $this->hectareas_totales) {
+                    if (round((float) $this->lotes()->withTrashed()->sum('hectareas') + $reserved, 4) > (float) $this->hectareas_totales) {
                         throw ValidationException::withMessages(['hectareas_totales' => 'La superficie debe cubrir los lotes y las áreas reservadas.']);
                     }
                 }
@@ -84,8 +88,8 @@ class Finca extends Model
 
         $hectareasOcupadas = $query->sum('hectareas');
 
-        return (int) round((float) $hectareasOcupadas * 100) + (int) round($hectareas * 100)
-            <= (int) round(((float) $this->hectareas_totales - $this->reservedArea()) * 100);
+        return (int) round((float) $hectareasOcupadas * 10000) + (int) round($hectareas * 10000)
+            <= (int) round(((float) $this->hectareas_totales - $this->reservedArea()) * 10000);
     }
 
     public function hectareasDisponibles(?int $excludeLoteId = null): float

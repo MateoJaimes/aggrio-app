@@ -1,3 +1,5 @@
+import { FIELD_VALIDATION } from '../../../shared/field-validation';
+import { BrandLogo } from '../../../shared/brand-logo';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +14,7 @@ type Step = 'enroll' | 'verify' | 'recovery-codes';
 @Component({
   selector: 'app-two-factor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [...FIELD_VALIDATION, BrandLogo, CommonModule, FormsModule],
   templateUrl: './two-factor.html',
   styleUrl: './auth-shell.scss',
 })

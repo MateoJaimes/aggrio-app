@@ -73,6 +73,12 @@ Artisan::command('mail:check-smtp {--connect : Comprobar conexión y autenticaci
 
         return 1;
     }
+    if (config('mail.mailers.smtp.host') === 'smtp.gmail.com'
+        && (! config('mail.mailers.smtp.username') || ! config('mail.mailers.smtp.password'))) {
+        $this->error('Gmail requiere MAIL_USERNAME y MAIL_PASSWORD (contraseña de aplicación) en .env.');
+
+        return 1;
+    }
     if ($this->option('connect')) {
         try {
             $transport = Mail::mailer('smtp')->getSymfonyTransport();

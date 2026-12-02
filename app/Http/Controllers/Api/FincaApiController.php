@@ -87,6 +87,7 @@ class FincaApiController extends Controller
         }
 
         $fincas = Finca::with('user')->orderBy('id')->get();
+        $fincas->each(fn ($finca) => $finca->setAttribute('hectareas_disponibles', $finca->hectareasDisponibles()));
 
         return response()->json([
             'success' => true,

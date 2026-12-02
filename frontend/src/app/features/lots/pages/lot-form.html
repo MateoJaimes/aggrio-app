@@ -39,8 +39,11 @@
 
           <label class="field">
             <span>Hectáreas *</span>
-            <input type="number" formControlName="hectareas" min="0.01" step="0.01" />
-            @if (form.controls.hectareas.touched && form.controls.hectareas.invalid) { <small class="field-error">Indica un valor mayor a 0.</small> }
+            <input type="number" formControlName="hectareas" min="0.01" step="0.01" [max]="plotAreaMaximum()" [appFieldError]="plotAreaError()" aria-describedby="plot-area-feedback" />
+            <small id="plot-area-feedback">
+              @if (productiveAreaLimit() !== null) { Área productiva de la finca: {{ productiveAreaLimit() | number: '1.0-4' }} ha. }
+            </small>
+            @if (form.controls.hectareas.touched && (form.controls.hectareas.hasError('required') || form.controls.hectareas.hasError('min'))) { <small class="field-error">Indica un valor mayor a 0.</small> }
           </label>
 
           <label class="field">
@@ -81,7 +84,7 @@
 
         <div class="form-actions">
           <a class="button secondary" [routerLink]="['/lots']">Cancelar</a>
-          <button class="primary" type="submit" [disabled]="isSaving()">{{ isSaving() ? 'Guardando…' : (isEdit() ? 'Guardar cambios' : 'Crear lote') }}</button>
+          <button class="primary" type="submit" [disabled]="isSaving() || !!plotAreaError()">{{ isSaving() ? 'Guardando…' : (isEdit() ? 'Guardar cambios' : 'Crear lote') }}</button>
         </div>
       </form>
     }

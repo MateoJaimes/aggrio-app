@@ -3,6 +3,7 @@ import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DashboardData, DashboardService } from './dashboard.service';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-dashboard', standalone: true, imports: [AdminSidebar, CommonModule, DecimalPipe, DatePipe, RouterLink],
@@ -13,6 +14,7 @@ export class Dashboard implements OnInit {
   readonly data = signal<DashboardData | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
+  readonly iotEnabled = environment.iotEnabled;
 
   ngOnInit(): void { this.load(); }
   load(): void {

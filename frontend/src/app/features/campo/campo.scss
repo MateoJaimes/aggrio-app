@@ -17,9 +17,7 @@ main {
 }
 .page-heading,
 .section-heading,
-.next-step,
-.ready-banner,
-.farm-overview {
+.next-step {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,6 +26,10 @@ main {
 .page-heading {
   margin-bottom: 1.75rem;
 }
+.farm-page .page-heading, .home-page .page-heading { margin-bottom: 1.25rem; }
+.farm-page .page-heading p:last-child, .home-page .page-heading p:last-child { margin-bottom: 0; }
+.account-page .page-heading { margin-bottom: 1.25rem; }
+.account-page .page-heading p:last-child { margin-bottom: 0; }
 h1 {
   font-size: clamp(1.9rem, 3vw, 2.5rem);
   letter-spacing: -0.04em;
@@ -58,12 +60,10 @@ small {
 }
 .card,
 .next-step,
-.ready-banner,
-.farm-overview,
 .empty-state {
   background: var(--aggrio-surface);
   border: 1px solid var(--aggrio-border);
-  border-radius: 1rem;
+  border-radius: var(--aggrio-card-radius);
   padding: 1.5rem;
   margin-bottom: 1.25rem;
 }
@@ -73,17 +73,6 @@ small {
 .next-step > div {
   flex: 1;
 }
-.step-number {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--aggrio-primary-soft);
-  border-radius: 50%;
-  font-weight: 800;
-  color: var(--aggrio-link);
-}
 button,
 a.button {
   display: inline-flex;
@@ -92,7 +81,7 @@ a.button {
   min-height: 48px;
   padding: 0.75rem 1.1rem;
   border: 1px solid transparent;
-  border-radius: 0.7rem;
+  border-radius: var(--aggrio-control-radius);
   font: inherit;
   font-weight: 750;
   color: white;
@@ -118,72 +107,8 @@ a {
   color: var(--aggrio-link);
   text-underline-offset: 0.2em;
 }
-.task-section {
-  margin: 2rem 0;
-}
-.task-grid,
-.lot-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-button.task-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-  min-height: 185px;
-  text-align: left;
-  padding: 1.3rem;
-  color: var(--aggrio-ink);
-  background: var(--aggrio-surface);
-  border-color: var(--aggrio-border);
-}
-.task-card:hover:not(:disabled) {
-  border-color: var(--aggrio-primary);
-}
-.task-card strong {
-  font-size: 1.05rem;
-}
-.task-card > span:not(.task-icon) {
-  color: var(--aggrio-muted);
-  font-size: 0.88rem;
-  font-weight: 400;
-}
-.task-icon {
-  font-size: 0.75rem;
-  color: var(--aggrio-link);
-  font-weight: 800;
-}
-.task-card b {
-  position: absolute;
-  top: 1rem;
-  right: 1.2rem;
-  color: var(--aggrio-muted);
-}
-.summary-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--aggrio-border);
-}
-.summary-strip span {
-  color: var(--aggrio-muted);
-  font-size: 0.85rem;
-}
-.summary-strip strong {
-  display: block;
-  margin-top: 0.5rem;
-  font-size: 1.4rem;
-  overflow-wrap: anywhere;
-}
 .hint {
   font-size: 0.82rem;
-}
-.help-line {
-  margin: 2rem 0;
 }
 .form-grid {
   display: grid;
@@ -207,7 +132,7 @@ textarea {
   min-height: 48px;
   padding: 0.8rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 0.65rem;
+  border-radius: var(--aggrio-control-radius);
   color: var(--aggrio-ink);
   background: var(--aggrio-control-background);
   font: inherit;
@@ -230,41 +155,65 @@ fieldset {
   gap: 0.65rem;
   margin-top: 1rem;
 }
-.section-actions {
-  margin-bottom: 2rem;
-}
-.farm-overview strong {
-  display: block;
-  font-size: 1.4rem;
-  margin-top: 0.5rem;
-}
 .section-heading {
   margin: 2rem 0 1rem;
 }
-.lot-grid .card {
-  margin-bottom: 0;
+.section-heading.lots-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; }
+.lots-heading > div { display: contents; }
+.lots-heading h2 { margin: 0; }
+.lots-heading p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: .88rem; }
+.lots-heading > button { grid-column: 2; grid-row: 1; min-height: 42px; padding: .6rem .9rem; font-size: .88rem; }
+.lot-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  margin-left: .45rem;
+  padding-inline: .4rem;
+  border-radius: 99px;
+  background: var(--aggrio-surface-muted);
+  color: var(--aggrio-muted);
+  font-size: .8rem;
+  font-weight: 650;
+  vertical-align: middle;
 }
-.lot-grid {
-  margin-bottom: 1.5rem;
+.lot-list { display: grid; gap: .75rem; margin-bottom: 1.5rem; }
+.lot-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, .3fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-card-radius);
+  background: var(--aggrio-surface);
 }
-.status {
-  display: inline-block;
-  padding: 0.25rem 0.7rem;
-  border-radius: 1rem;
-  color: var(--aggrio-success);
-  background: var(--aggrio-success-background);
-  font-size: 0.8rem;
-  font-weight: 700;
+.lot-identity { display: flex; align-items: center; gap: .85rem; min-width: 0; }
+.lot-identity h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.lot-icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--aggrio-control-radius); color: var(--aggrio-link); background: var(--aggrio-surface-muted); }
+.lot-icon svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lot-area strong { display: block; margin-top: .15rem; font-size: 1.15rem; }
+.lot-area strong span { font-size: .85rem; font-weight: 500; color: var(--aggrio-muted); }
+.lot-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.lot-actions button { min-height: 42px; padding: .6rem .9rem; font-size: .85rem; }
+.lot-actions .open-crops { color: #fff; background: var(--aggrio-brand-navy); border-color: var(--aggrio-border); }
+.farm-extra { padding: 1rem .2rem; border-top: 1px solid var(--aggrio-border); }
+.farm-extra > summary { font-size: .88rem; }
+@media (max-width: 1150px) {
+  .lot-card { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; }
+  .lot-actions { grid-column: 1 / -1; padding-top: .9rem; border-top: 1px solid var(--aggrio-border); }
 }
-.status.warning {
-  color: var(--aggrio-warning);
-  background: var(--aggrio-warning-background);
+@media (max-width: 600px) {
+  .lot-card { padding: 1.1rem; }
+  .lot-area { text-align: right; }
+  .lot-count { margin-left: .25rem; }
 }
 .notice,
 .error {
   padding: 1rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 0.75rem;
+  border-radius: var(--aggrio-control-radius);
   background: var(--aggrio-primary-soft);
   color: var(--aggrio-ink);
 }
@@ -302,12 +251,6 @@ dt {
 dd {
   margin: 0;
 }
-@media (max-width: 1100px) {
-  .task-grid,
-  .lot-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 @media (max-width: 980px) {
   .field-shell {
     flex-direction: column;
@@ -316,22 +259,21 @@ dd {
 @media (max-width: 600px) {
   .page-heading,
   .section-heading,
-  .next-step,
-  .ready-banner,
-  .farm-overview {
+  .next-step {
     align-items: flex-start;
     flex-direction: column;
   }
-  .task-grid,
-  .lot-grid,
-  .form-grid,
-  .summary-strip {
+  .form-grid {
     grid-template-columns: 1fr;
-  }
-  button.task-card {
-    min-height: 145px;
   }
   .farm-switch {
     width: 100%;
   }
+}
+.form-grid input.field-invalid[aria-invalid='true'] {
+  border-color: var(--aggrio-danger);
+  box-shadow: 0 0 0 2px var(--aggrio-danger-border);
+}
+.field-error {
+  color: var(--aggrio-danger);
 }

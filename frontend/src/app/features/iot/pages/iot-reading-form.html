@@ -40,7 +40,7 @@
 
           <label class="field">
             <span>Valor registrado *</span>
-            <input type="number" formControlName="valor" step="0.01" />
+            <input type="number" formControlName="valor" step="0.01" [min]="measurementLimits().min" [max]="measurementLimits().max" />
             @if (form.controls.valor.touched && form.controls.valor.invalid) { <small class="field-error">Ingresa un valor numérico.</small> }
           </label>
 
@@ -53,7 +53,7 @@
 
           <label class="field">
             <span>Fecha y hora *</span>
-            <input type="datetime-local" formControlName="fecha_medicion" />
+            <input type="datetime-local" formControlName="fecha_medicion" [max]="currentDateTime()" />
             @if (form.controls.fecha_medicion.touched && form.controls.fecha_medicion.invalid) { <small class="field-error">Indica cuándo fue tomada la lectura.</small> }
           </label>
 

@@ -63,140 +63,18 @@
         </button>
       </nav>
     }
-    <div class="context-bar">
-      <div>
-        <small>Estás trabajando en</small
-        ><strong>{{ farmId ? farmName(farmId) : 'Todas las fincas' }}</strong>
-        @if (plotId) {
-          <span> · {{ plotName(plotId) }}</span>
-        }
-        @if (cropId) {
-          <span> · {{ relationName(cropId) }}</span>
-        }
-      </div>
-      @if ((data()?.fincas?.length ?? 0) > 0) {
-        <label
-          >Finca<select [(ngModel)]="farmId" (ngModelChange)="filterChanged('farm')">
-            <option [ngValue]="0">Todas las fincas</option>
-            @for (f of data()?.fincas; track f.id) {
-              <option [ngValue]="f.id">{{ f.nombre }}</option>
-            }
-          </select></label
-        >
-      }
-      <label
-        >Lote<select [(ngModel)]="plotId" (ngModelChange)="filterChanged('plot')">
-          <option [ngValue]="0">Todos los lotes</option>
-          @for (p of plots(); track p.id) {
-            <option [ngValue]="p.id">{{ p.nombre }}</option>
-          }
-        </select></label
-      >
-      <label
-        >Cultivo<select [(ngModel)]="cropId" (ngModelChange)="filterChanged('crop')">
-          <option [ngValue]="0">Todos los cultivos</option>
-          @for (c of crops(); track c.id) {
-            <option [ngValue]="c.id">{{ c.nombre }} · {{ plotName(c.lote_id) }}</option>
-          }
-        </select></label
-      >
-      <label class="archive-toggle"
-        ><input type="checkbox" [(ngModel)]="showArchived" (change)="page = 1" />Incluir
-        archivados</label
-      >
-    </div>
-    @if (area() === 'sanidad') {
-      <section class="card">
-        <h2>Detectar → Decidir → Revisar</h2>
-        <p>
-          Registra primero el problema, después cada medida y finalmente sus resultados. Añade
-          fotos, notas y documentos desde Ver detalle.
-        </p>
-        <p class="hint">
-          La app registra lo ocurrido. Copia los datos de aplicación y los periodos de seguridad de
-          la etiqueta y de la recomendación técnica; no genera recetas ni dosis.
-        </p>
-        <details>
-          <summary>Ver evolución de los problemas y cosechas</summary>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Problema</th>
-                  <th>Incidencia inicial</th>
-                  <th>Última revisión</th>
-                  <th>Cambio observado</th>
-                  <th>Cosechas</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (c of healthRecords('sanidad_casos'); track c.id) {
-                  @let progress = healthProgress(c);
-                  <tr>
-                    <td>
-                      {{ c.datos?.['problema'] }}<small>{{ relationName(c.cultivo_id) }}</small>
-                    </td>
-                    <td>{{ c.datos?.['incidencia_porcentaje'] }} %</td>
-                    <td>
-                      @if (progress.latest) {
-                        {{ progress.latest.fecha | date: 'mediumDate' }} ·
-                        {{ progress.latest.datos?.['incidencia_porcentaje'] }} % ·
-                        {{ label(progress.latest.datos?.['resultado_observado']) }}
-                      } @else {
-                        Falta revisión
-                      }
-                    </td>
-                    <td>
-                      {{
-                        progress.reduction === null
-                          ? 'Sin comparación equivalente'
-                          : progress.reduction + ' % de reducción'
-                      }}
-                    </td>
-                    <td>
-                      <button class="secondary" (click)="healthHarvests(c)">
-                        Ver cosechas del cultivo
-                      </button>
-                    </td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="5">
-                      Registra un problema y su primera medición para empezar el historial.
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-          <p class="hint">
-            Incidencia = unidades afectadas / revisadas × 100. Solo se compara la misma unidad y
-            descripción de muestreo. Una reducción negativa significa aumento. Esta comparación es
-            descriptiva: no prueba por sí sola que un tratamiento causó un cambio en la cosecha.
-          </p>
-        </details>
-      </section>
+    <app-production-workspace
+      [area]="area()" [section]="section()" [farms]="data()?.fincas ?? []" [plots]="plots()" [crops]="crops()"
+      [farmId]="farmId" [plotId]="plotId" [cropId]="cropId" [includeArchived]="showArchived"
+      (sectionSelected)="changeSection($event)"
+      (farmSelected)="farmId = $event; filterChanged('farm')"
+      (plotSelected)="plotId = $event; filterChanged('plot')"
+      (cropSelected)="cropId = $event; filterChanged('crop')"
+      (archivedChanged)="showArchived = $event; page = 1"
+    />
+    @if (section() === 'parametros') {
+      <div class="section-heading"><h2>{{ title() }}</h2></div>
     }
-    <nav class="tabs" aria-label="Secciones de esta área">
-      @for (entry of entries(); track entry[0]) {
-        <button
-          [class.active]="section() === entry[0]"
-          [attr.aria-current]="section() === entry[0] ? 'page' : null"
-          (click)="changeSection(entry[0])"
-        >
-          {{ entry[1].label }}
-        </button>
-      }
-    </nav>
-    <div class="section-heading">
-      <div>
-        <h2>{{ title() }}</h2>
-        <p class="section-hint">{{ sectionHint() }}</p>
-      </div>
-      @if (section() !== 'resumen' && section() !== 'parametros') {
-        <button (click)="open()" [disabled]="busy() || !canCreate()">{{ actionLabel() }}</button>
-      }
-    </div>
     @if (!busy() && data() && !data()!.fincas.length) {
       <section class="card empty">
         <h3>Primero necesitas una finca</h3>
@@ -225,49 +103,10 @@
       </section>
     }
     @if (section() === 'resumen') {
-      <h3>
-        {{
-          cropId ? 'Cuentas del cultivo: ' + relationName(cropId) : 'Cuentas de todos los cultivos'
-        }}
-      </h3>
-      @if (!cropId) {
-        <p class="hint">
-          Elige un cultivo arriba para consultar únicamente su inversión, ventas y ganancia. Los
-          gastos sin asignar no se cargan automáticamente a un cultivo.
-        </p>
-      }
       @if (report(); as r) {
-        <div class="kpis primary-kpis">
-          <article class="card">
-            <small>Invertido en producción</small
-            ><strong>{{ currency(r['costos_produccion']) }}</strong>
-          </article>
-          <article class="card">
-            <small>Ventas registradas</small><strong>{{ currency(r['ventas']) }}</strong>
-          </article>
-          <article class="card" [class.loss]="r['resultado'] < 0">
-            <small>Ganancia de producción</small><strong>{{ currency(r['resultado']) }}</strong>
-          </article>
-          <article class="card">
-            <small>Total invertido, incluidos equipos</small
-            ><strong>{{ currency(r['desembolso_total']) }}</strong>
-          </article>
-        </div>
-        <p class="hint">
-          La ganancia de producción es lo vendido menos los gastos de producción del cultivo
-          seleccionado. El total invertido también incluye equipos e infraestructura; no se
-          descuentan de nuevo de esa ganancia.
-        </p>
-        <div class="payment-summary">
-          <p>
-            Ya te pagaron <strong>{{ currency(r['cobrado']) }}</strong>
-          </p>
-          <p>
-            Pendiente de las ventas seleccionadas
-            <strong>{{ currency(r['por_cobrar_ventas_periodo']) }}</strong>
-          </p>
-          <button class="secondary" (click)="changeSection('cobros')">Ver pagos recibidos</button>
-        </div>
+        <app-production-accounts [report]="r"
+          [scope]="cropId ? 'Cuentas del cultivo: ' + relationName(cropId) : 'Cuentas de todos los cultivos'"
+          [cropSelected]="!!cropId" (payments)="changeSection('cobros')" />
         <details class="card">
           <summary>Ver el detalle de mis cuentas</summary>
           <div class="kpis">
@@ -499,139 +338,12 @@
           <a routerLink="/campo" [queryParams]="{ seccion: 'fincas' }">Crear mi lote →</a>
         </p>
       }
-      <div class="card table-wrap">
-        <div class="list-toolbar">
-          <label class="search"
-            >Buscar<input
-              type="search"
-              [(ngModel)]="search"
-              (ngModelChange)="page = 1"
-              placeholder="Buscar por nombre…" /></label
-          ><button class="text-button" (click)="export()">Descargar lista</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>
-                {{
-                  section() === 'cultivos'
-                    ? 'Cultivo'
-                    : section() === 'labores'
-                      ? 'Trabajo'
-                      : 'Registro'
-                }}
-              </th>
-              <th>Fecha</th>
-              <th>
-                {{
-                  ['costos', 'ventas', 'cobros', 'repartos'].includes(section())
-                    ? 'Valor'
-                    : 'Estado'
-                }}
-              </th>
-              <th><span class="sr-only">Acciones</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of visibleRows(); track row.id) {
-              <tr>
-                <td>
-                  <strong>{{ row.nombre }}</strong
-                  ><small
-                    >{{ plotName(row.lote_id) }}
-                    @if (section() === 'cultivos') {
-                      · {{ label(row.datos?.['tipo']) }}
-                    } @else {
-                      {{ relationName(row.cultivo_id) }}
-                    }
-                  </small>
-                </td>
-                <td>{{ row.fecha | date: 'mediumDate' }}</td>
-                <td>
-                  @if (['costos', 'ventas', 'cobros', 'repartos'].includes(section())) {
-                    {{ currency(row.total) }}
-                  } @else {
-                    <span class="badge">{{
-                      row.deleted_at ? 'Archivado' : label(row.estado)
-                    }}</span>
-                    @if (row.datos?.['carencia_hasta']) {
-                      <strong>No conforme por carencia</strong>
-                    }
-                    @if (row.datos?.['origen_ejecucion']; as origin) {
-                      <small>{{ label(origin) }}</small>
-                    }
-                    @if (row.datos?.['alerta_peso']) {
-                      <strong>Alerta por diferencia de peso</strong>
-                    }
-                  }
-                </td>
-                <td>
-                  <div class="actions">
-                    <button class="secondary" (click)="history('registro', row)">
-                      Ver detalle
-                    </button>
-                    @if (section() === 'sanidad_casos' && !row.deleted_at) {
-                      <button
-                        class="secondary"
-                        (click)="openHealthCase(row, 'sanidad_tratamientos')"
-                      >
-                        Registrar medida
-                      </button>
-                      <button
-                        class="secondary"
-                        (click)="openHealthCase(row, 'sanidad_seguimientos')"
-                      >
-                        Revisar resultado
-                      </button>
-                    }
-                    @if (section() === 'sanidad_seguimientos' && !row.deleted_at && row.datos?.['siguiente_accion']) {
-                      <button type="button" class="secondary" [disabled]="busy()" (click)="createRecommendationOrder(row)">Crear orden de trabajo</button>
-                    }
-                    <button
-                      class="text-button"
-                      (click)="open(row)"
-                      [disabled]="busy() || !!row.deleted_at || (section() === 'ciclos' && row.estado === 'cerrado' && !auth.isSuperAdmin())"
-                    >
-                      Editar
-                    </button>
-                    @if (['cultivos', 'ciclos'].includes(section()) && !row.deleted_at) {
-                      <details class="row-menu">
-                        <summary>Más opciones</summary>
-                        <button class="secondary" (click)="guide(row)" [disabled]="busy()">
-                          Preparar lista de tareas
-                        </button>
-                        @if (section() === 'cultivos') {
-                          <button class="secondary" (click)="newCycle(row)">
-                            Registrar otra siembra o corte
-                          </button>
-                        }
-                      </details>
-                    }
-                  </div>
-                </td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="4" class="empty">
-                  <h3>{{ emptyTitle() }}</h3>
-                  <p>{{ sectionHint() }}</p>
-                  @if (canCreate()) {
-                    <button (click)="open()">{{ actionLabel() }}</button>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-        <div class="pagination">
-          <span>{{ rows().length }} registros · Página {{ page }} de {{ pages() }}</span
-          ><button class="secondary" [disabled]="page <= 1" (click)="page = page - 1">
-            Anterior</button
-          ><button class="secondary" [disabled]="page >= pages()" (click)="page = page + 1">
-            Siguiente
-          </button>
-        </div>
-      </div>
+      <app-production-records [section]="section()" [area]="area()" [title]="title()"
+        [hint]="sectionHint()" [emptyTitle]="emptyTitle()" [actionLabel]="actionLabel()"
+        [records]="recordViews()" [total]="rows().length" [search]="search" [page]="page" [pages]="pages()"
+        [busy]="busy()" [canCreate]="canCreate()"
+        (create)="open()" (download)="export()" (searchChanged)="search = $event; page = 1"
+        (pageChanged)="page = $event" (action)="recordAction($event)" />
       @if (section() === 'labores' && legacyActivities().length) {
         <details class="card">
           <summary>Trabajo registrado anteriormente ({{ legacyActivities().length }})</summary>
@@ -650,17 +362,83 @@
         </details>
       }
     }
-    @if (area() === 'dinero' && section() !== 'repartos') {
-      <details class="advanced-options">
-        <summary>Opciones avanzadas</summary>
-        <button class="secondary" (click)="changeSection('repartos')">
-          Repartir un gasto entre cultivos
-        </button>
+    @if (area() === 'sanidad') {
+      <details class="card health-guide">
+        <summary>Cómo registrar problemas, medidas y resultados</summary>
+        <h2>Detectar → Decidir → Revisar</h2>
+        <p>
+          Registra primero el problema, después cada medida y finalmente sus resultados. Añade
+          fotos, notas y documentos desde Ver detalle.
+        </p>
+        <p class="hint">
+          La app registra lo ocurrido. Copia los datos de aplicación y los periodos de seguridad de
+          la etiqueta y de la recomendación técnica; no genera recetas ni dosis.
+        </p>
+        <details>
+          <summary>Ver evolución de los problemas y cosechas</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Problema</th>
+                  <th>Incidencia inicial</th>
+                  <th>Última revisión</th>
+                  <th>Cambio observado</th>
+                  <th>Cosechas</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of healthRecords('sanidad_casos'); track c.id) {
+                  @let progress = healthProgress(c);
+                  <tr>
+                    <td>
+                      {{ c.datos?.['problema'] }}<small>{{ relationName(c.cultivo_id) }}</small>
+                    </td>
+                    <td>{{ c.datos?.['incidencia_porcentaje'] }} %</td>
+                    <td>
+                      @if (progress.latest) {
+                        {{ progress.latest.fecha | date: 'mediumDate' }} ·
+                        {{ progress.latest.datos?.['incidencia_porcentaje'] }} % ·
+                        {{ label(progress.latest.datos?.['resultado_observado']) }}
+                      } @else {
+                        Falta revisión
+                      }
+                    </td>
+                    <td>
+                      {{
+                        progress.reduction === null
+                          ? 'Sin comparación equivalente'
+                          : progress.reduction + ' % de reducción'
+                      }}
+                    </td>
+                    <td>
+                      <button class="secondary" (click)="healthHarvests(c)">
+                        Ver cosechas del cultivo
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5">
+                      Registra un problema y su primera medición para empezar el historial.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Incidencia = unidades afectadas / revisadas × 100. Solo se compara la misma unidad y
+            descripción de muestreo. Una reducción negativa significa aumento. Esta comparación es
+            descriptiva: no prueba por sí sola que un tratamiento causó un cambio en la cosecha.
+          </p>
+        </details>
       </details>
     }
   </main>
 </div>
 @if (modal()) {
+  @let validation = validationErrors();
   <div class="overlay">
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="form-title">
       <header>
@@ -671,10 +449,13 @@
             {{ section() === 'parametros' ? editing?.nombre : '' }}
           </h2>
         </div>
-        <button type="button" class="secondary" [disabled]="busy()" (click)="modal.set(false)">
-          Cerrar
+        <button type="button" class="secondary" [disabled]="busy()" (click)="closeForm()">
+          {{ relatedFormLabel() ? 'Volver' : 'Cerrar' }}
         </button>
       </header>
+      @if (relatedFormLabel()) {
+        <p class="hint" role="status">Al guardar, volverás a {{ relatedFormLabel() }} con lo que ya escribiste.</p>
+      }
       @if (error()) {
         <div class="message error" role="alert">{{ error() }}</div>
       }
@@ -709,11 +490,12 @@
             }
             @if (stepHas('$name') || (showOptional && formStep === steps().length - 1)) {
               <label
-                >Nombre o referencia (opcional)<input
+                >{{ section() === 'variedades' ? 'Nombre de la variedad *' : section() === 'material_vegetal' ? 'Nombre del lote de material *' : 'Nombre o referencia (opcional)' }}<input
                   name="nombre"
                   [(ngModel)]="model['nombre']"
                   maxlength="255"
-                  placeholder="Se completa automáticamente si lo dejas vacío"
+                  [required]="section() === 'variedades' || section() === 'material_vegetal'"
+                  [placeholder]="section() === 'variedades' ? 'Ej. Castillo' : section() === 'material_vegetal' ? 'Ej. Plántulas de café · lote 001' : 'Se completa automáticamente si lo dejas vacío'"
               /></label>
             }
             @if (stepHas('$fecha')) {
@@ -727,7 +509,7 @@
                         : '¿Para qué día?'
                       : 'Fecha'
                 }}
-                *<input name="fecha" type="date" [(ngModel)]="model['fecha']" required
+                *<input name="fecha" type="date" [(ngModel)]="model['fecha']" (input)="clearFieldError('fecha')" [appFieldError]="validation['fecha'] || errors()['fecha']?.join(' ') || null" required
               /></label>
             }
             @if (stepHas('$state') || section() === 'planes_siembra' || (showOptional && editing && section() === 'ciclos')) {
@@ -761,7 +543,9 @@
                     name="quick-total"
                     type="number"
                     min="0"
+                    max="999999999"
                     step="0.01"
+                    [appFieldError]="validation['quick-total'] || null"
                     [(ngModel)]="quickTotal"
                     required
                     placeholder="Ej. 45000"
@@ -774,7 +558,7 @@
             }
             @if (stepHas('$payment')) {
               <label
-                >¿Cómo te pagaron?<select name="payment-mode" [(ngModel)]="paymentMode">
+                >¿Cómo te pagaron?<select name="payment-mode" [(ngModel)]="paymentMode" [appFieldError]="validation['payment-mode'] || null">
                   <option value="completo">Me pagaron todo</option>
                   <option value="parcial">Me pagaron una parte</option>
                   <option value="pendiente">Todavía no me han pagado</option>
@@ -788,7 +572,7 @@
                 >{{ fieldLabel(f) }} {{ fieldRequired(f) ? '*' : '' }}
                 @switch (f.type) {
                   @case ('select') {
-                    <select [name]="f.key" [(ngModel)]="model[f.key]" [required]="fieldRequired(f)">
+                    <select [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null" [(ngModel)]="model[f.key]" [required]="fieldRequired(f)">
                       <option [ngValue]="null">Selecciona</option>
                       @for (o of options(f); track o) {
                         <option [value]="o">{{ label(o) }}</option>
@@ -797,7 +581,7 @@
                   }
                   @case ('relation') {
                     <select
-                      [name]="f.key"
+                      [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null"
                       [(ngModel)]="model[f.key]"
                       (ngModelChange)="modelChanged(f.key)"
                       [required]="fieldRequired(f)"
@@ -810,10 +594,39 @@
                         </option>
                       }
                     </select>
+                    @if (f.key === 'material_id') {
+                      <small>Selecciona el lote de semillas, plántulas u otro material que usaste. Al elegirlo se completan la especie y la variedad.</small>
+                      @if (canRegisterRelation(f)) {
+                        @if (!relations(f).length) {
+                          <small role="status">Aún no hay material vegetal registrado. Regístralo aquí para continuar con tu cultivo.</small>
+                        }
+                        <button type="button" class="secondary" [disabled]="busy() || !model['finca_id']" (click)="registerRelation(f)">Registrar material vegetal</button>
+                      }
+                    }
+                    @if (f.key === 'variedad_id' && canRegisterRelation(f)) {
+                      @if (!relations(f).length) {
+                        <small role="status">Primero registra la variedad y sus datos de referencia. Después podrás asociar el material.</small>
+                      }
+                      <button type="button" class="secondary" [disabled]="busy() || !model['finca_id']" (click)="registerRelation(f)">Registrar variedad</button>
+                    }
                   }
                   @case ('catalog') {
+                    @if (isColombiaLocation(f)) {
+                      <select
+                        [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null"
+                        [(ngModel)]="model[f.key]"
+                        (ngModelChange)="modelChanged(f.key)"
+                        [required]="fieldRequired(f)"
+                        [disabled]="f.key === 'municipio' && !model['departamento']"
+                      >
+                        <option value="">{{ f.key === 'municipio' && !model['departamento'] ? 'Elige primero el departamento' : 'Selecciona' }}</option>
+                        @for (o of catalog(f); track o) {
+                          <option [value]="o">{{ o }}</option>
+                        }
+                      </select>
+                    } @else {
                     <input
-                      [name]="f.key"
+                      [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null"
                       [(ngModel)]="model[f.key]"
                       (ngModelChange)="modelChanged(f.key)"
                       [attr.list]="'options-' + f.key"
@@ -825,9 +638,10 @@
                         <option [value]="o"></option>
                       }
                     </datalist>
+                    }
                   }
                   @case ('boolean') {
-                    <select [name]="f.key" [(ngModel)]="model[f.key]">
+                    <select [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null" [(ngModel)]="model[f.key]">
                       <option [ngValue]="null">Sin información</option>
                       <option [ngValue]="true">Sí</option>
                       <option [ngValue]="false">No</option>
@@ -835,7 +649,7 @@
                   }
                   @case ('date') {
                     <input
-                      [name]="f.key"
+                      [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null"
                       type="date"
                       [(ngModel)]="model[f.key]"
                       [required]="fieldRequired(f)"
@@ -893,28 +707,26 @@
                   }
                   @default {
                     <input
-                      [name]="f.key"
+                      [name]="f.key" (input)="clearFieldError(f.key)" (change)="clearFieldError(f.key)" [appFieldError]="validation[f.key] || errors()[f.key]?.join(' ') || null"
                       [type]="
                         ['number', 'integer', 'money', 'temperature', 'latitude', 'longitude'].includes(f.type)
                           ? 'number'
                           : f.type === 'time' ? 'time' : 'text'
                       "
-                      [attr.min]="
-                        f.type === 'temperature'
-                          ? -50
-                          : ['number', 'integer', 'money'].includes(f.type)
-                            ? 0
-                            : null
-                      "
-                      [attr.step]="f.type === 'integer' ? '1' : 'any'"
+                      [min]="fieldLimits(f).min ?? null"
+                      [step]="f.type === 'time' ? 60 : fieldLimits(f).step ?? 'any'"
+                      [max]="fieldLimits(f).max ?? null"
+                      [attr.maxlength]="f.type === 'text' ? 255 : null"
                       [readOnly]="f.key === 'costo_real' && hasCostBreakdown()"
                       [(ngModel)]="model[f.key]"
                       [required]="fieldRequired(f)"
                     />
                   }
                 }
-                @if (errors()[f.key]; as messages) {
-                  <small class="field-error">{{ messages.join(' ') }}</small>
+                @if (f.key === 'area_productiva' && farmTotalArea() !== null) {
+                  <small>
+                    Área total de la finca: {{ formatArea(farmTotalArea()!) }} ha.
+                  </small>
                 }
               </label>
             }
@@ -947,6 +759,9 @@
             }}</strong>
           </p>
         }
+        @for (issue of hiddenValidationErrors(); track issue[0]) {
+          <p class="field-error" role="alert">{{ issue[1] }} <button type="button" class="text-button" (click)="showValidationField(issue[0])">Revisar campo</button></p>
+        }
         <footer>
           <div class="actions">
             @if (formStep > 0) {
@@ -975,7 +790,7 @@
                 Siguiente sección
               </button>
             }
-            <button type="submit" [disabled]="recordForm.invalid || busy()">
+            <button type="submit" [disabled]="recordForm.invalid || busy() || hasValidationErrors()">
               {{
                 busy()
                   ? 'Guardando…'
@@ -1124,7 +939,7 @@
             </select>
           </label>
           <label>Desde <input type="date" name="inicio_cronologia" [(ngModel)]="timelineFilters.desde" /></label>
-          <label>Hasta <input type="date" name="fin_cronologia" [(ngModel)]="timelineFilters.hasta" /></label>
+          <label>Hasta <input type="date" name="fin_cronologia" [(ngModel)]="timelineFilters.hasta" [min]="timelineFilters.desde || null" /></label>
           <button type="submit" class="secondary" [disabled]="timelineLoading()">Filtrar eventos</button>
         </form>
         @if (timelineError()) {

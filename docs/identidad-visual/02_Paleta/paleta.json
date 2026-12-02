@@ -1,0 +1,92 @@
+{
+  "azul-profundo": {
+    "hex": "#0F172A",
+    "rgb": [
+      15,
+      23,
+      42
+    ],
+    "cmykApproxPercent": [
+      64,
+      45,
+      0,
+      84
+    ],
+    "role": "principal"
+  },
+  "rojo-campus": {
+    "hex": "#EC1C21",
+    "rgb": [
+      236,
+      28,
+      33
+    ],
+    "cmykApproxPercent": [
+      0,
+      88,
+      86,
+      7
+    ],
+    "role": "principal"
+  },
+  "gris-secundario": {
+    "hex": "#525252",
+    "rgb": [
+      82,
+      82,
+      82
+    ],
+    "cmykApproxPercent": [
+      0,
+      0,
+      0,
+      68
+    ],
+    "role": "secundario"
+  },
+  "blanco": {
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "cmykApproxPercent": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "role": "neutral"
+  },
+  "fondo-claro": {
+    "hex": "#F5F6F8",
+    "rgb": [
+      245,
+      246,
+      248
+    ],
+    "cmykApproxPercent": [
+      1,
+      1,
+      0,
+      3
+    ],
+    "role": "neutral"
+  },
+  "borde": {
+    "hex": "#DBE1E8",
+    "rgb": [
+      219,
+      225,
+      232
+    ],
+    "cmykApproxPercent": [
+      6,
+      3,
+      0,
+      9
+    ],
+    "role": "neutral"
+  }
+}

@@ -1,7 +1,7 @@
 .table-panel {
   overflow: hidden;
   border: 1px solid var(--aggrio-border);
-  border-radius: 1rem;
+  border-radius: var(--aggrio-card-radius);
   background: var(--aggrio-surface);
   box-shadow: 0 20px 40px rgba(15, 23, 42, .08);
 }
@@ -13,7 +13,7 @@
   gap: 1rem;
   padding: 1.15rem 1.25rem;
   border-bottom: 1px solid var(--aggrio-border);
-  background: linear-gradient(180deg, var(--aggrio-surface-muted) 0%, #eef2ff 100%);
+  background: var(--aggrio-surface-muted);
 }
 
 .panel-header h2 { margin: 0; font-size: 1.08rem; }
@@ -43,12 +43,12 @@
   box-sizing: border-box;
   padding: .72rem .8rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: .7rem;
+  border-radius: var(--aggrio-control-radius);
   color: var(--aggrio-ink);
   font: inherit;
   background: var(--aggrio-surface);
 }
-.filters input:focus, .filters select:focus { outline: 0; border-color: #f16a6d; box-shadow: 0 0 0 3px rgba(241, 106, 109, .18); }
+.filters input:focus, .filters select:focus { outline: 0; border-color: var(--aggrio-focus); box-shadow: 0 0 0 3px var(--aggrio-focus-ring); }
 
 .loading { padding: 2rem 1.25rem; color: var(--aggrio-muted); }
 .table-wrap { overflow-x: auto; }

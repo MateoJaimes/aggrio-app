@@ -1,0 +1,149 @@
+:host {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+h2,
+p {
+  margin: 0;
+}
+.accounts-overview {
+  padding: 1.5rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-card-radius);
+  background: var(--aggrio-surface);
+}
+header {
+  padding-bottom: 1.2rem;
+}
+h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+header p {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--aggrio-muted);
+  overflow-wrap: anywhere;
+}
+.primary-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 1.35rem;
+}
+article {
+  min-width: 0;
+}
+article + article {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--aggrio-border);
+}
+span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--aggrio-muted);
+}
+strong {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.loss strong {
+  color: var(--aggrio-danger);
+}
+.investment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--aggrio-border);
+}
+.investment strong {
+  margin: 0;
+  font-size: 1rem;
+}
+.account-note {
+  max-width: 100ch;
+  color: var(--aggrio-muted);
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+.account-note + .account-note {
+  margin-top: 0.5rem;
+}
+.payment-overview {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem 2.25rem;
+  flex-wrap: wrap;
+  padding: 1.3rem 0.2rem 0;
+}
+.payment-overview strong {
+  font-size: 1.15rem;
+  margin-top: 0.35rem;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-control-radius);
+  color: var(--aggrio-ink);
+  background: var(--aggrio-surface);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button span {
+  font-size: 1.2rem;
+  color: inherit;
+}
+button:hover {
+  background: var(--aggrio-control-background);
+}
+button:focus-visible {
+  outline: 3px solid var(--aggrio-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .accounts-overview {
+    padding: 1.15rem;
+  }
+  .primary-values {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 0;
+  }
+  article {
+    padding: 1rem 0;
+  }
+  article + article {
+    border-left: 0;
+    border-top: 1px solid var(--aggrio-border);
+    padding-left: 0;
+  }
+  article:first-child {
+    padding-top: 0;
+  }
+  .primary-values strong {
+    font-size: 1.6rem;
+  }
+  .payment-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .payment-overview button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-left: 0;
+  }
+}

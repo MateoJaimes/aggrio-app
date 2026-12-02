@@ -5,7 +5,7 @@
 | Paso | Actor | Datos y resultado |
 |---|---|---|
 | 1. Solicitar acceso | Visitante | Nombres, apellidos, tipo y número de documento, correo, finca y consentimiento. Crea una solicitud, sin sesión. |
-| 2. Aprobar acceso | Superadmin | Crea o vincula la cuenta y finca pendiente; emite clave temporal de 24 horas y revoca sesiones anteriores. Instrucciones por cola; consola solo local. |
+| 2. Aprobar acceso | Superadmin | Crea o vincula la cuenta y finca pendiente; emite clave temporal de 24 horas y revoca sesiones anteriores. Instrucciones por correo mediante la cola de invitaciones. |
 | 3. Primer ingreso | Productor | Entra con la temporal y escribe dos veces su contraseña personal. No se pide la actual. El servidor bloquea los datos de campo hasta completar el cambio. |
 | 4. Consultar el panel | Productor | Ve Mi cuenta y sus fincas, incluidas pendientes y rechazadas. |
 | 5. Habilitar la finca | Superadmin y productor | Se aprueba la vinculación; después el titular completa coordenadas y superficie, con suelo opcional. Solo entonces registra lotes y operación. |
@@ -67,7 +67,7 @@ WEB_ACCESS_TOKEN_TTL=15
 
 Frontend y API deben servirse en el mismo sitio mediante HTTPS, preferiblemente detrás de un proxy de `/api`, o en subdominios del mismo dominio. SameSite=Strict no está pensado para frontend y API en sitios independientes. Si hay un proxy TLS, configurar `TRUSTED_PROXIES` únicamente con sus IP conocidas para que Laravel reconozca HTTPS. No usar comodines de origen para las cookies.
 
-Aplicar las migraciones, ejecutar `php artisan config:clear`, compilar Angular y mantener activos los trabajadores y scheduler del despliegue. Verificar con dominios y certificados reales antes del piloto: login, segundo factor, recarga, expiración, logout y cambio de contraseña; comprobar los atributos de las cookies y que las respuestas no revelan refresh. La recuperación por correo sigue dependiendo de un SMTP operativo; el modo consola es solo local.
+Aplicar las migraciones, ejecutar `php artisan config:clear`, compilar Angular y mantener activos los trabajadores y scheduler del despliegue. Verificar con dominios y certificados reales antes del piloto: login, segundo factor, recarga, expiración, logout y cambio de contraseña; comprobar los atributos de las cookies y que las respuestas no revelan refresh. La recuperación y las invitaciones dependen de un SMTP operativo.
 
 ## Pendientes de aceptación
 

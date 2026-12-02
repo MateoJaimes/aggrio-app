@@ -146,6 +146,6 @@ class TwoFactorService
      */
     private function issuer(): string
     {
-        return (string) config('app.name', 'Aggrio');
+        return (string) config('app.name', 'CAMPUS AGRO');
     }
 }

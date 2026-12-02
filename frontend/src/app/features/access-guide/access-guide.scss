@@ -9,7 +9,7 @@
   margin-bottom: 1.25rem;
   background: var(--aggrio-surface);
   border: 1px solid var(--aggrio-border);
-  border-radius: 1rem;
+  border-radius: var(--aggrio-card-radius);
 }
 p,
 dd {

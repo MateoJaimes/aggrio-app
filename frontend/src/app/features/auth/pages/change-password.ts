@@ -1,3 +1,5 @@
+import { FIELD_VALIDATION } from '../../../shared/field-validation';
+import { BrandLogo } from '../../../shared/brand-logo';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -7,14 +9,11 @@ import { errorMessage } from '../error-message';
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [...FIELD_VALIDATION, BrandLogo, FormsModule, RouterLink],
   styleUrl: './auth-shell.scss',
   template: `<main class="auth-shell">
     <form class="auth-card" #form="ngForm" (ngSubmit)="submit()">
-      <div class="brand">
-        <span class="brand-mark">A</span
-        ><span><strong>Aggrio</strong><small>Protege tu cuenta</small></span>
-      </div>
+      <div class="brand"><app-brand-logo /></div>
       <h1>
         {{
           auth.currentUser()?.must_change_password
@@ -120,7 +119,7 @@ export class ChangePassword {
   password = '';
   confirmation = '';
   constructor() {
-    inject(Title).setTitle('Aggrio | Cambiar contraseña');
+    inject(Title).setTitle('CAMPUS AGRO · IA LAB | Cambiar contraseña');
   }
   submit() {
     if (this.busy() || this.saved()) return;

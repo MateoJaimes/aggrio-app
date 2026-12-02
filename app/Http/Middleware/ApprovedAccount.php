@@ -13,7 +13,7 @@ class ApprovedAccount
         if (! $r->user()->isActive()) {
             $r->user()->tokens()->delete();
 
-            return response()->json(['success' => false, 'code' => 'account_suspended', 'message' => 'Tu cuenta está suspendida. Contacta al equipo de Aggrio para revisar tu acceso.'], 403);
+            return response()->json(['success' => false, 'code' => 'account_suspended', 'message' => 'Tu cuenta está suspendida. Contacta al equipo de CAMPUS AGRO para revisar tu acceso.'], 403);
         }
         if ($r->is('api/admin/*') && ! $r->user()->isSuperAdmin()) {
             abort(403, 'Acceso administrativo no permitido.');

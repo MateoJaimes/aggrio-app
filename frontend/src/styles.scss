@@ -45,6 +45,18 @@ option {
   color: var(--aggrio-ink);
   background-color: var(--aggrio-control-option-background);
 }
+html body :is(input, select, textarea).field-invalid[aria-invalid='true'] {
+  border-color: var(--aggrio-danger) !important;
+  box-shadow: 0 0 0 2px var(--aggrio-danger-border) !important;
+}
+.field-validation-feedback {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  color: var(--aggrio-danger) !important;
+  font-size: .8rem;
+  line-height: 1.4;
+}
 input::placeholder,
 textarea::placeholder {
   color: var(--aggrio-muted);
@@ -63,7 +75,7 @@ select:disabled {
   cursor: not-allowed;
 }
 .eyebrow {
-  color: var(--aggrio-link) !important;
+  color: var(--aggrio-muted);
 }
 .app-boot {
   display: grid;
@@ -71,6 +83,14 @@ select:disabled {
   min-height: 100dvh;
   color: var(--aggrio-muted);
   background: var(--aggrio-page-background);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 .sr-only {
   position: absolute;

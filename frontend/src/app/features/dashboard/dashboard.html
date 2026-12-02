@@ -146,68 +146,70 @@
               <p class="empty">Sin inversión en el periodo.</p>
             }
           </article>
-          <article class="panel">
-            <h2>Comportamiento de sensores · 7 días</h2>
-            <p class="hint">
-              Promedios diarios por tipo y unidad; zona horaria: {{ d.metadata.zona_horaria }}. Se
-              muestran solo días con lecturas.
-            </p>
-            @for (row of d.sensores_siete_dias; track row.fecha + row.tipo_medicion + row.unidad) {
-              <div class="bar-row">
-                <span>{{ row.fecha }} · {{ label(row.tipo_medicion) }}</span>
-                <div class="track violet">
-                  <i
-                    [style.width.%]="
-                      (absolute(row.promedio) /
-                        sensorScale(row.tipo_medicion, row.unidad, d.sensores_siete_dias)) *
-                      100
-                    "
-                  ></i>
+          @if (iotEnabled) {
+            <article class="panel">
+              <h2>Comportamiento de sensores · 7 días</h2>
+              <p class="hint">
+                Promedios diarios por tipo y unidad; zona horaria: {{ d.metadata.zona_horaria }}. Se
+                muestran solo días con lecturas.
+              </p>
+              @for (row of d.sensores_siete_dias; track row.fecha + row.tipo_medicion + row.unidad) {
+                <div class="bar-row">
+                  <span>{{ row.fecha }} · {{ label(row.tipo_medicion) }}</span>
+                  <div class="track violet">
+                    <i
+                      [style.width.%]="
+                        (absolute(row.promedio) /
+                          sensorScale(row.tipo_medicion, row.unidad, d.sensores_siete_dias)) *
+                        100
+                      "
+                    ></i>
+                  </div>
+                  <b
+                    >{{ row.promedio | number: '1.0-2' }} {{ row.unidad }}
+                    <small>({{ row.lecturas }})</small></b
+                  >
                 </div>
-                <b
-                  >{{ row.promedio | number: '1.0-2' }} {{ row.unidad }}
-                  <small>({{ row.lecturas }})</small></b
-                >
-              </div>
-            } @empty {
-              <p class="empty">Sin mediciones en los últimos siete días.</p>
-            }
-          </article>
-          <article class="panel">
-            <h2>Vigencia del reporte de sensores</h2>
-            <p class="hint">
-              Umbral: {{ d.estado_sensores.umbral_vigencia_minutos }} minutos · Reporte reciente:
-              {{ d.estado_sensores.reporte_reciente }} · Sin reporte reciente:
-              {{ d.estado_sensores.sin_reporte_reciente }}.
-            </p>
-            <p class="limitation">
-              La vigencia confirma que llegó una lectura dentro del umbral; no verifica que el
-              sensor esté funcionando correctamente.
-            </p>
-            <p class="hint">
-              Dispositivos con MAC registrada: <strong>{{ d.estado_sensores.identificados }}</strong
-              >. Última lectura conocida por dispositivo:
-            </p>
-            @for (
-              sensor of d.estado_sensores.ultima_lectura_por_dispositivo;
-              track sensor.mac_dispositivo
-            ) {
-              <div class="sensor-row">
-                <code>{{ sensor.mac_dispositivo }}</code
-                ><time>{{
-                  sensor.ultima_lectura | date: 'short' : d.metadata.zona_horaria_offset
-                }}</time>
-                @if (sensor.estado === 'reporte_reciente') {
-                  <span class="sensor-state recent">Reporte reciente</span>
-                }
-                @if (sensor.estado === 'sin_reporte_reciente') {
-                  <span class="sensor-state stale">Sin reporte reciente</span>
-                }
-              </div>
-            } @empty {
-              <p class="empty">No hay dispositivos identificados en las lecturas.</p>
-            }
-          </article>
+              } @empty {
+                <p class="empty">Sin mediciones en los últimos siete días.</p>
+              }
+            </article>
+            <article class="panel">
+              <h2>Vigencia del reporte de sensores</h2>
+              <p class="hint">
+                Umbral: {{ d.estado_sensores.umbral_vigencia_minutos }} minutos · Reporte reciente:
+                {{ d.estado_sensores.reporte_reciente }} · Sin reporte reciente:
+                {{ d.estado_sensores.sin_reporte_reciente }}.
+              </p>
+              <p class="limitation">
+                La vigencia confirma que llegó una lectura dentro del umbral; no verifica que el
+                sensor esté funcionando correctamente.
+              </p>
+              <p class="hint">
+                Dispositivos con MAC registrada: <strong>{{ d.estado_sensores.identificados }}</strong
+                >. Última lectura conocida por dispositivo:
+              </p>
+              @for (
+                sensor of d.estado_sensores.ultima_lectura_por_dispositivo;
+                track sensor.mac_dispositivo
+              ) {
+                <div class="sensor-row">
+                  <code>{{ sensor.mac_dispositivo }}</code
+                  ><time>{{
+                    sensor.ultima_lectura | date: 'short' : d.metadata.zona_horaria_offset
+                  }}</time>
+                  @if (sensor.estado === 'reporte_reciente') {
+                    <span class="sensor-state recent">Reporte reciente</span>
+                  }
+                  @if (sensor.estado === 'sin_reporte_reciente') {
+                    <span class="sensor-state stale">Sin reporte reciente</span>
+                  }
+                </div>
+              } @empty {
+                <p class="empty">No hay dispositivos identificados en las lecturas.</p>
+              }
+            </article>
+          }
         </section>
       </details>
     }

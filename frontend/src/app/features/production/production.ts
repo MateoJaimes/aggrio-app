@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION } from '../../shared/field-validation';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
@@ -9,6 +10,10 @@ import { AuthService } from '../../core/auth/auth.service';
 import { AppSidebar } from '../../shared/app-sidebar';
 import { FarmContext } from '../../shared/farm-context';
 import { DOCUMENT_TYPES } from '../campo/campo-api';
+import { fieldLimits, productionValidation, ValidationField } from './production-validation';
+import { ProductionWorkspace } from './production-workspace';
+import { ProductionRecords, ProductionRecordView, RecordAction } from './production-records';
+import { ProductionAccounts } from './production-accounts';
 import { Subscription } from 'rxjs';
 
 interface Field {
@@ -18,6 +23,7 @@ interface Field {
   required: boolean;
   options: string[] | string;
   show: string | null;
+  constraints?: ValidationField['constraints'];
 }
 interface Definition {
   label: string;
@@ -68,6 +74,15 @@ interface Api<T> {
   success: boolean;
   data: T;
 }
+interface RelatedFormDraft {
+  section: string;
+  field: string;
+  model: Record<string, any>;
+  editing: Row | null;
+  step: number;
+  showOptional: boolean;
+  lastWrite: { signature: string; key: string } | null;
+}
 interface TimelinePage {
   data: {
     id: number;
@@ -85,7 +100,7 @@ interface TimelinePage {
 @Component({
   selector: 'app-production',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, AppSidebar],
+  imports: [...FIELD_VALIDATION, CommonModule, FormsModule, RouterLink, AppSidebar, ProductionWorkspace, ProductionRecords, ProductionAccounts],
   templateUrl: './production.html',
   styleUrl: './production.scss',
 })
@@ -99,6 +114,7 @@ export class Production implements OnInit, OnDestroy {
   private openedFromLink = false;
   private base = environment.apiUrl;
   private lastWrite: { signature: string; key: string } | null = null;
+  private relatedForms: RelatedFormDraft[] = [];
   readonly data = signal<Bootstrap | null>(null);
   readonly report = signal<Record<string, any> | null>(null);
   readonly busy = signal(false);
@@ -231,11 +247,6 @@ export class Production implements OnInit, OnDestroy {
   goCampo(section: string) {
     void this.router.navigate(['/campo'], { queryParams: { seccion: section } });
   }
-  entries() {
-    return this.areaDefinition().sections.map(
-      (key) => [key, { label: this.sectionLabel(key) }] as const,
-    );
-  }
   sectionLabel(key: string): string {
     if (key === 'presupuestos') return 'Presupuestos por ciclo';
     return (
@@ -257,15 +268,15 @@ export class Production implements OnInit, OnDestroy {
           analisis: 'Análisis de suelo',
           certificaciones: 'Certificados',
           catalogos: 'Mis opciones',
-          variedades: 'Catálogo de variedades',
-          material_vegetal: 'Material vegetal',
+          variedades: 'Variedades',
+          material_vegetal: 'Material de siembra',
           planes_siembra: 'Planes de siembra',
-          plantillas_siembra: 'Plantillas de labores',
+          plantillas_siembra: 'Tareas de siembra',
           monitoreos_plantas: 'Mediciones por planta',
           repartos: 'Repartir un gasto',
           mediciones: 'Mediciones',
           evidencias: 'Evidencias',
-          fenologia: 'Etapas fenológicas',
+          fenologia: 'Etapas del cultivo',
           fuentes_agua: 'Fuentes de agua',
           riegos: 'Riegos',
           recepciones: 'Recepción de cosechas',
@@ -278,6 +289,8 @@ export class Production implements OnInit, OnDestroy {
       (
         {
           cultivos: 'Añadir cultivo',
+          material_vegetal: 'Registrar material vegetal',
+          variedades: 'Registrar variedad',
           sanidad_casos: 'Registrar un problema',
           sanidad_tratamientos: 'Registrar una medida',
           sanidad_seguimientos: 'Revisar un resultado',
@@ -683,6 +696,56 @@ export class Production implements OnInit, OnDestroy {
     return ['cultivo_id', 'ciclo_id', 'peso_bruto', 'tara', 'unidad_peso', 'hora', 'metodo_recoleccion',
       'madurez', 'responsable', 'variedad'].includes(field.key);
   }
+  farmTotalArea(): number | null {
+    if (this.section() !== 'parametros' || this.parameterType !== 'finca') return null;
+    const farm = this.data()?.fincas.find((row) => row.id === this.parameterId) ?? this.editing;
+    const value = farm?.hectareas_totales;
+    if (value === null || value === undefined || value === '') return null;
+    const total = Number(value);
+    return Number.isFinite(total) ? total : null;
+  }
+  productiveAreaError(): string | null {
+    return this.validationErrors()['area_productiva'] ?? null;
+  }
+  fieldLimits(field: Field) { return fieldLimits(field); }
+  clearFieldError(key: string) {
+    if (this.errors()[key]) this.errors.update((errors) => {
+      const updated = { ...errors };
+      delete updated[key];
+      return updated;
+    });
+  }
+  validationErrors() {
+    const data = this.data();
+    return productionValidation({
+      section: this.section(), parameterType: this.parameterType, model: this.model,
+      fields: this.fields().filter((field) => this.visible(field)),
+      farm: data?.fincas.find((row) => row.id === (this.section() === 'parametros' && this.parameterType === 'finca' ? this.parameterId : Number(this.model['finca_id']))),
+      plot: data?.lotes.find((row) => row.id === (this.section() === 'parametros' && this.parameterType === 'lote' ? this.parameterId : Number(this.model['lote_id']))),
+      records: data?.records ?? [], plots: data?.lotes ?? [], editing: this.editing,
+      today: this.today, quickTotal: this.quickTotal, detailedCosts: this.detailedCosts, paymentMode: this.paymentMode,
+    });
+  }
+  hasValidationErrors() { return Object.keys(this.validationErrors()).length > 0; }
+  hiddenValidationErrors() {
+    return Object.entries(this.validationErrors()).filter(([key]) =>
+      !this.currentFields().some((field) => field.key === key && this.visible(field)) &&
+      !(key === 'fecha' && this.stepHas('$fecha')) &&
+      !(key === 'quick-total' && this.stepHas('$total')) &&
+      !(key === 'payment-mode' && this.stepHas('$payment')),
+    );
+  }
+  showValidationField(key: string) {
+    const step = this.steps().findIndex((step) => step.keys.includes(key) ||
+      (key === 'fecha' && step.keys.includes('$fecha')) ||
+      (key === 'quick-total' && step.keys.includes('$total')) ||
+      (key === 'payment-mode' && step.keys.includes('$payment')));
+    this.formStep = step < 0 ? this.steps().length - 1 : step;
+    if (step < 0) this.showOptional = true;
+  }
+  formatArea(value: number): string {
+    return new Intl.NumberFormat('es-CO', { maximumFractionDigits: 4 }).format(value);
+  }
   currentContext() {
     const plot = this.data()?.lotes.find((p) => p.id === Number(this.model['lote_id']));
     return this.farmName(this.model['finca_id']) + (plot ? ' · ' + plot.nombre : '');
@@ -928,16 +991,17 @@ export class Production implements OnInit, OnDestroy {
     );
   }
   rows() {
+    const farmWide = ['variedades', 'material_vegetal', 'plantillas_siembra'].includes(this.section());
     return (this.data()?.records ?? []).filter(
       (r) =>
         r.tipo === this.section() &&
         (this.showArchived || !r.deleted_at) &&
         (!this.farmId || r.finca_id === Number(this.farmId)) &&
-        (!this.plotId || r.lote_id === Number(this.plotId)) &&
-        (!this.cropId ||
+        (farmWide || !this.plotId || r.lote_id === Number(this.plotId)) &&
+        (farmWide || !this.cropId ||
           r.cultivo_id === Number(this.cropId) ||
           (r.tipo === 'cultivos' && r.id === Number(this.cropId))) &&
-        (!this.cycleId ||
+        (farmWide || !this.cycleId ||
           r.ciclo_id === Number(this.cycleId) ||
           (r.tipo === 'ciclos' && r.id === Number(this.cycleId))) &&
         (!this.desde || (r.fecha ?? '') >= this.desde) &&
@@ -949,6 +1013,35 @@ export class Production implements OnInit, OnDestroy {
   }
   visibleRows() {
     return this.rows().slice((this.page - 1) * 15, this.page * 15);
+  }
+  recordViews(): ProductionRecordView[] {
+    const money = ['costos', 'ventas', 'cobros', 'repartos'].includes(this.section());
+    return this.visibleRows().map((row) => ({
+      id: row.id,
+      name: row.nombre,
+      context: [this.plotName(row.lote_id), this.section() === 'cultivos' ? this.label(row.datos?.['tipo']) : this.relationName(row.cultivo_id)].filter(Boolean).join(' · '),
+      date: row.fecha,
+      state: row.deleted_at ? 'Archivado' : this.label(row.estado),
+      value: money ? this.currency(row.total) : undefined,
+      archived: !!row.deleted_at,
+      editable: !row.deleted_at && !(this.section() === 'ciclos' && row.estado === 'cerrado' && !this.auth.isSuperAdmin()),
+      origin: row.datos?.['origen_ejecucion'] ? this.label(row.datos['origen_ejecucion']) : '',
+      warnings: [row.datos?.['carencia_hasta'] ? 'No conforme por carencia' : '', row.datos?.['alerta_peso'] ? 'Alerta por diferencia de peso' : ''].filter(Boolean),
+      recommendation: !!row.datos?.['siguiente_accion'],
+    }));
+  }
+  recordAction(event: { id: number; action: RecordAction }) {
+    const row = this.visibleRows().find((item) => item.id === event.id);
+    if (!row) return;
+    switch (event.action) {
+      case 'detail': void this.history('registro', row); break;
+      case 'edit': this.open(row); break;
+      case 'measure': this.openHealthCase(row, 'sanidad_tratamientos'); break;
+      case 'review': this.openHealthCase(row, 'sanidad_seguimientos'); break;
+      case 'recommendation': void this.createRecommendationOrder(row); break;
+      case 'guide': void this.guide(row); break;
+      case 'cycle': void this.newCycle(row); break;
+    }
   }
   pages() {
     return Math.max(1, Math.ceil(this.rows().length / 15));
@@ -1127,6 +1220,8 @@ export class Production implements OnInit, OnDestroy {
     return Array.isArray(field.options) ? field.options : [];
   }
   emptyRelationLabel(f: Field) {
+    if (f.key === 'material_id' && !this.relations(f).length) return 'No hay material vegetal registrado en esta finca';
+    if (f.key === 'variedad_id' && !this.relations(f).length) return 'Primero registra una variedad en esta finca';
     return this.fieldRequired(f)
       ? 'Elige una opción'
       : f.key === 'lote_id'
@@ -1149,6 +1244,7 @@ export class Production implements OnInit, OnDestroy {
             ? this.model['municipio']
             : null;
     if (!Array.isArray(defaults)) defaults = defaults[parent] ?? [];
+    if (this.isColombiaLocation(field)) return defaults;
     const custom =
       this.data()
         ?.records.filter(
@@ -1160,6 +1256,9 @@ export class Production implements OnInit, OnDestroy {
         )
         .map((r) => r.nombre) ?? [];
     return [...new Set<string>([...defaults, ...custom])];
+  }
+  isColombiaLocation(field: Field): boolean {
+    return ['departamentos', 'municipios'].includes(String(field.options));
   }
   relations(field: Field): Row[] {
     const target = String(field.options);
@@ -1176,6 +1275,7 @@ export class Production implements OnInit, OnDestroy {
           ? this.data()?.lotes.find((p) => p.id === r.lote_id)?.finca_id
           : r.finca_id;
       if (farm !== Number(this.model['finca_id'])) return false;
+      if (['variedades', 'material_vegetal'].includes(target)) return true;
       if (
         target !== 'lotes' &&
         this.model['lote_id'] &&
@@ -1203,7 +1303,6 @@ export class Production implements OnInit, OnDestroy {
         Number(r.datos?.['caso_id']) !== Number(this.model['caso_id'])
       )
         return false;
-      if (target === 'variedades') return true;
       if (target === 'costos' && (r.cultivo_id || r.ciclo_id || r.actividad_id)) return false;
       return true;
     });
@@ -1287,6 +1386,53 @@ export class Production implements OnInit, OnDestroy {
     if (key === 'municipio') this.model['vereda'] = '';
     this.syncDefaults(key);
   }
+  canRegisterRelation(field: Field) {
+    return !this.editing && ['material_id', 'variedad_id'].includes(field.key);
+  }
+  registerRelation(field: Field) {
+    if (this.busy() || !this.canRegisterRelation(field) || !this.model['finca_id']) return;
+    const target = field.key === 'material_id' ? 'material_vegetal' : 'variedades';
+    if (!this.data()?.schemas[target]) return;
+    this.relatedForms.push({
+      section: this.section(), field: field.key, model: { ...this.model }, editing: this.editing,
+      step: this.formStep, showOptional: this.showOptional, lastWrite: this.lastWrite,
+    });
+    const farmId = this.model['finca_id'];
+    this.section.set(target);
+    this.open();
+    this.model['finca_id'] = farmId;
+    this.model['lote_id'] = null;
+    this.model['cultivo_id'] = null;
+    this.model['ciclo_id'] = null;
+    this.lastWrite = null;
+  }
+  relatedFormLabel() {
+    const parent = this.relatedForms.at(-1);
+    return parent ? this.sectionLabel(parent.section).toLocaleLowerCase() : '';
+  }
+  closeForm() {
+    if (this.busy()) return;
+    if (this.relatedForms.length) this.restoreRelatedForm();
+    else this.modal.set(false);
+  }
+  private restoreRelatedForm(saved?: Row) {
+    const draft = this.relatedForms.pop();
+    if (!draft) return;
+    this.section.set(draft.section);
+    this.model = draft.model;
+    this.editing = draft.editing;
+    this.formStep = draft.step;
+    this.showOptional = draft.showOptional;
+    this.lastWrite = draft.lastWrite;
+    this.errors.set({});
+    this.error.set('');
+    if (saved) {
+      this.data.update((data) => data ? { ...data, records: [saved, ...data.records.filter((row) => row.id !== saved.id)] } : data);
+      this.model[draft.field] = saved.id;
+      this.modelChanged(draft.field);
+    }
+    this.modal.set(true);
+  }
   private syncDefaults(changed = '') {
     for (const key of ['lote_id', 'cultivo_id', 'ciclo_id']) {
       if (key === changed || this.model[key]) continue;
@@ -1368,6 +1514,9 @@ export class Production implements OnInit, OnDestroy {
           ? 'parcial'
           : 'pendiente'
       : 'completo';
+    for (const field of this.fields()) {
+      if (field.type === 'relation' && this.model[field.key] === undefined) this.model[field.key] = null;
+    }
     this.syncDefaults();
     this.modal.set(true);
   }
@@ -1434,6 +1583,7 @@ export class Production implements OnInit, OnDestroy {
       .join(' ');
   }
   async save() {
+    if (this.hasValidationErrors()) return;
     if (
       this.section() === 'parametros' &&
       this.parameterType === 'lote' &&
@@ -1514,6 +1664,10 @@ export class Production implements OnInit, OnDestroy {
             ? this.http.put<Api<Row>>(url, body, { headers })
             : this.http.post<Api<Row>>(url, body, { headers }),
         );
+        if (this.relatedForms.length) {
+          this.restoreRelatedForm(saved.data);
+          return;
+        }
         const releaseDate = saved?.data?.datos?.['carencia_hasta'];
         if (releaseDate) {
           recordWarning = `Cosecha guardada como no conforme. Primera fecha habilitada: ${releaseDate}.`;
@@ -1851,7 +2005,7 @@ export class Production implements OnInit, OnDestroy {
             responseType: 'blob',
           }),
         ),
-        `aggrio-${this.section()}.csv`,
+        `campus-agro-${this.section()}.csv`,
       );
     } catch (e) {
       this.fail(e);

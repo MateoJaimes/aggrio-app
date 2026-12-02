@@ -2,6 +2,8 @@
 
 return [
 
+    'enabled' => (bool) env('IOT_ENABLED', false),
+
     /*
     |--------------------------------------------------------------------------
     | API key obligatoria para los dispositivos (RF002)

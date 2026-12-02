@@ -19,6 +19,13 @@ class LecturaIotIngestaTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['iot.enabled' => true]);
+    }
+
     // ------------------------------------------------------- RF001: sin key
 
     public function test_acepta_una_lectura_sin_key_mientras_no_sea_obligatoria(): void

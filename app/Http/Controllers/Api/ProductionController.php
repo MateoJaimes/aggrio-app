@@ -209,7 +209,7 @@ class ProductionController extends Controller
                 fputcsv($file, $values, ';', '"', '');
             }
             fclose($file);
-        }, 'aggrio-'.$type.'.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
+        }, 'campus-agro-'.$type.'.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 
     public function export(Request $r, ProductionReport $report)
@@ -225,7 +225,7 @@ class ProductionController extends Controller
                 fputcsv($file, [$row['fecha'], $name, $row['finca_id'], $row['lote_id'], $row['cultivo_id'], $row['ciclo_id'], $row['tipo'], $row['valor'], $row['fuente']], ';', '"', '');
             }
             fclose($file);
-        }, 'aggrio-produccion.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
+        }, 'campus-agro-produccion.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 
     public function history(Request $r, string $type, int $id)

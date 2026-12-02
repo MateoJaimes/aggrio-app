@@ -12,18 +12,18 @@ export class AccessRequestAdminService {
   private readonly baseUrl = `${environment.apiUrl}/admin/access-requests`;
 
   getAccessRequests(): Observable<
-    ApiResponse<AccessRequest[]> & { delivery?: { configured: boolean; local_preview: boolean; console_reset?: boolean } }
+    ApiResponse<AccessRequest[]> & { delivery?: { configured: boolean; local_preview: boolean } }
   > {
     return this.http.get<
-      ApiResponse<AccessRequest[]> & { delivery?: { configured: boolean; local_preview: boolean; console_reset?: boolean } }
+      ApiResponse<AccessRequest[]> & { delivery?: { configured: boolean; local_preview: boolean } }
     >(this.baseUrl);
   }
 
   updateStatus(id: number, action: AccessRequestAction): Observable<ApiResponse<AccessRequest>> {
     return this.http.patch<ApiResponse<AccessRequest>>(`${this.baseUrl}/${id}/status`, { action });
   }
-  resend(id: number, resetPassword = false) {
-    return this.http.post<ApiResponse<AccessRequest>>(`${this.baseUrl}/${id}/invitation`, {reset_password: resetPassword});
+  resend(id: number) {
+    return this.http.post<ApiResponse<AccessRequest>>(`${this.baseUrl}/${id}/invitation`, {});
   }
   preview(id: number) {
     return this.http.get<ApiResponse<{ html: string }>>(`${this.baseUrl}/${id}/invitation-preview`);

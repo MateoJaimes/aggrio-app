@@ -1,13 +1,19 @@
+import { FIELD_VALIDATION } from '../../shared/field-validation';
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { Observable } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { AppSidebar } from '../../shared/app-sidebar';
 import { FarmContext } from '../../shared/farm-context';
-import { TIPOS_MEDICION, TipoMedicion } from '../iot/models/lectura-iot.model';
+import { FarmSummary } from './farm-summary';
+import { ProducerHome } from './producer-home';
+import { ProducerAccount } from './producer-account';
+import { minimumFarmArea, plotAreaError, productiveAreaLimit } from '../../shared/farm-area';
+import { environment } from '../../../environments/environment';
+import { TIPOS_MEDICION, TipoMedicion, measurementLimits } from '../iot/models/lectura-iot.model';
 import {
   Activity,
   CampoApi,
@@ -24,7 +30,7 @@ import {
 @Component({
   selector: 'app-campo',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, AppSidebar],
+  imports: [...FIELD_VALIDATION, CommonModule, FormsModule, AppSidebar, FarmSummary, ProducerHome, ProducerAccount],
   templateUrl: './campo.html',
   styleUrl: './campo.scss',
 })
@@ -34,7 +40,7 @@ export class Campo implements OnInit, OnDestroy {
   private context = inject(FarmContext);
   @ViewChild('evidenceFile') private evidenceInput?: ElementRef<HTMLInputElement>;
   constructor() {
-    inject(Title).setTitle('Aggrio | Mi campo');
+    inject(Title).setTitle('CAMPUS AGRO · IA LAB | Mi campo');
   }
   readonly auth = inject(AuthService);
   private api = inject(CampoApi);
@@ -54,6 +60,34 @@ export class Campo implements OnInit, OnDestroy {
   readonly readings = signal<Page<Reading> | null>(null);
   readonly evidence = signal<Page<Evidence> | null>(null);
   readonly summary = signal<Summary | null>(null);
+  readonly iotEnabled = environment.iotEnabled;
+  readonly operationCharts = computed(() => {
+    const data = this.summary();
+    if (!data) return [];
+
+    return [
+      {
+        title: 'Estado de mis fincas',
+        unit: 'count',
+        rows: data.estado_fincas.map((row) => ({ label: this.label(row.estado), value: row.total })),
+      },
+      {
+        title: 'Superficie por cultivo',
+        unit: 'ha',
+        rows: data.cultivos_hectareas.map((row) => ({ label: row.tipo_cultivo, value: row.hectareas })),
+      },
+      {
+        title: 'Costos por actividad',
+        unit: 'COP',
+        rows: data.inversion_actividad.map((row) => ({ label: this.label(row.tipo_actividad), value: row.total })),
+      },
+      {
+        title: 'Costos por mes',
+        unit: 'COP',
+        rows: data.inversion_mensual.map((row) => ({ label: row.periodo, value: row.total })),
+      },
+    ];
+  });
   readonly busy = signal(false);
   readonly loading = signal(false);
   readonly error = signal('');
@@ -473,6 +507,7 @@ export class Campo implements OnInit, OnDestroy {
     );
   }
   savePlot() {
+    if (this.plotAreaError()) return;
     const body = { ...this.plotForm, fecha_siembra: this.plotForm.fecha_siembra || null };
     this.save<Plot>(
       'plot:' + this.farmId + ':' + this.editPlotId,
@@ -498,6 +533,19 @@ export class Campo implements OnInit, OnDestroy {
       fecha_siembra: l.fecha_siembra ?? '',
       estado: l.estado,
     };
+  }
+  productiveAreaLimit() {
+    return productiveAreaLimit(this.farm());
+  }
+  availablePlotArea() {
+    const remaining = this.farm()?.hectareas_disponibles;
+    const original = this.plots().find((plot) => plot.id === this.editPlotId);
+    return remaining == null ? null : Number(remaining) + Number(original?.hectareas || 0);
+  }
+  plotAreaMaximum() { return Math.min(this.productiveAreaLimit() ?? Infinity, this.availablePlotArea() ?? Infinity, 999999.99); }
+  minimumFarmArea() { return minimumFarmArea(this.farm()); }
+  plotAreaError() {
+    return plotAreaError(this.plotForm.hectareas, this.productiveAreaLimit(), this.availablePlotArea());
   }
   resetPlot() {
     this.editPlotId = 0;
@@ -537,6 +585,8 @@ export class Campo implements OnInit, OnDestroy {
     this.readingForm.tipo_medicion = measurement.value;
     this.readingForm.unidad = measurement.unit;
   }
+  measurementLimits() { return measurementLimits(this.readingForm.tipo_medicion); }
+  currentDateTime() { return new Date().toLocaleString('sv-SE', { timeZone: 'America/Bogota' }).replace(' ', 'T').slice(0, 16); }
   saveReading() {
     const body = {
       ...this.readingForm,

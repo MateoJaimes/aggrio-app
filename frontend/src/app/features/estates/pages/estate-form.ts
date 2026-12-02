@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION, setServerFieldErrors } from '../../../shared/field-validation';
 import { AdminSidebar } from '../../admin-sidebar';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
@@ -6,11 +7,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { FincaAdminService } from '../services/finca-admin.service';
 import { Finca, UserSummary } from '../models/finca.model';
+import { minimumFarmArea } from '../../../shared/farm-area';
 
 @Component({
   selector: 'app-estate-form',
   standalone: true,
-  imports: [AdminSidebar, CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [...FIELD_VALIDATION, AdminSidebar, CommonModule, ReactiveFormsModule, RouterLink],
   template: `
     <section class="page-shell">
       <app-admin-sidebar />
@@ -54,19 +56,19 @@ import { Finca, UserSummary } from '../models/finca.model';
             <div class="grid two-columns">
               <div class="field">
                 <label for="latitud">Latitud</label>
-                <input id="latitud" type="number" step="0.000001" formControlName="latitud" />
+                <input id="latitud" type="number" min="-90" max="90" step="any" formControlName="latitud" />
               </div>
 
               <div class="field">
                 <label for="longitud">Longitud</label>
-                <input id="longitud" type="number" step="0.000001" formControlName="longitud" />
+                <input id="longitud" type="number" min="-180" max="180" step="any" formControlName="longitud" />
               </div>
             </div>
 
             <div class="grid two-columns">
               <div class="field">
                 <label for="hectareas_totales">Hectáreas totales</label>
-                <input id="hectareas_totales" type="number" step="0.01" min="0" formControlName="hectareas_totales" />
+                <input id="hectareas_totales" type="number" step="0.01" [min]="minimumArea()" max="999999.99" formControlName="hectareas_totales" />
               </div>
 
               <div class="field">
@@ -317,6 +319,8 @@ import { Finca, UserSummary } from '../models/finca.model';
   ],
 })
 export class EstateForm implements OnInit {
+  private originalFarm?: Finca;
+  minimumArea() { return minimumFarmArea(this.originalFarm); }
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -332,7 +336,7 @@ export class EstateForm implements OnInit {
     nombre: ['', [Validators.required, Validators.maxLength(255)]],
     latitud: [null as number | null, [Validators.required, Validators.min(-90), Validators.max(90)]],
     longitud: [null as number | null, [Validators.required, Validators.min(-180), Validators.max(180)]],
-    hectareas_totales: [null as number | null, [Validators.required, Validators.min(0)]],
+    hectareas_totales: [null as number | null, [Validators.required, Validators.min(0.01), Validators.max(999999.99)]],
     tipo_suelo: ['', [Validators.maxLength(255)]],
   });
 
@@ -363,6 +367,7 @@ export class EstateForm implements OnInit {
           return;
         }
 
+        this.originalFarm = finca;
         this.form.patchValue({
           user_id: finca.user_id,
           nombre: finca.nombre ?? '',
@@ -400,6 +405,7 @@ export class EstateForm implements OnInit {
       },
       error: (error) => {
         this.isSaving.set(false);
+        setServerFieldErrors(this.form, error);
         this.error.set(this.getErrorMessage(error));
       },
     });

@@ -1,0 +1,199 @@
+<section class="records-panel" [attr.aria-label]="title()">
+  <header class="records-heading">
+    <div>
+      <h2>
+        {{ title() }}
+        @if (total()) {
+          <small>{{ total() }} {{ total() === 1 ? 'registro' : 'registros' }}</small>
+        }
+      </h2>
+      @if (total() && hint()) {
+        <p>{{ hint() }}</p>
+      }
+    </div>
+    @if (total()) {
+      <button type="button" (click)="create.emit()" [disabled]="busy() || !canCreate()">
+        {{ actionLabel() }}
+      </button>
+    }
+  </header>
+  @if (total() || search()) {
+    <div class="list-toolbar">
+      <label class="search"
+        >Buscar
+        <input
+          type="search"
+          [ngModel]="search()"
+          (ngModelChange)="searchChanged.emit($event)"
+          placeholder="Buscar por nombre…"
+        />
+      </label>
+      <button type="button" class="text-button" (click)="download.emit()" [disabled]="busy()">
+        Descargar lista
+      </button>
+    </div>
+  }
+  @if (records().length) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              {{
+                section() === 'cultivos'
+                  ? 'Cultivo'
+                  : section() === 'labores'
+                    ? 'Trabajo'
+                    : 'Registro'
+              }}
+            </th>
+            <th>Fecha</th>
+            <th>
+              {{
+                ['costos', 'ventas', 'cobros', 'repartos'].includes(section()) ? 'Valor' : 'Estado'
+              }}
+            </th>
+            <th><span class="sr-only">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of records(); track row.id) {
+            <tr [class.archived]="row.archived">
+              <td class="record-name">
+                <strong>{{ row.name }}</strong
+                ><small>{{ row.context }}</small>
+              </td>
+              <td data-label="Fecha">
+                {{ row.date ? (row.date | date: 'mediumDate') : 'Sin fecha' }}
+              </td>
+              <td [attr.data-label]="row.value !== undefined ? 'Valor' : 'Estado'">
+                @if (row.value !== undefined) {
+                  <strong class="record-value">{{ row.value }}</strong>
+                } @else {
+                  <span class="badge">{{ row.state }}</span>
+                  @if (row.origin) {
+                    <small>{{ row.origin }}</small>
+                  }
+                  @for (warning of row.warnings; track warning) {
+                    <strong class="record-warning">{{ warning }}</strong>
+                  }
+                }
+              </td>
+              <td class="record-actions">
+                <div class="actions">
+                  <button
+                    type="button"
+                    class="secondary"
+                    (click)="action.emit({ id: row.id, action: 'detail' })"
+                  >
+                    Ver detalle
+                  </button>
+                  @if (section() === 'sanidad_casos' && !row.archived) {
+                    <button
+                      type="button"
+                      class="secondary"
+                      (click)="action.emit({ id: row.id, action: 'measure' })"
+                    >
+                      Registrar medida
+                    </button>
+                    <button
+                      type="button"
+                      class="secondary"
+                      (click)="action.emit({ id: row.id, action: 'review' })"
+                    >
+                      Revisar resultado
+                    </button>
+                  }
+                  @if (
+                    section() === 'sanidad_seguimientos' && !row.archived && row.recommendation
+                  ) {
+                    <button
+                      type="button"
+                      class="secondary"
+                      [disabled]="busy()"
+                      (click)="action.emit({ id: row.id, action: 'recommendation' })"
+                    >
+                      Crear orden de trabajo
+                    </button>
+                  }
+                  <button
+                    type="button"
+                    class="text-button"
+                    (click)="action.emit({ id: row.id, action: 'edit' })"
+                    [disabled]="busy() || !row.editable"
+                  >
+                    Editar
+                  </button>
+                  @if (['cultivos', 'ciclos'].includes(section()) && !row.archived) {
+                    <details class="row-menu">
+                      <summary>Más opciones</summary>
+                      <button
+                        type="button"
+                        class="secondary"
+                        (click)="action.emit({ id: row.id, action: 'guide' })"
+                        [disabled]="busy()"
+                      >
+                        Preparar lista de tareas
+                      </button>
+                      @if (section() === 'cultivos') {
+                        <button
+                          type="button"
+                          class="secondary"
+                          (click)="action.emit({ id: row.id, action: 'cycle' })"
+                        >
+                          Registrar otra siembra o corte
+                        </button>
+                      }
+                    </details>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty" role="status">
+      <span class="empty-icon" aria-hidden="true"
+        ><svg viewBox="0 0 24 24"><path [attr.d]="icons[area()] ?? icons['cultivos']" /></svg
+      ></span>
+      <h3>{{ emptyTitle() }}</h3>
+      <p>
+        {{
+          search() ? 'Prueba con otro nombre o borra la búsqueda para ver los registros.' : hint()
+        }}
+      </p>
+      @if (search()) {
+        <button type="button" class="secondary" (click)="searchChanged.emit('')">
+          Limpiar búsqueda
+        </button>
+      } @else if (canCreate()) {
+        <button type="button" (click)="create.emit()" [disabled]="busy()">
+          {{ actionLabel() }}
+        </button>
+      }
+    </div>
+  }
+  @if (total()) {
+    <footer class="pagination">
+      <span>Página {{ page() }} de {{ pages() }}</span>
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="page() <= 1"
+        (click)="pageChanged.emit(page() - 1)"
+      >
+        Anterior
+      </button>
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="page() >= pages()"
+        (click)="pageChanged.emit(page() + 1)"
+      >
+        Siguiente
+      </button>
+    </footer>
+  }
+</section>

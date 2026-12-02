@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "date": "2026-12-02",
+  "logoSVG": 21,
+  "logoPNG": 42,
+  "logoPDFCount": 42,
+  "manualPages": 14,
+  "checkedLocalLinks": 159,
+  "svgXML": "valid",
+  "pngTransparency": "verified",
+  "logoPDFType": "vector paths, no raster images",
+  "manualReview": "14 pages rendered with Poppler and visually inspected",
+  "browserPreview": "not completed: local headless browser could not start; local HTML resources checked statically",
+  "errors": []
+}

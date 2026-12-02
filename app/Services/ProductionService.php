@@ -489,6 +489,9 @@ class ProductionService
             }
             $value = $data[$field['key']];
             $catalog = $field['options'];
+            if (in_array($catalog, ['departamentos', 'municipios'], true)) {
+                continue;
+            }
             $parent = match ($catalog) {
                 'variedades' => $data['especie'] ?? null, 'municipios' => $data['departamento'] ?? null, 'veredas' => $data['municipio'] ?? null, default => null
             };
@@ -549,6 +552,11 @@ class ProductionService
             }
             $data = Validator::make($r->all(), ProductionSchema::rules(ProductionSchema::parameters($type)))->validate();
             if ($type === 'finca') {
+                $location = Validator::make($r->all(), ColombiaLocations::rules($r->input('departamento'), 'departamento', 'municipio'))->validate();
+                $data = array_replace($data, $location);
+                if (isset($data['area_productiva']) && (float) $data['area_productiva'] > (float) $entity->hectareas_totales) {
+                    $this->invalid('area_productiva', 'El área productiva no puede superar el área total de la finca ('.$entity->hectareas_totales.' ha).');
+                }
                 if (isset($data['pendiente_min']) !== isset($data['pendiente_max'])) {
                     $this->invalid('pendiente_max', 'Indica los dos extremos del rango de pendiente.');
                 }
@@ -556,11 +564,12 @@ class ProductionService
                     $this->invalid('pendiente_max', 'La pendiente máxima debe ser igual o mayor que la mínima.');
                 }
                 $area = array_sum(array_map(fn ($key) => (float) ($data[$key] ?? 0), ['area_productiva', 'area_conservacion', 'area_infraestructura', 'area_sin_uso']));
-                if (round($area, 2) > (float) $entity->hectareas_totales) {
-                    $this->invalid('area_productiva', 'El desglose supera la superficie total de la finca.');
+                if (round($area, 4) > (float) $entity->hectareas_totales) {
+                    $message = 'La suma de área productiva, conservación, infraestructura y área sin uso no puede superar el área total de la finca ('.$entity->hectareas_totales.' ha).';
+                    throw ValidationException::withMessages(array_fill_keys(['area_productiva', 'area_conservacion', 'area_infraestructura', 'area_sin_uso'], $message));
                 }
                 $protected = (float) ($data['area_conservacion'] ?? 0) + (float) ($data['area_infraestructura'] ?? 0) + (float) ($data['area_sin_uso'] ?? 0);
-                if (round($protected + (float) $entity->lotes()->withTrashed()->sum('hectareas'), 2) > (float) $entity->hectareas_totales) {
+                if (round($protected + (float) $entity->lotes()->withTrashed()->sum('hectareas'), 4) > (float) $entity->hectareas_totales) {
                     $this->invalid('area_conservacion', 'Los lotes y las áreas reservadas superan la finca.');
                 }
                 if (! empty($data['autoriza_datos']) && empty($data['fecha_autorizacion'])) {

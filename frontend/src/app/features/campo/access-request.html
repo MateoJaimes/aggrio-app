@@ -1,10 +1,9 @@
 <main class="request-page">
   <div class="request-shell">
-    <aside class="welcome" aria-label="Bienvenido a Aggrio">
-      <a class="brand" routerLink="/auth/login" aria-label="Aggrio, ir al inicio de sesión">
-        <span class="brand-symbol" aria-hidden="true">A</span>
-        Aggrio
-      </a>
+    <aside class="welcome" aria-label="Bienvenido a CAMPUS AGRO">
+      <a class="brand" routerLink="/auth/login" aria-label="CAMPUS AGRO, ir al inicio de sesión"
+        ><app-brand-logo [inverse]="true"
+      /></a>
       <div class="welcome-copy">
         <p class="eyebrow">CONECTADOS CON EL CAMPO</p>
         <h2>Tu finca, mejor organizada.</h2>
@@ -22,7 +21,7 @@
           <span>2</span>
           <div>
             <strong>Revisamos tus datos</strong>
-            <p>El equipo de Aggrio revisará tu acceso.</p>
+            <p>El equipo de CAMPUS AGRO revisará tu acceso.</p>
           </div>
         </li>
         <li>
@@ -167,32 +166,40 @@
                 />
               </label>
             </div>
-            <p class="location-hint">Ubicación <span>· Opcional</span></p>
+            <p class="location-hint">Ubicación en Colombia <span>· Opcional</span></p>
             <div class="location-grid">
               <label
-                >País<input
-                  name="country"
-                  [(ngModel)]="data.country"
-                  maxlength="100"
-                  autocomplete="country-name"
-                  placeholder="Ej. Colombia"
-              /></label>
-              <label
-                >Departamento<input
+                >Departamento
+                <select
                   name="department"
-                  [(ngModel)]="data.department"
-                  maxlength="100"
+                  [ngModel]="data.department"
+                  (ngModelChange)="departmentChanged($event)"
                   autocomplete="address-level1"
-                  placeholder="Ej. Santander"
-              /></label>
+                >
+                  <option value="">Selecciona un departamento</option>
+                  @for (department of departments; track department.code) {
+                    <option [value]="department.name">{{ department.name }}</option>
+                  }
+                </select>
+              </label>
               <label
-                >Municipio<input
+                >Municipio
+                <select
                   name="city"
                   [(ngModel)]="data.city"
-                  maxlength="100"
+                  [disabled]="!data.department || busy()"
                   autocomplete="address-level2"
-                  placeholder="Ej. San Vicente"
-              /></label>
+                >
+                  <option value="">
+                    {{
+                      data.department ? 'Selecciona un municipio' : 'Elige primero el departamento'
+                    }}
+                  </option>
+                  @for (municipality of municipalities(); track municipality) {
+                    <option [value]="municipality">{{ municipality }}</option>
+                  }
+                </select>
+              </label>
             </div>
           </fieldset>
 

@@ -1,0 +1,350 @@
+:host {
+  display: block;
+}
+h2,
+p {
+  margin: 0;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.65rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-card-radius);
+  color: #fff;
+  background: var(--aggrio-brand-navy);
+}
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--aggrio-action);
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+.profile-heading {
+  flex: 1;
+  min-width: 0;
+}
+.profile-heading p {
+  color: #cbd5e1;
+  font-size: 0.75rem;
+}
+.profile-heading h2 {
+  margin: 0.3rem 0;
+  color: #fff;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.profile-heading > span {
+  color: #cbd5e1;
+  font-size: 0.83rem;
+  overflow-wrap: anywhere;
+}
+.access-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+}
+.access-status.approved {
+  color: #c3f0d4;
+  border-color: #c3f0d440;
+}
+.access-status svg {
+  width: 15px;
+  height: 15px;
+}
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.contact-card {
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-card-radius);
+  background: var(--aggrio-surface);
+}
+.contact-card header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--aggrio-border);
+}
+h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.015em;
+}
+p {
+  color: var(--aggrio-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+header p {
+  margin-top: 0.45rem;
+  max-width: 55ch;
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.contact-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+.full-width {
+  grid-column: 1 / -1;
+}
+label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+label small {
+  color: var(--aggrio-muted);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-control-radius);
+  color: var(--aggrio-ink);
+  background: var(--aggrio-control-background);
+  font: inherit;
+  font-size: 0.9rem;
+}
+input[readonly] {
+  color: var(--aggrio-muted);
+  background: var(--aggrio-surface-muted);
+}
+.email-field label {
+  margin-bottom: 0.5rem;
+}
+.email-field label svg {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: var(--aggrio-muted);
+}
+.email-field p {
+  margin-top: 0.5rem;
+  font-size: 0.73rem;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.5rem;
+  border-top: 1px solid var(--aggrio-border);
+}
+footer > span {
+  max-width: 22ch;
+  color: var(--aggrio-muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+button {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--aggrio-control-radius);
+  background: var(--aggrio-primary-dark);
+  color: #fff;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.account-aside {
+  min-width: 0;
+}
+.security-section {
+  padding: 1.4rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-card-radius);
+  background: var(--aggrio-surface);
+}
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 0.8rem;
+  border-radius: 11px;
+  background: var(--aggrio-surface-muted);
+  color: var(--aggrio-link);
+}
+.section-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.security-section p {
+  margin-top: 0.5rem;
+}
+a {
+  color: var(--aggrio-link);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.password-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-control-radius);
+}
+.password-link:hover {
+  background: var(--aggrio-control-background);
+}
+.password-link svg,
+.help-link svg {
+  width: 14px;
+  height: 14px;
+}
+.registration-section {
+  margin-top: 1.4rem;
+  padding: 0 0.2rem;
+}
+.registration-section > p {
+  margin-top: 0.4rem;
+  font-size: 0.76rem;
+}
+dl {
+  margin: 1.1rem 0 0;
+}
+dl > div {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--aggrio-border);
+}
+dt {
+  font-size: 0.72rem;
+  color: var(--aggrio-muted);
+}
+dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.registration-section .registration-note {
+  margin-top: 0.85rem;
+  font-size: 0.72rem;
+}
+.help-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 44px;
+  margin: 1rem 0.2rem 0;
+  font-size: 0.75rem;
+}
+.help-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--aggrio-focus);
+  outline-offset: 3px;
+}
+@media (max-width: 1150px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+  .account-aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .registration-section {
+    margin: 0;
+  }
+  .help-link {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+@media (max-width: 650px) {
+  .account-identity {
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    padding: 1.2rem;
+  }
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+  }
+  .profile-heading {
+    flex-basis: calc(100% - 65px);
+  }
+  .access-status {
+    margin-top: 0.15rem;
+  }
+  .account-layout,
+  .account-aside {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .contact-card header,
+  .contact-fields,
+  .security-section {
+    padding: 1.15rem;
+  }
+  footer {
+    flex-wrap: wrap;
+    padding: 1rem 1.15rem;
+  }
+  footer > span {
+    max-width: none;
+  }
+  footer button {
+    width: 100%;
+  }
+}

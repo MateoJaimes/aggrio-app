@@ -1,10 +1,13 @@
-## Estructure Project
+# CAMPUS AGRO · IA LAB
+
+Identidad visual: [manual y sistema compartido](../docs/design-system.md), [kit completo](../docs/identidad-visual/INDICE.html). Usa `npm start` y `npm run build`: sus pasos previos sincronizan los logos desde `../public/brand/campus-agro/`. Para usar `ng serve` o `ng build` directamente, ejecuta antes `node ../scripts/sync-brand-assets.mjs` desde esta carpeta.
+
+## Estructura del frontend
 
 ```bash
 frontend/
 ├── public/
-│   ├── favicon.ico
-│   └── logo-aggrio.svg
+│   └── favicon.ico
 ├── src/
 │   ├── environments/
 │   │   ├── environment.ts

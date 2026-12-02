@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION, setServerFieldErrors } from '../../../shared/field-validation';
 import { AdminSidebar } from '../../admin-sidebar';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
@@ -12,17 +13,20 @@ import {
   LecturaIotPayload,
   TipoMedicion,
   TIPOS_MEDICION,
+  measurementLimits,
 } from '../models/lectura-iot.model';
 import { LecturaIotAdminService } from '../services/lectura-iot-admin.service';
 
 @Component({
   selector: 'app-iot-reading-form',
   standalone: true,
-  imports: [AdminSidebar, CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [...FIELD_VALIDATION, AdminSidebar, CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './iot-reading-form.html',
   styleUrls: ['../../lots/pages/lots-shell.scss', '../../lots/pages/lot-form.scss', './iot-reading-form.scss'],
 })
 export class IotReadingForm implements OnInit {
+  measurementLimits() { return measurementLimits(this.form.controls.tipo_medicion.value); }
+  currentDateTime() { return new Date().toLocaleString('sv-SE', { timeZone: 'America/Bogota' }).replace(' ', 'T').slice(0, 16); }
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -141,6 +145,7 @@ export class IotReadingForm implements OnInit {
         this.router.navigate(['/iot']);
       },
       error: (error) => {
+        setServerFieldErrors(this.form, error);
         this.error.set(this.getErrorMessage(error, 'No se pudo guardar la lectura IoT.'));
         this.isSaving.set(false);
       },

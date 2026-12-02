@@ -1,0 +1,121 @@
+<section class="account-identity" aria-label="Tu perfil">
+  <span class="profile-avatar" aria-hidden="true">{{ initials() }}</span>
+  <div class="profile-heading">
+    <p>Perfil personal</p>
+    <h2>{{ displayName() }}</h2>
+    <span>{{ email() }}</span>
+  </div>
+  @if (registration()) {
+    <span class="access-status" [class.approved]="registration()?.status === 'approved'">
+      @if (registration()?.status === 'approved') {
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+      }
+      {{ accessLabel() }}
+    </span>
+  }
+</section>
+
+<div class="account-layout">
+  <section class="contact-card" aria-labelledby="contact-heading">
+    <header>
+      <h2 id="contact-heading">Mis datos de contacto</h2>
+      <p>Mantén actualizada la información con la que te pueden contactar.</p>
+    </header>
+    <form #contactForm="ngForm" (ngSubmit)="saveRequested.emit()" [attr.aria-busy]="busy()">
+      <fieldset [disabled]="busy()">
+        <div class="contact-fields">
+          <label class="full-width"
+            >Nombre completo
+            <input
+              name="profile-name"
+              autocomplete="name"
+              [ngModel]="name()"
+              (ngModelChange)="nameChanged.emit($event)"
+              [pattern]="namePattern"
+              maxlength="255"
+              required
+            />
+          </label>
+          <label class="full-width"
+            >Teléfono <small>Opcional</small>
+            <input
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              [ngModel]="phone()"
+              (ngModelChange)="phoneChanged.emit($event)"
+              [pattern]="phonePattern"
+              maxlength="30"
+              placeholder="Ej. 300 123 4567"
+            />
+          </label>
+          <div class="email-field full-width">
+            <label for="account-email"
+              >Correo de acceso
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3" /></svg
+            ></label>
+            <input
+              id="account-email"
+              type="email"
+              [value]="email()"
+              readonly
+              aria-describedby="email-explanation"
+            />
+            <p id="email-explanation">Para cambiar este correo, contacta al administrador.</p>
+          </div>
+        </div>
+        <footer>
+          <span>Estos datos pertenecen a tu cuenta.</span
+          ><button type="submit" [disabled]="contactForm.invalid || busy()">
+            {{ busy() ? 'Guardando…' : 'Guardar cambios' }}
+          </button>
+        </footer>
+      </fieldset>
+    </form>
+  </section>
+
+  <aside class="account-aside" aria-label="Acceso y registro">
+    <section class="security-section" aria-labelledby="password-heading">
+      <span class="section-icon" aria-hidden="true"
+        ><svg viewBox="0 0 24 24"><path d="M12 3 3 7v6c0 4 9 8 9 8s9-4 9-8V7zM8 12l3 3 5-6" /></svg
+      ></span>
+      <h2 id="password-heading">Mi contraseña</h2>
+      <p>Protege tu acceso con una contraseña que solo tú conozcas.</p>
+      <a routerLink="/auth/change-password" class="password-link"
+        >Cambiar mi contraseña
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg
+      ></a>
+    </section>
+    @if (registration(); as r) {
+      <section class="registration-section" aria-labelledby="registration-heading">
+        <h2 id="registration-heading">Datos de registro</h2>
+        <p>Información de tu solicitud de acceso.</p>
+        <dl>
+          <div>
+            <dt>Documento</dt>
+            <dd>{{ document() || 'No registrado' }}</dd>
+          </div>
+          <div>
+            <dt>Ubicación</dt>
+            <dd>{{ location() || 'No registrada' }}</dd>
+          </div>
+          @if (r.created_at) {
+            <div>
+              <dt>Fecha de solicitud</dt>
+              <dd>{{ r.created_at | date: 'longDate' }}</dd>
+            </div>
+          }
+        </dl>
+        <p class="registration-note">
+          Si necesitas corregir estos datos, solicita ayuda al administrador.
+        </p>
+      </section>
+    }
+    <a class="help-link" routerLink="/guia"
+      >Consultar la ayuda paso a paso
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg
+    ></a>
+  </aside>
+</div>

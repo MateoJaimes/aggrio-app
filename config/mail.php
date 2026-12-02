@@ -16,6 +16,9 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    // Local delivery runs after the response; production uses its managed queue.
+    'invitation_queue_connection' => env('MAIL_INVITATION_QUEUE_CONNECTION'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

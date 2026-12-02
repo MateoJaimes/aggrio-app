@@ -80,9 +80,9 @@ th {
   margin: 0.2rem;
   padding: 0.5rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 0.6rem;
+  border-radius: var(--aggrio-control-radius);
   background: var(--aggrio-surface-muted);
-  color: var(--aggrio-primary);
+  color: var(--aggrio-link);
   cursor: pointer;
 }
 .actions button:disabled {
@@ -93,7 +93,7 @@ th {
   color: var(--aggrio-success);
   background: var(--aggrio-success-background);
   padding: 0.25rem 0.5rem;
-  border-radius: 1rem;
+  border-radius: var(--aggrio-card-radius);
   font-size: 0.8rem;
 }
 .status.suspended {

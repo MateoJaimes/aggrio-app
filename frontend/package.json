@@ -2,10 +2,14 @@
   "name": "frontend",
   "version": "0.0.0",
   "scripts": {
+    "prestart": "node ../scripts/sync-brand-assets.mjs",
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "node ../scripts/sync-brand-assets.mjs",
     "build": "ng build",
+    "prewatch": "node ../scripts/sync-brand-assets.mjs",
     "watch": "ng build --watch --configuration development",
+    "pretest": "node ../scripts/sync-brand-assets.mjs",
     "test": "ng test"
   },
   "private": true,

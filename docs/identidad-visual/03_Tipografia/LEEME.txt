@@ -1,0 +1,3 @@
+Nunito variable, pesos 200-1000. Archivo original incluido con su licencia SIL OFL.
+Interfaz: cuerpo 400/600, títulos 800, controles 700.
+El lettering del logo es un dibujo vectorial propio; NO es Nunito ni se reconstruye escribiendo el nombre.

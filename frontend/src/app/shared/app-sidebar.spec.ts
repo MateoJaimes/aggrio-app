@@ -31,7 +31,7 @@ describe('Navegación y tema compartidos', () => {
     const fixture = TestBed.createComponent(AppSidebar);
     fixture.detectChanges();
     const links = Array.from(
-      fixture.nativeElement.querySelectorAll('nav a'),
+      fixture.nativeElement.querySelectorAll('nav a, .sidebar-footer > a'),
     ) as HTMLAnchorElement[];
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/dashboard',
@@ -46,6 +46,7 @@ describe('Navegación y tema compartidos', () => {
     fixture.componentInstance.toolsExpanded.set(true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('a[href="/activities"]')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('a[href="/iot"]')).toBeNull();
     fixture.destroy();
   });
   it('muestra solo las secciones del productor y cierra el menú al elegir Mi cuenta', () => {
@@ -63,6 +64,11 @@ describe('Navegación y tema compartidos', () => {
       'button[aria-current=page]',
     ) as HTMLButtonElement;
     expect(active.textContent).toContain('Mi cuenta');
+    expect(active.closest('app-session-menu')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.nav').textContent).not.toContain('Mi cuenta');
+    const footer = fixture.nativeElement.querySelector('.sidebar-footer');
+    expect(footer.firstElementChild.getAttribute('href')).toBe('/guia');
+    expect(footer.lastElementChild.tagName).toBe('APP-SESSION-MENU');
     expect(fixture.nativeElement.textContent).not.toContain('Dashboard ejecutivo');
     active.click();
     fixture.detectChanges();

@@ -188,6 +188,40 @@ class ProductionManagementTest extends TestCase
         $this->assertSame('invernadero', $this->plot->fresh()->parametros['ambiente']);
     }
 
+    public function test_productive_area_cannot_exceed_the_farm_total_even_by_a_fraction(): void
+    {
+        $url = '/api/produccion/parametros/finca/'.$this->farm->id;
+        $this->putJson($url, ['area_productiva' => 10.0001])
+            ->assertUnprocessable()->assertJsonValidationErrors('area_productiva');
+        $this->assertEmpty($this->farm->fresh()->parametros);
+        $this->putJson($url, ['area_productiva' => 10])
+            ->assertOk()->assertJsonPath('data.parametros.area_productiva', 10);
+        $this->putJson($url, ['area_productiva' => 9.9999])
+            ->assertOk()->assertJsonPath('data.parametros.area_productiva', 9.9999);
+    }
+
+    public function test_all_land_use_areas_report_an_excess_including_four_decimal_precision(): void
+    {
+        $farm = Finca::create(['user_id' => $this->farm->user_id, 'nombre' => 'Tres hectáreas', 'estado' => 'aprobado', 'latitud' => 6, 'longitud' => -73, 'hectareas_totales' => 3]);
+        $url = '/api/produccion/parametros/finca/'.$farm->id;
+        $areas = ['area_productiva' => 2, 'area_conservacion' => 9, 'area_infraestructura' => 0.5, 'area_sin_uso' => 0.3];
+        $this->putJson($url, $areas)->assertUnprocessable()->assertJsonValidationErrors(array_keys($areas));
+        $this->assertEmpty($farm->fresh()->parametros);
+        $this->putJson($url, array_replace($areas, ['area_conservacion' => 0.2001]))
+            ->assertUnprocessable()->assertJsonValidationErrors(array_keys($areas));
+        $this->putJson($url, array_replace($areas, ['area_conservacion' => 0.2]))->assertOk();
+        $this->getJson('/api/produccion/inicio')->assertOk()
+            ->assertJsonPath('data.parameters.finca.13.constraints.step', 0.0001);
+    }
+
+    public function test_farm_total_cannot_be_reduced_below_its_recorded_land_use(): void
+    {
+        $this->farm->forceFill(['parametros' => ['area_productiva' => 8, 'area_conservacion' => 1]])->save();
+        $this->putJson('/api/fincas/'.$this->farm->id.'/completar', ['latitud' => 6, 'longitud' => -73, 'hectareas_totales' => 8.99])
+            ->assertUnprocessable()->assertJsonValidationErrors('hectareas_totales');
+        $this->assertEquals(10, $this->farm->fresh()->hectareas_totales);
+    }
+
     public function test_soil_analysis_stores_sampling_depth_and_lab_parameters_and_validates_ph(): void
     {
         $payload = $this->base(['lote_id' => $this->plot->id, 'laboratorio' => 'Laboratorio regional', 'ph' => 5.7,
@@ -271,7 +305,7 @@ class ProductionManagementTest extends TestCase
     public function test_export_has_scoped_financial_movements(): void
     {
         $this->sale($this->harvest());
-        $this->get('/api/produccion/exportar')->assertOk()->assertDownload('aggrio-produccion.csv');
+        $this->get('/api/produccion/exportar')->assertOk()->assertDownload('campus-agro-produccion.csv');
     }
 
     public function test_archiving_a_cost_updates_legacy_totals_and_preserves_accessible_history(): void

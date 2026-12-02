@@ -1,0 +1,14 @@
+{
+  "temperatura": ["°C", -100, 100],
+  "temperatura_maxima": ["°C", -100, 100],
+  "temperatura_minima": ["°C", -100, 100],
+  "temperatura_suelo": ["°C", -100, 100],
+  "humedad_suelo": ["%", 0, 100],
+  "humedad_ambiente": ["%", 0, 100],
+  "radiacion_solar": ["W/m2", 0, 2500],
+  "precipitacion": ["mm", 0, 999999.99],
+  "velocidad_viento": ["m/s", 0, 999999.99],
+  "direccion_viento": ["°", 0, 360],
+  "ph_agua": ["pH", 0, 14],
+  "conductividad_agua": ["mS/cm", 0, 999999.99]
+}

@@ -34,8 +34,8 @@ class ProducerCredentialsNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('¡Bienvenido a Aggrio! Tus credenciales de acceso')
-            ->view('emails.producer-credentials', [
+            ->subject('¡Bienvenido a CAMPUS AGRO! Tus credenciales de acceso')
+            ->view(['html' => 'emails.producer-credentials', 'text' => 'emails.producer-credentials-text'], [
                 'user' => $notifiable,
                 'password' => $this->password,
                 'farmName' => $this->farmName,

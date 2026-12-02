@@ -1,0 +1,5821 @@
+{
+  "country": "Colombia",
+  "source": {
+    "publisher": "Departamento Administrativo Nacional de Estadística - DANE",
+    "dataset": "DIVIPOLA - Códigos municipios",
+    "url": "https://www.datos.gov.co/Mapas-Nacionales/DIVIPOLA-C-digos-municipios/gdxc-w37w",
+    "api": "https://www.datos.gov.co/resource/gdxc-w37w.json",
+    "retrievedAt": "2026-12-02",
+    "recordCount": 1122
+  },
+  "departments": [
+    {
+      "code": "91",
+      "name": "Amazonas",
+      "municipalities": [
+        {
+          "code": "91263",
+          "name": "El Encanto",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91405",
+          "name": "La Chorrera",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91407",
+          "name": "La Pedrera",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91430",
+          "name": "La Victoria",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91001",
+          "name": "Leticia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "91460",
+          "name": "Mirití - Paraná",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91530",
+          "name": "Puerto Alegría",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91536",
+          "name": "Puerto Arica",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91540",
+          "name": "Puerto Nariño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "91669",
+          "name": "Puerto Santander",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "91798",
+          "name": "Tarapacá",
+          "kind": "Área no municipalizada"
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "name": "Antioquia",
+      "municipalities": [
+        {
+          "code": "05002",
+          "name": "Abejorral",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05004",
+          "name": "Abriaquí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05021",
+          "name": "Alejandría",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05030",
+          "name": "Amagá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05031",
+          "name": "Amalfi",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05034",
+          "name": "Andes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05036",
+          "name": "Angelópolis",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05038",
+          "name": "Angostura",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05040",
+          "name": "Anorí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05044",
+          "name": "Anzá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05045",
+          "name": "Apartadó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05051",
+          "name": "Arboletes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05055",
+          "name": "Argelia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05059",
+          "name": "Armenia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05079",
+          "name": "Barbosa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05088",
+          "name": "Bello",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05086",
+          "name": "Belmira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05091",
+          "name": "Betania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05093",
+          "name": "Betulia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05107",
+          "name": "Briceño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05113",
+          "name": "Buriticá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05120",
+          "name": "Cáceres",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05125",
+          "name": "Caicedo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05129",
+          "name": "Caldas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05134",
+          "name": "Campamento",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05138",
+          "name": "Cañasgordas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05142",
+          "name": "Caracolí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05145",
+          "name": "Caramanta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05147",
+          "name": "Carepa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05150",
+          "name": "Carolina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05154",
+          "name": "Caucasia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05172",
+          "name": "Chigorodó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05190",
+          "name": "Cisneros",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05101",
+          "name": "Ciudad Bolívar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05197",
+          "name": "Cocorná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05206",
+          "name": "Concepción",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05209",
+          "name": "Concordia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05212",
+          "name": "Copacabana",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05234",
+          "name": "Dabeiba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05237",
+          "name": "Donmatías",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05240",
+          "name": "Ebéjico",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05250",
+          "name": "El Bagre",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05148",
+          "name": "El Carmen de Viboral",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05697",
+          "name": "El Santuario",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05264",
+          "name": "Entrerríos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05266",
+          "name": "Envigado",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05282",
+          "name": "Fredonia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05284",
+          "name": "Frontino",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05306",
+          "name": "Giraldo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05308",
+          "name": "Girardota",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05310",
+          "name": "Gómez Plata",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05313",
+          "name": "Granada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05315",
+          "name": "Guadalupe",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05318",
+          "name": "Guarne",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05321",
+          "name": "Guatapé",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05347",
+          "name": "Heliconia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05353",
+          "name": "Hispania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05360",
+          "name": "Itagüí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05361",
+          "name": "Ituango",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05364",
+          "name": "Jardín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05368",
+          "name": "Jericó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05376",
+          "name": "La Ceja",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05380",
+          "name": "La Estrella",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05390",
+          "name": "La Pintada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05400",
+          "name": "La Unión",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05411",
+          "name": "Liborina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05425",
+          "name": "Maceo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05440",
+          "name": "Marinilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05001",
+          "name": "Medellín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05467",
+          "name": "Montebello",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05475",
+          "name": "Murindó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05480",
+          "name": "Mutatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05483",
+          "name": "Nariño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05495",
+          "name": "Nechí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05490",
+          "name": "Necoclí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05501",
+          "name": "Olaya",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05541",
+          "name": "Peñol",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05543",
+          "name": "Peque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05576",
+          "name": "Pueblorrico",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05579",
+          "name": "Puerto Berrío",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05585",
+          "name": "Puerto Nare",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05591",
+          "name": "Puerto Triunfo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05604",
+          "name": "Remedios",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05607",
+          "name": "Retiro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05615",
+          "name": "Rionegro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05628",
+          "name": "Sabanalarga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05631",
+          "name": "Sabaneta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05642",
+          "name": "Salgar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05647",
+          "name": "San Andrés de Cuerquía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05649",
+          "name": "San Carlos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05652",
+          "name": "San Francisco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05656",
+          "name": "San Jerónimo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05658",
+          "name": "San José de La Montaña",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05659",
+          "name": "San Juan de Urabá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05660",
+          "name": "San Luis",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05664",
+          "name": "San Pedro de Los Milagros",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05665",
+          "name": "San Pedro de Urabá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05667",
+          "name": "San Rafael",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05670",
+          "name": "San Roque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05674",
+          "name": "San Vicente Ferrer",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05679",
+          "name": "Santa Bárbara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05042",
+          "name": "Santa Fé de Antioquia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05686",
+          "name": "Santa Rosa de Osos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05690",
+          "name": "Santo Domingo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05736",
+          "name": "Segovia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05756",
+          "name": "Sonsón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05761",
+          "name": "Sopetrán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05789",
+          "name": "Támesis",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05790",
+          "name": "Tarazá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05792",
+          "name": "Tarso",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05809",
+          "name": "Titiribí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05819",
+          "name": "Toledo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05837",
+          "name": "Turbo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05842",
+          "name": "Uramita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05847",
+          "name": "Urrao",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05854",
+          "name": "Valdivia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05856",
+          "name": "Valparaíso",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05858",
+          "name": "Vegachí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05861",
+          "name": "Venecia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05873",
+          "name": "Vigía del Fuerte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05885",
+          "name": "Yalí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05887",
+          "name": "Yarumal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05890",
+          "name": "Yolombó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05893",
+          "name": "Yondó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "05895",
+          "name": "Zaragoza",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "81",
+      "name": "Arauca",
+      "municipalities": [
+        {
+          "code": "81001",
+          "name": "Arauca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "81065",
+          "name": "Arauquita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "81220",
+          "name": "Cravo Norte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "81300",
+          "name": "Fortul",
+          "kind": "Municipio"
+        },
+        {
+          "code": "81591",
+          "name": "Puerto Rondón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "81736",
+          "name": "Saravena",
+          "kind": "Municipio"
+        },
+        {
+          "code": "81794",
+          "name": "Tame",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "88",
+      "name": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+      "municipalities": [
+        {
+          "code": "88564",
+          "name": "Providencia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "88001",
+          "name": "San Andrés",
+          "kind": "Isla"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "name": "Atlántico",
+      "municipalities": [
+        {
+          "code": "08078",
+          "name": "Baranoa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08001",
+          "name": "Barranquilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08137",
+          "name": "Campo de La Cruz",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08141",
+          "name": "Candelaria",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08296",
+          "name": "Galapa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08372",
+          "name": "Juan de Acosta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08421",
+          "name": "Luruaco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08433",
+          "name": "Malambo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08436",
+          "name": "Manatí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08520",
+          "name": "Palmar de Varela",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08549",
+          "name": "Piojó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08558",
+          "name": "Polonuevo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08560",
+          "name": "Ponedera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08573",
+          "name": "Puerto Colombia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08606",
+          "name": "Repelón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08634",
+          "name": "Sabanagrande",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08638",
+          "name": "Sabanalarga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08675",
+          "name": "Santa Lucía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08685",
+          "name": "Santo Tomás",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08758",
+          "name": "Soledad",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08770",
+          "name": "Suan",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08832",
+          "name": "Tubará",
+          "kind": "Municipio"
+        },
+        {
+          "code": "08849",
+          "name": "Usiacurí",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "name": "Bogotá D.C.",
+      "municipalities": [
+        {
+          "code": "11001",
+          "name": "Bogotá D.C.",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "name": "Bolívar",
+      "municipalities": [
+        {
+          "code": "13006",
+          "name": "Achí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13030",
+          "name": "Altos del Rosario",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13042",
+          "name": "Arenal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13052",
+          "name": "Arjona",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13062",
+          "name": "Arroyohondo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13074",
+          "name": "Barranco de Loba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13140",
+          "name": "Calamar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13160",
+          "name": "Cantagallo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13001",
+          "name": "Cartagena de Indias",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13188",
+          "name": "Cicuco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13222",
+          "name": "Clemencia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13212",
+          "name": "Córdoba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13244",
+          "name": "El Carmen de Bolívar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13248",
+          "name": "El Guamo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13268",
+          "name": "El Peñón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13300",
+          "name": "Hatillo de Loba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13430",
+          "name": "Magangué",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13433",
+          "name": "Mahates",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13440",
+          "name": "Margarita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13442",
+          "name": "María La Baja",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13458",
+          "name": "Montecristo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13473",
+          "name": "Morales",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13490",
+          "name": "Norosí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13549",
+          "name": "Pinillos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13580",
+          "name": "Regidor",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13600",
+          "name": "Río Viejo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13620",
+          "name": "San Cristóbal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13647",
+          "name": "San Estanislao",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13650",
+          "name": "San Fernando",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13654",
+          "name": "San Jacinto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13655",
+          "name": "San Jacinto del Cauca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13657",
+          "name": "San Juan Nepomuceno",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13667",
+          "name": "San Martín de Loba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13670",
+          "name": "San Pablo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13673",
+          "name": "Santa Catalina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13468",
+          "name": "Santa Cruz de Mompox",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13683",
+          "name": "Santa Rosa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13688",
+          "name": "Santa Rosa del Sur",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13744",
+          "name": "Simití",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13760",
+          "name": "Soplaviento",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13780",
+          "name": "Talaigua Nuevo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13810",
+          "name": "Tiquisio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13836",
+          "name": "Turbaco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13838",
+          "name": "Turbaná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13873",
+          "name": "Villanueva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "13894",
+          "name": "Zambrano",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "name": "Boyacá",
+      "municipalities": [
+        {
+          "code": "15022",
+          "name": "Almeida",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15047",
+          "name": "Aquitania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15051",
+          "name": "Arcabuco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15087",
+          "name": "Belén",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15090",
+          "name": "Berbeo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15092",
+          "name": "Betéitiva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15097",
+          "name": "Boavita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15104",
+          "name": "Boyacá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15106",
+          "name": "Briceño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15109",
+          "name": "Buenavista",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15114",
+          "name": "Busbanzá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15131",
+          "name": "Caldas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15135",
+          "name": "Campohermoso",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15162",
+          "name": "Cerinza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15172",
+          "name": "Chinavita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15176",
+          "name": "Chiquinquirá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15232",
+          "name": "Chíquiza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15180",
+          "name": "Chiscas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15183",
+          "name": "Chita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15185",
+          "name": "Chitaraque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15187",
+          "name": "Chivatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15236",
+          "name": "Chivor",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15189",
+          "name": "Ciénega",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15204",
+          "name": "Cómbita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15212",
+          "name": "Coper",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15215",
+          "name": "Corrales",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15218",
+          "name": "Covarachía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15223",
+          "name": "Cubará",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15224",
+          "name": "Cucaita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15226",
+          "name": "Cuítiva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15238",
+          "name": "Duitama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15244",
+          "name": "El Cocuy",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15248",
+          "name": "El Espino",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15272",
+          "name": "Firavitoba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15276",
+          "name": "Floresta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15293",
+          "name": "Gachantivá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15296",
+          "name": "Gámeza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15299",
+          "name": "Garagoa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15317",
+          "name": "Guacamayas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15322",
+          "name": "Guateque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15325",
+          "name": "Guayatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15332",
+          "name": "Güicán de La Sierra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15362",
+          "name": "Iza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15367",
+          "name": "Jenesano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15368",
+          "name": "Jericó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15380",
+          "name": "La Capilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15403",
+          "name": "La Uvita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15401",
+          "name": "La Victoria",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15377",
+          "name": "Labranzagrande",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15425",
+          "name": "Macanal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15442",
+          "name": "Maripí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15455",
+          "name": "Miraflores",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15464",
+          "name": "Mongua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15466",
+          "name": "Monguí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15469",
+          "name": "Moniquirá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15476",
+          "name": "Motavita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15480",
+          "name": "Muzo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15491",
+          "name": "Nobsa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15494",
+          "name": "Nuevo Colón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15500",
+          "name": "Oicatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15507",
+          "name": "Otanche",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15511",
+          "name": "Pachavita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15514",
+          "name": "Páez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15516",
+          "name": "Paipa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15518",
+          "name": "Pajarito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15522",
+          "name": "Panqueba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15531",
+          "name": "Pauna",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15533",
+          "name": "Paya",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15537",
+          "name": "Paz de Río",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15542",
+          "name": "Pesca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15550",
+          "name": "Pisba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15572",
+          "name": "Puerto Boyacá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15580",
+          "name": "Quípama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15599",
+          "name": "Ramiriquí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15600",
+          "name": "Ráquira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15621",
+          "name": "Rondón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15632",
+          "name": "Saboyá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15638",
+          "name": "Sáchica",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15646",
+          "name": "Samacá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15660",
+          "name": "San Eduardo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15664",
+          "name": "San José de Pare",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15667",
+          "name": "San Luis de Gaceno",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15673",
+          "name": "San Mateo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15676",
+          "name": "San Miguel de Sema",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15681",
+          "name": "San Pablo de Borbur",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15690",
+          "name": "Santa María",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15693",
+          "name": "Santa Rosa de Viterbo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15696",
+          "name": "Santa Sofía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15686",
+          "name": "Santana",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15720",
+          "name": "Sativanorte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15723",
+          "name": "Sativasur",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15740",
+          "name": "Siachoque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15753",
+          "name": "Soatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15757",
+          "name": "Socha",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15755",
+          "name": "Socotá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15759",
+          "name": "Sogamoso",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15761",
+          "name": "Somondoco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15762",
+          "name": "Sora",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15764",
+          "name": "Soracá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15763",
+          "name": "Sotaquirá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15774",
+          "name": "Susacón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15776",
+          "name": "Sutamarchán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15778",
+          "name": "Sutatenza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15790",
+          "name": "Tasco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15798",
+          "name": "Tenza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15804",
+          "name": "Tibaná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15806",
+          "name": "Tibasosa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15808",
+          "name": "Tinjacá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15810",
+          "name": "Tipacoque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15814",
+          "name": "Toca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15816",
+          "name": "Togüí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15820",
+          "name": "Tópaga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15822",
+          "name": "Tota",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15001",
+          "name": "Tunja",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15832",
+          "name": "Tununguá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15835",
+          "name": "Turmequé",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15837",
+          "name": "Tuta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15839",
+          "name": "Tutazá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15842",
+          "name": "Úmbita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15861",
+          "name": "Ventaquemada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15407",
+          "name": "Villa de Leyva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15879",
+          "name": "Viracachá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "15897",
+          "name": "Zetaquira",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "name": "Caldas",
+      "municipalities": [
+        {
+          "code": "17013",
+          "name": "Aguadas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17042",
+          "name": "Anserma",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17050",
+          "name": "Aranzazu",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17088",
+          "name": "Belalcázar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17174",
+          "name": "Chinchiná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17272",
+          "name": "Filadelfia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17380",
+          "name": "La Dorada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17388",
+          "name": "La Merced",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17001",
+          "name": "Manizales",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17433",
+          "name": "Manzanares",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17442",
+          "name": "Marmato",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17444",
+          "name": "Marquetalia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17446",
+          "name": "Marulanda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17486",
+          "name": "Neira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17495",
+          "name": "Norcasia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17513",
+          "name": "Pácora",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17524",
+          "name": "Palestina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17541",
+          "name": "Pensilvania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17614",
+          "name": "Riosucio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17616",
+          "name": "Risaralda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17653",
+          "name": "Salamina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17662",
+          "name": "Samaná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17665",
+          "name": "San José",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17777",
+          "name": "Supía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17867",
+          "name": "Victoria",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17873",
+          "name": "Villamaría",
+          "kind": "Municipio"
+        },
+        {
+          "code": "17877",
+          "name": "Viterbo",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "name": "Caquetá",
+      "municipalities": [
+        {
+          "code": "18029",
+          "name": "Albania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18094",
+          "name": "Belén de Los Andaquíes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18150",
+          "name": "Cartagena del Chairá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18205",
+          "name": "Curillo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18247",
+          "name": "El Doncello",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18256",
+          "name": "El Paujíl",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18001",
+          "name": "Florencia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18410",
+          "name": "La Montañita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18460",
+          "name": "Milán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18479",
+          "name": "Morelia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18592",
+          "name": "Puerto Rico",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18610",
+          "name": "San José del Fragua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18753",
+          "name": "San Vicente del Caguán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18756",
+          "name": "Solano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18785",
+          "name": "Solita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "18860",
+          "name": "Valparaíso",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "85",
+      "name": "Casanare",
+      "municipalities": [
+        {
+          "code": "85010",
+          "name": "Aguazul",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85015",
+          "name": "Chámeza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85125",
+          "name": "Hato Corozal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85136",
+          "name": "La Salina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85139",
+          "name": "Maní",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85162",
+          "name": "Monterrey",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85225",
+          "name": "Nunchía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85230",
+          "name": "Orocué",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85250",
+          "name": "Paz de Ariporo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85263",
+          "name": "Pore",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85279",
+          "name": "Recetor",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85300",
+          "name": "Sabanalarga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85315",
+          "name": "Sácama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85325",
+          "name": "San Luis de Palenque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85400",
+          "name": "Támara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85410",
+          "name": "Tauramena",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85430",
+          "name": "Trinidad",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85440",
+          "name": "Villanueva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "85001",
+          "name": "Yopal",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "name": "Cauca",
+      "municipalities": [
+        {
+          "code": "19022",
+          "name": "Almaguer",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19050",
+          "name": "Argelia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19075",
+          "name": "Balboa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19100",
+          "name": "Bolívar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19110",
+          "name": "Buenos Aires",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19130",
+          "name": "Cajibío",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19137",
+          "name": "Caldono",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19142",
+          "name": "Caloto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19212",
+          "name": "Corinto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19256",
+          "name": "El Tambo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19290",
+          "name": "Florencia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19300",
+          "name": "Guachené",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19318",
+          "name": "Guapi",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19355",
+          "name": "Inzá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19364",
+          "name": "Jambaló",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19392",
+          "name": "La Sierra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19397",
+          "name": "La Vega",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19418",
+          "name": "López de Micay",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19450",
+          "name": "Mercaderes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19455",
+          "name": "Miranda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19473",
+          "name": "Morales",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19513",
+          "name": "Padilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19517",
+          "name": "Páez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19532",
+          "name": "Patía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19533",
+          "name": "Piamonte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19548",
+          "name": "Piendamó - Tunía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19001",
+          "name": "Popayán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19573",
+          "name": "Puerto Tejada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19585",
+          "name": "Puracé",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19622",
+          "name": "Rosas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19693",
+          "name": "San Sebastián",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19701",
+          "name": "Santa Rosa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19698",
+          "name": "Santander de Quilichao",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19743",
+          "name": "Silvia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19760",
+          "name": "Sotará - Paispamba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19780",
+          "name": "Suárez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19785",
+          "name": "Sucre",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19807",
+          "name": "Timbío",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19809",
+          "name": "Timbiquí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19821",
+          "name": "Toribío",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19824",
+          "name": "Totoró",
+          "kind": "Municipio"
+        },
+        {
+          "code": "19845",
+          "name": "Villa Rica",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "name": "Cesar",
+      "municipalities": [
+        {
+          "code": "20011",
+          "name": "Aguachica",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20013",
+          "name": "Agustín Codazzi",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20032",
+          "name": "Astrea",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20045",
+          "name": "Becerril",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20060",
+          "name": "Bosconia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20175",
+          "name": "Chimichagua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20178",
+          "name": "Chiriguaná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20228",
+          "name": "Curumaní",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20238",
+          "name": "El Copey",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20250",
+          "name": "El Paso",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20295",
+          "name": "Gamarra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20310",
+          "name": "González",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20383",
+          "name": "La Gloria",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20400",
+          "name": "La Jagua de Ibirico",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20621",
+          "name": "La Paz",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20443",
+          "name": "Manaure Balcón del Cesar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20517",
+          "name": "Pailitas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20550",
+          "name": "Pelaya",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20570",
+          "name": "Pueblo Bello",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20614",
+          "name": "Río de Oro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20710",
+          "name": "San Alberto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20750",
+          "name": "San Diego",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20770",
+          "name": "San Martín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20787",
+          "name": "Tamalameque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "20001",
+          "name": "Valledupar",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "27",
+      "name": "Chocó",
+      "municipalities": [
+        {
+          "code": "27006",
+          "name": "Acandí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27025",
+          "name": "Alto Baudó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27050",
+          "name": "Atrato",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27073",
+          "name": "Bagadó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27075",
+          "name": "Bahía Solano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27077",
+          "name": "Bajo Baudó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27099",
+          "name": "Bojayá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27150",
+          "name": "Carmen del Darién",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27160",
+          "name": "Cértegui",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27205",
+          "name": "Condoto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27135",
+          "name": "El Cantón del San Pablo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27245",
+          "name": "El Carmen de Atrato",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27250",
+          "name": "El Litoral del San Juan",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27361",
+          "name": "Istmina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27372",
+          "name": "Juradó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27413",
+          "name": "Lloró",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27425",
+          "name": "Medio Atrato",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27430",
+          "name": "Medio Baudó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27450",
+          "name": "Medio San Juan",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27491",
+          "name": "Nóvita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27493",
+          "name": "Nuevo Belén de Bajirá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27495",
+          "name": "Nuquí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27001",
+          "name": "Quibdó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27580",
+          "name": "Río Iró",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27600",
+          "name": "Río Quito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27615",
+          "name": "Riosucio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27660",
+          "name": "San José del Palmar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27745",
+          "name": "Sipí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27787",
+          "name": "Tadó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27800",
+          "name": "Unguía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "27810",
+          "name": "Unión Panamericana",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "name": "Córdoba",
+      "municipalities": [
+        {
+          "code": "23068",
+          "name": "Ayapel",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23079",
+          "name": "Buenavista",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23090",
+          "name": "Canalete",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23162",
+          "name": "Cereté",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23168",
+          "name": "Chimá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23182",
+          "name": "Chinú",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23189",
+          "name": "Ciénaga de Oro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23300",
+          "name": "Cotorra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23350",
+          "name": "La Apartada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23417",
+          "name": "Lorica",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23419",
+          "name": "Los Córdobas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23464",
+          "name": "Momil",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23500",
+          "name": "Moñitos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23466",
+          "name": "Montelíbano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23001",
+          "name": "Montería",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23555",
+          "name": "Planeta Rica",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23570",
+          "name": "Pueblo Nuevo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23574",
+          "name": "Puerto Escondido",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23580",
+          "name": "Puerto Libertador",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23586",
+          "name": "Purísima de La Concepción",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23660",
+          "name": "Sahagún",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23670",
+          "name": "San Andrés de Sotavento",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23672",
+          "name": "San Antero",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23675",
+          "name": "San Bernardo del Viento",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23678",
+          "name": "San Carlos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23682",
+          "name": "San José de Uré",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23686",
+          "name": "San Pelayo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23807",
+          "name": "Tierralta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23815",
+          "name": "Tuchín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "23855",
+          "name": "Valencia",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "name": "Cundinamarca",
+      "municipalities": [
+        {
+          "code": "25001",
+          "name": "Agua de Dios",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25019",
+          "name": "Albán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25035",
+          "name": "Anapoima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25040",
+          "name": "Anolaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25599",
+          "name": "Apulo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25053",
+          "name": "Arbeláez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25086",
+          "name": "Beltrán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25095",
+          "name": "Bituima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25099",
+          "name": "Bojacá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25120",
+          "name": "Cabrera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25123",
+          "name": "Cachipay",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25126",
+          "name": "Cajicá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25148",
+          "name": "Caparrapí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25151",
+          "name": "Cáqueza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25154",
+          "name": "Carmen de Carupa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25168",
+          "name": "Chaguaní",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25175",
+          "name": "Chía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25178",
+          "name": "Chipaque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25181",
+          "name": "Choachí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25183",
+          "name": "Chocontá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25200",
+          "name": "Cogua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25214",
+          "name": "Cota",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25224",
+          "name": "Cucunubá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25245",
+          "name": "El Colegio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25258",
+          "name": "El Peñón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25260",
+          "name": "El Rosal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25269",
+          "name": "Facatativá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25279",
+          "name": "Fómeque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25281",
+          "name": "Fosca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25286",
+          "name": "Funza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25288",
+          "name": "Fúquene",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25290",
+          "name": "Fusagasugá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25293",
+          "name": "Gachalá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25295",
+          "name": "Gachancipá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25297",
+          "name": "Gachetá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25299",
+          "name": "Gama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25307",
+          "name": "Girardot",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25312",
+          "name": "Granada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25317",
+          "name": "Guachetá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25320",
+          "name": "Guaduas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25322",
+          "name": "Guasca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25324",
+          "name": "Guataquí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25326",
+          "name": "Guatavita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25328",
+          "name": "Guayabal de Síquima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25335",
+          "name": "Guayabetal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25339",
+          "name": "Gutiérrez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25368",
+          "name": "Jerusalén",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25372",
+          "name": "Junín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25377",
+          "name": "La Calera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25386",
+          "name": "La Mesa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25394",
+          "name": "La Palma",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25398",
+          "name": "La Peña",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25402",
+          "name": "La Vega",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25407",
+          "name": "Lenguazaque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25426",
+          "name": "Machetá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25430",
+          "name": "Madrid",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25436",
+          "name": "Manta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25438",
+          "name": "Medina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25473",
+          "name": "Mosquera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25483",
+          "name": "Nariño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25486",
+          "name": "Nemocón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25488",
+          "name": "Nilo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25489",
+          "name": "Nimaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25491",
+          "name": "Nocaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25513",
+          "name": "Pacho",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25518",
+          "name": "Paime",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25524",
+          "name": "Pandi",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25530",
+          "name": "Paratebueno",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25535",
+          "name": "Pasca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25572",
+          "name": "Puerto Salgar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25580",
+          "name": "Pulí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25592",
+          "name": "Quebradanegra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25594",
+          "name": "Quetame",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25596",
+          "name": "Quipile",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25612",
+          "name": "Ricaurte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25645",
+          "name": "San Antonio del Tequendama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25649",
+          "name": "San Bernardo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25653",
+          "name": "San Cayetano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25658",
+          "name": "San Francisco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25662",
+          "name": "San Juan de Rioseco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25718",
+          "name": "Sasaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25736",
+          "name": "Sesquilé",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25740",
+          "name": "Sibaté",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25743",
+          "name": "Silvania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25745",
+          "name": "Simijaca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25754",
+          "name": "Soacha",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25758",
+          "name": "Sopó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25769",
+          "name": "Subachoque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25772",
+          "name": "Suesca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25777",
+          "name": "Supatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25779",
+          "name": "Susa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25781",
+          "name": "Sutatausa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25785",
+          "name": "Tabio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25793",
+          "name": "Tausa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25797",
+          "name": "Tena",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25799",
+          "name": "Tenjo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25805",
+          "name": "Tibacuy",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25807",
+          "name": "Tibirita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25815",
+          "name": "Tocaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25817",
+          "name": "Tocancipá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25823",
+          "name": "Topaipí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25839",
+          "name": "Ubalá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25841",
+          "name": "Ubaque",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25845",
+          "name": "Une",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25851",
+          "name": "Útica",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25506",
+          "name": "Venecia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25862",
+          "name": "Vergara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25867",
+          "name": "Vianí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25843",
+          "name": "Villa de San Diego de Ubaté",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25871",
+          "name": "Villagómez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25873",
+          "name": "Villapinzón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25875",
+          "name": "Villeta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25878",
+          "name": "Viotá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25885",
+          "name": "Yacopí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25898",
+          "name": "Zipacón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "25899",
+          "name": "Zipaquirá",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "94",
+      "name": "Guainía",
+      "municipalities": [
+        {
+          "code": "94343",
+          "name": "Barrancominas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "94886",
+          "name": "Cacahual",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "94001",
+          "name": "Inírida",
+          "kind": "Municipio"
+        },
+        {
+          "code": "94885",
+          "name": "La Guadalupe",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "94888",
+          "name": "Morichal",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "94887",
+          "name": "Pana Pana",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "94884",
+          "name": "Puerto Colombia",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "94883",
+          "name": "San Felipe",
+          "kind": "Área no municipalizada"
+        }
+      ]
+    },
+    {
+      "code": "95",
+      "name": "Guaviare",
+      "municipalities": [
+        {
+          "code": "95015",
+          "name": "Calamar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "95025",
+          "name": "El Retorno",
+          "kind": "Municipio"
+        },
+        {
+          "code": "95200",
+          "name": "Miraflores",
+          "kind": "Municipio"
+        },
+        {
+          "code": "95001",
+          "name": "San José del Guaviare",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "41",
+      "name": "Huila",
+      "municipalities": [
+        {
+          "code": "41006",
+          "name": "Acevedo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41013",
+          "name": "Agrado",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41016",
+          "name": "Aipe",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41020",
+          "name": "Algeciras",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41026",
+          "name": "Altamira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41078",
+          "name": "Baraya",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41132",
+          "name": "Campoalegre",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41206",
+          "name": "Colombia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41244",
+          "name": "Elías",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41298",
+          "name": "Garzón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41306",
+          "name": "Gigante",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41319",
+          "name": "Guadalupe",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41349",
+          "name": "Hobo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41357",
+          "name": "Íquira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41359",
+          "name": "Isnos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41378",
+          "name": "La Argentina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41396",
+          "name": "La Plata",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41483",
+          "name": "Nátaga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41001",
+          "name": "Neiva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41503",
+          "name": "Oporapa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41518",
+          "name": "Paicol",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41524",
+          "name": "Palermo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41530",
+          "name": "Palestina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41548",
+          "name": "Pital",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41551",
+          "name": "Pitalito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41615",
+          "name": "Rivera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41660",
+          "name": "Saladoblanco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41668",
+          "name": "San Agustín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41676",
+          "name": "Santa María",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41770",
+          "name": "Suaza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41791",
+          "name": "Tarqui",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41799",
+          "name": "Tello",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41801",
+          "name": "Teruel",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41797",
+          "name": "Tesalia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41807",
+          "name": "Timaná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41872",
+          "name": "Villavieja",
+          "kind": "Municipio"
+        },
+        {
+          "code": "41885",
+          "name": "Yaguará",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "44",
+      "name": "La Guajira",
+      "municipalities": [
+        {
+          "code": "44035",
+          "name": "Albania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44078",
+          "name": "Barrancas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44090",
+          "name": "Dibulla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44098",
+          "name": "Distracción",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44110",
+          "name": "El Molino",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44279",
+          "name": "Fonseca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44378",
+          "name": "Hatonuevo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44420",
+          "name": "La Jagua del Pilar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44430",
+          "name": "Maicao",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44560",
+          "name": "Manaure",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44001",
+          "name": "Riohacha",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44650",
+          "name": "San Juan del Cesar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44847",
+          "name": "Uribia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44855",
+          "name": "Urumita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "44874",
+          "name": "Villanueva",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "47",
+      "name": "Magdalena",
+      "municipalities": [
+        {
+          "code": "47030",
+          "name": "Algarrobo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47053",
+          "name": "Aracataca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47058",
+          "name": "Ariguaní",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47161",
+          "name": "Cerro de San Antonio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47170",
+          "name": "Chivolo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47189",
+          "name": "Ciénaga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47205",
+          "name": "Concordia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47245",
+          "name": "El Banco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47258",
+          "name": "El Piñón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47268",
+          "name": "El Retén",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47288",
+          "name": "Fundación",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47318",
+          "name": "Guamal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47460",
+          "name": "Nueva Granada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47541",
+          "name": "Pedraza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47545",
+          "name": "Pijiño del Carmen",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47551",
+          "name": "Pivijay",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47555",
+          "name": "Plato",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47570",
+          "name": "Puebloviejo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47605",
+          "name": "Remolino",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47660",
+          "name": "Sabanas de San Ángel",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47675",
+          "name": "Salamina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47692",
+          "name": "San Sebastián de Buenavista",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47703",
+          "name": "San Zenón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47707",
+          "name": "Santa Ana",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47720",
+          "name": "Santa Bárbara de Pinto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47001",
+          "name": "Santa Marta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47745",
+          "name": "Sitionuevo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47798",
+          "name": "Tenerife",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47960",
+          "name": "Zapayán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "47980",
+          "name": "Zona Bananera",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "50",
+      "name": "Meta",
+      "municipalities": [
+        {
+          "code": "50006",
+          "name": "Acacías",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50110",
+          "name": "Barranca de Upía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50124",
+          "name": "Cabuyaro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50150",
+          "name": "Castilla La Nueva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50223",
+          "name": "Cubarral",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50226",
+          "name": "Cumaral",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50245",
+          "name": "El Calvario",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50251",
+          "name": "El Castillo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50270",
+          "name": "El Dorado",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50287",
+          "name": "Fuente de Oro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50313",
+          "name": "Granada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50318",
+          "name": "Guamal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50350",
+          "name": "La Macarena",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50400",
+          "name": "Lejanías",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50325",
+          "name": "Mapiripán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50330",
+          "name": "Mesetas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50450",
+          "name": "Puerto Concordia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50568",
+          "name": "Puerto Gaitán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50577",
+          "name": "Puerto Lleras",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50573",
+          "name": "Puerto López",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50590",
+          "name": "Puerto Rico",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50606",
+          "name": "Restrepo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50680",
+          "name": "San Carlos de Guaroa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50683",
+          "name": "San Juan de Arama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50686",
+          "name": "San Juanito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50689",
+          "name": "San Martín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50370",
+          "name": "Uribe",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50001",
+          "name": "Villavicencio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "50711",
+          "name": "Vistahermosa",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "52",
+      "name": "Nariño",
+      "municipalities": [
+        {
+          "code": "52019",
+          "name": "Albán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52022",
+          "name": "Aldana",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52036",
+          "name": "Ancuya",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52051",
+          "name": "Arboleda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52079",
+          "name": "Barbacoas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52083",
+          "name": "Belén",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52110",
+          "name": "Buesaco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52240",
+          "name": "Chachagüí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52203",
+          "name": "Colón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52207",
+          "name": "Consacá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52210",
+          "name": "Contadero",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52215",
+          "name": "Córdoba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52224",
+          "name": "Cuaspud Carlosama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52227",
+          "name": "Cumbal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52233",
+          "name": "Cumbitara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52250",
+          "name": "El Charco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52254",
+          "name": "El Peñol",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52256",
+          "name": "El Rosario",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52258",
+          "name": "El Tablón de Gómez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52260",
+          "name": "El Tambo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52520",
+          "name": "Francisco Pizarro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52287",
+          "name": "Funes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52317",
+          "name": "Guachucal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52320",
+          "name": "Guaitarilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52323",
+          "name": "Gualmatán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52352",
+          "name": "Iles",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52354",
+          "name": "Imués",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52356",
+          "name": "Ipiales",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52378",
+          "name": "La Cruz",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52381",
+          "name": "La Florida",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52385",
+          "name": "La Llanada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52390",
+          "name": "La Tola",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52399",
+          "name": "La Unión",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52405",
+          "name": "Leiva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52411",
+          "name": "Linares",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52418",
+          "name": "Los Andes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52427",
+          "name": "Magüí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52435",
+          "name": "Mallama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52473",
+          "name": "Mosquera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52480",
+          "name": "Nariño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52490",
+          "name": "Olaya Herrera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52506",
+          "name": "Ospina",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52001",
+          "name": "Pasto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52540",
+          "name": "Policarpa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52560",
+          "name": "Potosí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52565",
+          "name": "Providencia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52573",
+          "name": "Puerres",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52585",
+          "name": "Pupiales",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52612",
+          "name": "Ricaurte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52621",
+          "name": "Roberto Payán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52678",
+          "name": "Samaniego",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52835",
+          "name": "San Andrés de Tumaco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52685",
+          "name": "San Bernardo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52687",
+          "name": "San Lorenzo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52693",
+          "name": "San Pablo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52694",
+          "name": "San Pedro de Cartago",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52683",
+          "name": "Sandoná",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52696",
+          "name": "Santa Bárbara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52699",
+          "name": "Santacruz",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52720",
+          "name": "Sapuyes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52786",
+          "name": "Taminango",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52788",
+          "name": "Tangua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52838",
+          "name": "Túquerres",
+          "kind": "Municipio"
+        },
+        {
+          "code": "52885",
+          "name": "Yacuanquer",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "54",
+      "name": "Norte de Santander",
+      "municipalities": [
+        {
+          "code": "54003",
+          "name": "Ábrego",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54051",
+          "name": "Arboledas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54099",
+          "name": "Bochalema",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54109",
+          "name": "Bucarasica",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54128",
+          "name": "Cáchira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54125",
+          "name": "Cácota",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54172",
+          "name": "Chinácota",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54174",
+          "name": "Chitagá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54206",
+          "name": "Convención",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54223",
+          "name": "Cucutilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54239",
+          "name": "Durania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54245",
+          "name": "El Carmen",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54250",
+          "name": "El Tarra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54261",
+          "name": "El Zulia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54313",
+          "name": "Gramalote",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54344",
+          "name": "Hacarí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54347",
+          "name": "Herrán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54385",
+          "name": "La Esperanza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54398",
+          "name": "La Playa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54377",
+          "name": "Labateca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54405",
+          "name": "Los Patios",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54418",
+          "name": "Lourdes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54480",
+          "name": "Mutiscua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54498",
+          "name": "Ocaña",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54518",
+          "name": "Pamplona",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54520",
+          "name": "Pamplonita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54553",
+          "name": "Puerto Santander",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54599",
+          "name": "Ragonvalia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54660",
+          "name": "Salazar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54670",
+          "name": "San Calixto",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54673",
+          "name": "San Cayetano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54001",
+          "name": "San José de Cúcuta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54680",
+          "name": "Santiago",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54720",
+          "name": "Sardinata",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54743",
+          "name": "Silos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54800",
+          "name": "Teorama",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54810",
+          "name": "Tibú",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54820",
+          "name": "Toledo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54871",
+          "name": "Villa Caro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "54874",
+          "name": "Villa del Rosario",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "86",
+      "name": "Putumayo",
+      "municipalities": [
+        {
+          "code": "86219",
+          "name": "Colón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86001",
+          "name": "Mocoa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86320",
+          "name": "Orito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86568",
+          "name": "Puerto Asís",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86569",
+          "name": "Puerto Caicedo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86571",
+          "name": "Puerto Guzmán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86573",
+          "name": "Puerto Leguízamo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86755",
+          "name": "San Francisco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86757",
+          "name": "San Miguel",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86760",
+          "name": "Santiago",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86749",
+          "name": "Sibundoy",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86865",
+          "name": "Valle del Guamuez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "86885",
+          "name": "Villagarzón",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "63",
+      "name": "Quindío",
+      "municipalities": [
+        {
+          "code": "63001",
+          "name": "Armenia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63111",
+          "name": "Buenavista",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63130",
+          "name": "Calarcá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63190",
+          "name": "Circasia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63212",
+          "name": "Córdoba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63272",
+          "name": "Filandia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63302",
+          "name": "Génova",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63401",
+          "name": "La Tebaida",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63470",
+          "name": "Montenegro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63548",
+          "name": "Pijao",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63594",
+          "name": "Quimbaya",
+          "kind": "Municipio"
+        },
+        {
+          "code": "63690",
+          "name": "Salento",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "66",
+      "name": "Risaralda",
+      "municipalities": [
+        {
+          "code": "66045",
+          "name": "Apía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66075",
+          "name": "Balboa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66088",
+          "name": "Belén de Umbría",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66170",
+          "name": "Dosquebradas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66318",
+          "name": "Guática",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66383",
+          "name": "La Celia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66400",
+          "name": "La Virginia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66440",
+          "name": "Marsella",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66456",
+          "name": "Mistrató",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66001",
+          "name": "Pereira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66572",
+          "name": "Pueblo Rico",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66594",
+          "name": "Quinchía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66682",
+          "name": "Santa Rosa de Cabal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "66687",
+          "name": "Santuario",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "68",
+      "name": "Santander",
+      "municipalities": [
+        {
+          "code": "68013",
+          "name": "Aguada",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68020",
+          "name": "Albania",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68051",
+          "name": "Aratoca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68077",
+          "name": "Barbosa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68079",
+          "name": "Barichara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68081",
+          "name": "Barrancabermeja",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68092",
+          "name": "Betulia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68101",
+          "name": "Bolívar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68001",
+          "name": "Bucaramanga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68121",
+          "name": "Cabrera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68132",
+          "name": "California",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68147",
+          "name": "Capitanejo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68152",
+          "name": "Carcasí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68160",
+          "name": "Cepitá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68162",
+          "name": "Cerrito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68167",
+          "name": "Charalá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68169",
+          "name": "Charta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68176",
+          "name": "Chima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68179",
+          "name": "Chipatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68190",
+          "name": "Cimitarra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68207",
+          "name": "Concepción",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68209",
+          "name": "Confines",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68211",
+          "name": "Contratación",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68217",
+          "name": "Coromoro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68229",
+          "name": "Curití",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68235",
+          "name": "El Carmen de Chucurí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68245",
+          "name": "El Guacamayo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68250",
+          "name": "El Peñón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68255",
+          "name": "El Playón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68264",
+          "name": "Encino",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68266",
+          "name": "Enciso",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68271",
+          "name": "Florián",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68276",
+          "name": "Floridablanca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68296",
+          "name": "Galán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68298",
+          "name": "Gámbita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68307",
+          "name": "Girón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68318",
+          "name": "Guaca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68320",
+          "name": "Guadalupe",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68322",
+          "name": "Guapotá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68324",
+          "name": "Guavatá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68327",
+          "name": "Güepsa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68344",
+          "name": "Hato",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68368",
+          "name": "Jesús María",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68370",
+          "name": "Jordán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68377",
+          "name": "La Belleza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68397",
+          "name": "La Paz",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68385",
+          "name": "Landázuri",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68406",
+          "name": "Lebrija",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68418",
+          "name": "Los Santos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68425",
+          "name": "Macaravita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68432",
+          "name": "Málaga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68444",
+          "name": "Matanza",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68464",
+          "name": "Mogotes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68468",
+          "name": "Molagavita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68498",
+          "name": "Ocamonte",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68500",
+          "name": "Oiba",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68502",
+          "name": "Onzaga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68522",
+          "name": "Palmar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68524",
+          "name": "Palmas del Socorro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68533",
+          "name": "Páramo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68547",
+          "name": "Piedecuesta",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68549",
+          "name": "Pinchote",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68572",
+          "name": "Puente Nacional",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68573",
+          "name": "Puerto Parra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68575",
+          "name": "Puerto Wilches",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68615",
+          "name": "Rionegro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68655",
+          "name": "Sabana de Torres",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68669",
+          "name": "San Andrés",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68673",
+          "name": "San Benito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68679",
+          "name": "San Gil",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68682",
+          "name": "San Joaquín",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68684",
+          "name": "San José de Miranda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68686",
+          "name": "San Miguel",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68689",
+          "name": "San Vicente de Chucurí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68705",
+          "name": "Santa Bárbara",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68720",
+          "name": "Santa Helena del Opón",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68745",
+          "name": "Simacota",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68755",
+          "name": "Socorro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68770",
+          "name": "Suaita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68773",
+          "name": "Sucre",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68780",
+          "name": "Suratá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68820",
+          "name": "Tona",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68855",
+          "name": "Valle de San José",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68861",
+          "name": "Vélez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68867",
+          "name": "Vetas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68872",
+          "name": "Villanueva",
+          "kind": "Municipio"
+        },
+        {
+          "code": "68895",
+          "name": "Zapatoca",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "70",
+      "name": "Sucre",
+      "municipalities": [
+        {
+          "code": "70110",
+          "name": "Buenavista",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70124",
+          "name": "Caimito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70230",
+          "name": "Chalán",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70204",
+          "name": "Colosó",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70215",
+          "name": "Corozal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70221",
+          "name": "Coveñas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70233",
+          "name": "El Roble",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70235",
+          "name": "Galeras",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70265",
+          "name": "Guaranda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70400",
+          "name": "La Unión",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70418",
+          "name": "Los Palmitos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70429",
+          "name": "Majagual",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70473",
+          "name": "Morroa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70508",
+          "name": "Ovejas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70523",
+          "name": "Palmito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70670",
+          "name": "Sampués",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70678",
+          "name": "San Benito Abad",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70823",
+          "name": "San José de Toluviejo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70702",
+          "name": "San Juan de Betulia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70742",
+          "name": "San Luis de Sincé",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70708",
+          "name": "San Marcos",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70713",
+          "name": "San Onofre",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70717",
+          "name": "San Pedro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70820",
+          "name": "Santiago de Tolú",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70001",
+          "name": "Sincelejo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "70771",
+          "name": "Sucre",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "73",
+      "name": "Tolima",
+      "municipalities": [
+        {
+          "code": "73024",
+          "name": "Alpujarra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73026",
+          "name": "Alvarado",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73030",
+          "name": "Ambalema",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73043",
+          "name": "Anzoátegui",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73055",
+          "name": "Armero",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73067",
+          "name": "Ataco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73124",
+          "name": "Cajamarca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73148",
+          "name": "Carmen de Apicalá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73152",
+          "name": "Casabianca",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73168",
+          "name": "Chaparral",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73200",
+          "name": "Coello",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73217",
+          "name": "Coyaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73226",
+          "name": "Cunday",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73236",
+          "name": "Dolores",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73268",
+          "name": "Espinal",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73270",
+          "name": "Falan",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73275",
+          "name": "Flandes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73283",
+          "name": "Fresno",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73319",
+          "name": "Guamo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73347",
+          "name": "Herveo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73349",
+          "name": "Honda",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73001",
+          "name": "Ibagué",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73352",
+          "name": "Icononzo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73408",
+          "name": "Lérida",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73411",
+          "name": "Líbano",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73449",
+          "name": "Melgar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73461",
+          "name": "Murillo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73483",
+          "name": "Natagaima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73504",
+          "name": "Ortega",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73520",
+          "name": "Palocabildo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73547",
+          "name": "Piedras",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73555",
+          "name": "Planadas",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73563",
+          "name": "Prado",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73585",
+          "name": "Purificación",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73616",
+          "name": "Rioblanco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73622",
+          "name": "Roncesvalles",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73624",
+          "name": "Rovira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73671",
+          "name": "Saldaña",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73675",
+          "name": "San Antonio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73678",
+          "name": "San Luis",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73443",
+          "name": "San Sebastián de Mariquita",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73686",
+          "name": "Santa Isabel",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73770",
+          "name": "Suárez",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73854",
+          "name": "Valle de San Juan",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73861",
+          "name": "Venadillo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73870",
+          "name": "Villahermosa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "73873",
+          "name": "Villarrica",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "76",
+      "name": "Valle del Cauca",
+      "municipalities": [
+        {
+          "code": "76020",
+          "name": "Alcalá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76036",
+          "name": "Andalucía",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76041",
+          "name": "Ansermanuevo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76054",
+          "name": "Argelia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76100",
+          "name": "Bolívar",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76109",
+          "name": "Buenaventura",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76113",
+          "name": "Bugalagrande",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76122",
+          "name": "Caicedonia",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76126",
+          "name": "Calima",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76130",
+          "name": "Candelaria",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76147",
+          "name": "Cartago",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76233",
+          "name": "Dagua",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76243",
+          "name": "El Águila",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76246",
+          "name": "El Cairo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76248",
+          "name": "El Cerrito",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76250",
+          "name": "El Dovio",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76275",
+          "name": "Florida",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76306",
+          "name": "Ginebra",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76318",
+          "name": "Guacarí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76111",
+          "name": "Guadalajara de Buga",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76364",
+          "name": "Jamundí",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76377",
+          "name": "La Cumbre",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76400",
+          "name": "La Unión",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76403",
+          "name": "La Victoria",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76497",
+          "name": "Obando",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76520",
+          "name": "Palmira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76563",
+          "name": "Pradera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76606",
+          "name": "Restrepo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76616",
+          "name": "Riofrío",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76622",
+          "name": "Roldanillo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76670",
+          "name": "San Pedro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76001",
+          "name": "Santiago de Cali",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76736",
+          "name": "Sevilla",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76823",
+          "name": "Toro",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76828",
+          "name": "Trujillo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76834",
+          "name": "Tuluá",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76845",
+          "name": "Ulloa",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76863",
+          "name": "Versalles",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76869",
+          "name": "Vijes",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76890",
+          "name": "Yotoco",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76892",
+          "name": "Yumbo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "76895",
+          "name": "Zarzal",
+          "kind": "Municipio"
+        }
+      ]
+    },
+    {
+      "code": "97",
+      "name": "Vaupés",
+      "municipalities": [
+        {
+          "code": "97161",
+          "name": "Carurú",
+          "kind": "Municipio"
+        },
+        {
+          "code": "97001",
+          "name": "Mitú",
+          "kind": "Municipio"
+        },
+        {
+          "code": "97511",
+          "name": "Pacoa",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "97777",
+          "name": "Papunahua",
+          "kind": "Área no municipalizada"
+        },
+        {
+          "code": "97666",
+          "name": "Taraira",
+          "kind": "Municipio"
+        },
+        {
+          "code": "97889",
+          "name": "Yavaraté",
+          "kind": "Área no municipalizada"
+        }
+      ]
+    },
+    {
+      "code": "99",
+      "name": "Vichada",
+      "municipalities": [
+        {
+          "code": "99773",
+          "name": "Cumaribo",
+          "kind": "Municipio"
+        },
+        {
+          "code": "99524",
+          "name": "La Primavera",
+          "kind": "Municipio"
+        },
+        {
+          "code": "99001",
+          "name": "Puerto Carreño",
+          "kind": "Municipio"
+        },
+        {
+          "code": "99624",
+          "name": "Santa Rosalía",
+          "kind": "Municipio"
+        }
+      ]
+    }
+  ]
+}

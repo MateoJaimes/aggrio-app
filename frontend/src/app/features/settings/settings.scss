@@ -36,7 +36,7 @@ p {
   padding: 1.5rem;
   margin: 1.2rem 0;
   border: 1px solid var(--aggrio-border);
-  border-radius: 1rem;
+  border-radius: var(--aggrio-card-radius);
   background: var(--aggrio-surface);
   box-shadow: var(--aggrio-card-shadow);
 }
@@ -63,7 +63,7 @@ small {
 }
 button {
   border: 1px solid transparent;
-  border-radius: 0.6rem;
+  border-radius: var(--aggrio-control-radius);
   padding: 0.7rem 1rem;
   background: var(--aggrio-primary-dark);
   color: #fff;
@@ -92,7 +92,7 @@ input {
   width: 100%;
   padding: 0.7rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: 0.6rem;
+  border-radius: var(--aggrio-control-radius);
   color: var(--aggrio-ink);
   background: var(--aggrio-control-background);
 }
@@ -127,7 +127,7 @@ code {
   min-height: auto;
 }
 .alert {
-  border-radius: 0.7rem;
+  border-radius: var(--aggrio-control-radius);
   padding: 1rem;
 }
 .error {
@@ -142,7 +142,7 @@ code {
   font-size: 0.8rem;
 }
 .verification {
-  border-color: var(--aggrio-primary);
+  border-color: var(--aggrio-link);
 }
 .codes {
   display: grid;

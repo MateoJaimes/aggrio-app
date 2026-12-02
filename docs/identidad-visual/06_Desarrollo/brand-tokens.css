@@ -1,0 +1,14 @@
+/* CAMPUS AGRO · IA LAB | Identidad 1.0 | 2026-12-02
+   Archivo de entrega; no se ha instalado en la aplicación. */
+@font-face{font-family:Nunito;src:url('../03_Tipografia/nunito-variable.ttf') format('truetype');font-style:normal;font-weight:200 1000;font-display:swap}
+:root{
+ --brand-navy:#0f172a; --brand-red:#ec1c21; --brand-gray:#525252;
+ --brand-white:#fff; --brand-background:#f5f6f8; --brand-border:#dbe1e8;
+ --brand-text:var(--brand-navy); --brand-text-secondary:var(--brand-gray);
+ --brand-action:#c51217; --brand-action-hover:#ad151a; --brand-focus:#0f172a;
+ --brand-font:'Nunito','Segoe UI',sans-serif;
+ --brand-radius-sm:8px; --brand-radius-control:12px; --brand-radius-card:20px;
+ --brand-space-1:4px; --brand-space-2:8px; --brand-space-3:12px;
+ --brand-space-4:16px; --brand-space-6:24px; --brand-space-8:32px;
+}
+[data-theme="dark"]{--brand-background:#0f172a;--brand-text:#fff;--brand-text-secondary:#d1d5db;--brand-border:#344155;--brand-focus:#fff}

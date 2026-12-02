@@ -126,6 +126,7 @@ class CampoApiController extends Controller
         $r->validate(['desde' => 'nullable|date', 'hasta' => 'nullable|date|after_or_equal:desde', 'tipo_medicion' => 'nullable|string|max:50', 'page' => 'nullable|integer|min:1']);
 
         return $this->ok($l->lecturasIot()
+            ->when(! config('iot.enabled'), fn ($q) => $q->where('origen', 'manual'))
             ->when($r->filled('desde'), fn ($q) => $q->whereDate('fecha_medicion', '>=', $r->desde))
             ->when($r->filled('hasta'), fn ($q) => $q->whereDate('fecha_medicion', '<=', $r->hasta))
             ->when($r->filled('tipo_medicion'), fn ($q) => $q->where('tipo_medicion', $r->tipo_medicion))
@@ -184,7 +185,8 @@ class CampoApiController extends Controller
         $lotes = Lote::whereIn('finca_id', (clone $fincas)->select('id'));
         $allLots = Lote::withTrashed()->whereIn('finca_id', (clone $fincas)->select('id'));
         $activities = Actividad::whereIn('lote_id', (clone $allLots)->select('id'));
-        $readings = LecturaIot::whereIn('lote_id', (clone $allLots)->select('id'));
+        $readings = LecturaIot::whereIn('lote_id', (clone $allLots)->select('id'))
+            ->when(! config('iot.enabled'), fn ($q) => $q->where('origen', 'manual'));
         $dayExpression = match (DB::connection()->getDriverName()) {
             'pgsql' => "DATE(fecha_medicion AT TIME ZONE 'UTC' AT TIME ZONE 'America/Bogota')",
             'sqlite' => "DATE(fecha_medicion, '-5 hours')",

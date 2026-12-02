@@ -1,12 +1,6 @@
 <div class="auth-shell">
   <div class="auth-card" [class.wide]="step() !== 'verify'">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">A</span>
-      <span>
-        <strong>Aggrio</strong>
-        <small>Verificación en dos pasos</small>
-      </span>
-    </div>
+    <div class="brand"><app-brand-logo /></div>
 
     @if (error()) {
       <p class="alert error" role="alert">{{ error() }}</p>

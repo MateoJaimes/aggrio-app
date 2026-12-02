@@ -109,7 +109,7 @@ class ProducerOnboardingTest extends TestCase
         [$r, $user] = $this->approve();
         Storage::fake('local');
         $this->app->detectEnvironment(fn () => 'local');
-        config(['mail.default' => 'log', 'invitations.console_enabled' => false]);
+        config(['mail.default' => 'log']);
         Mail::fake();
         (new SendProducerInvitation($r->id, $r->invitation_version))->handle();
         Mail::assertNothingSent();
@@ -120,13 +120,13 @@ class ProducerOnboardingTest extends TestCase
         $this->getJson('/api/admin/access-requests/'.$r->id.'/invitation-preview')->assertForbidden();
     }
 
-    public function test_local_console_shows_the_temporary_login_after_processing_without_sending_email(): void
+    public function test_local_preview_never_prints_the_temporary_login_to_console(): void
     {
         [$r] = $this->approve();
         $password = $r->invitation_secret;
         Storage::fake('local');
         $this->app->detectEnvironment(fn () => 'local');
-        config(['mail.default' => 'log', 'invitations.console_enabled' => true]);
+        config(['mail.default' => 'log']);
         Mail::fake();
         ob_start();
         try {
@@ -135,19 +135,18 @@ class ProducerOnboardingTest extends TestCase
         } finally {
             ob_end_clean();
         }
-        $this->assertStringContainsString($password, $output);
-        $this->assertStringContainsString('producer@example.test', $output);
-        $this->assertStringContainsString('/auth/login', $output);
+        $this->assertSame('', $output);
+        $this->assertStringContainsString($password, Storage::disk('local')->get('mail-previews/invitation-'.$r->id.'.html'));
         $this->assertSame('preview', $r->fresh()->invitation_status);
         $this->assertNull($r->fresh()->invitation_secret);
         Mail::assertNothingSent();
     }
 
-    public function test_smtp_never_prints_credentials_even_if_console_flag_is_enabled(): void
+    public function test_smtp_delivers_by_email_without_printing_credentials(): void
     {
         [$r] = $this->approve();
         $this->app->detectEnvironment(fn () => 'local');
-        config(['mail.default' => 'smtp', 'invitations.console_enabled' => true]);
+        config(['mail.default' => 'smtp']);
         Mail::fake();
         ob_start();
         try {
@@ -161,48 +160,40 @@ class ProducerOnboardingTest extends TestCase
         Mail::assertSentCount(1);
     }
 
-    public function test_explicit_local_reset_replaces_an_existing_password_and_prints_the_new_temporary_one(): void
+    public function test_removed_manual_reset_cannot_replace_a_personal_password_or_revoke_sessions(): void
     {
         [$r, $user] = $this->approve();
         $user->forceFill(['must_change_password' => false, 'password' => Hash::make('MiClaveAnterior123')])->save();
+        $hash = $user->fresh()->password;
         $user->createToken('previous-session', ['api:access']);
         $r->forceFill(['invitation_status' => 'preview', 'invitation_secret' => null])->save();
-        Storage::fake('local');
         $this->app->detectEnvironment(fn () => 'local');
-        config(['mail.default' => 'log', 'invitations.console_enabled' => true]);
-        $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation', ['reset_password' => true])->assertOk();
-        $r->refresh();
-        $this->assertTrue(Hash::check($r->invitation_secret, $user->fresh()->password));
-        $this->assertFalse(Hash::check('MiClaveAnterior123', $user->fresh()->password));
-        $this->assertTrue($user->fresh()->must_change_password);
-        $this->assertSame(0, $user->tokens()->count());
-        ob_start();
-        try {
-            (new SendProducerInvitation($r->id, $r->invitation_version))->handle();
-            $output = ob_get_contents();
-        } finally {
-            ob_end_clean();
-        }
-        $this->assertStringContainsString($r->invitation_secret, $output);
-        $this->assertStringNotContainsString('Cuenta existente', $output);
+        config(['mail.default' => 'log']);
+        $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation', ['reset_password' => true])
+            ->assertUnprocessable()->assertJsonValidationErrors('reset_password');
+        $this->assertSame($hash, $user->fresh()->password);
+        $this->assertFalse($user->fresh()->must_change_password);
+        $this->assertSame(1, $user->tokens()->count());
+        $this->assertNull($r->fresh()->invitation_secret);
+        $this->getJson('/api/admin/access-requests')->assertOk()->assertJsonMissingPath('delivery.console_reset');
     }
 
-    public function test_normal_resend_preserves_personal_password_and_local_reset_is_forbidden_outside_local_testing(): void
+    public function test_normal_resend_preserves_personal_password_and_manual_reset_is_always_rejected(): void
     {
         [$r, $user] = $this->approve();
         $user->forceFill(['must_change_password' => false])->save();
         $hash = $user->fresh()->password;
         $r->forceFill(['invitation_status' => 'sent'])->save();
         $this->app->detectEnvironment(fn () => 'local');
-        config(['mail.default' => 'log', 'invitations.console_enabled' => true]);
+        config(['mail.default' => 'log']);
         $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation')->assertOk();
         $this->assertSame($hash, $user->fresh()->password);
         $this->assertNull($r->fresh()->invitation_secret);
         config(['mail.default' => 'smtp']);
-        $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation', ['reset_password' => true])->assertForbidden();
+        $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation', ['reset_password' => true])->assertUnprocessable();
         config(['mail.default' => 'log']);
         $this->app->detectEnvironment(fn () => 'production');
-        $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation', ['reset_password' => true])->assertForbidden();
+        $this->postJson('/api/admin/access-requests/'.$r->id.'/invitation', ['reset_password' => true])->assertUnprocessable();
         $this->assertSame($hash, $user->fresh()->password);
     }
 
@@ -210,7 +201,7 @@ class ProducerOnboardingTest extends TestCase
     {
         [$r] = $this->approve();
         $this->app->detectEnvironment(fn () => 'production');
-        config(['mail.default' => 'log', 'invitations.console_enabled' => true]);
+        config(['mail.default' => 'log']);
         ob_start();
         try {
             (new SendProducerInvitation($r->id, $r->invitation_version))->handle();

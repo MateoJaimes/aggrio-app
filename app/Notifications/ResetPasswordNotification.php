@@ -41,7 +41,12 @@ class ResetPasswordNotification extends Notification
             ->action('Restablecer contraseña', $this->resetUrl($notifiable))
             ->line("Este enlace caduca en {$minutes} minutos.")
             ->line('Si no solicitaste el cambio, puedes ignorar este correo: tu contraseña no se modificará.')
-            ->salutation('El equipo de '.config('app.name'));
+            ->salutation('El equipo de '.config('app.name'))
+            ->view(['html' => 'emails.reset-password', 'text' => 'emails.reset-password-text'], [
+                'name' => $notifiable->name,
+                'resetUrl' => $this->resetUrl($notifiable),
+                'minutes' => $minutes,
+            ]);
     }
 
     private function resetUrl(object $notifiable): string

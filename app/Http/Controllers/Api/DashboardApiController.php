@@ -72,17 +72,18 @@ class DashboardApiController extends Controller
             ->selectRaw("{$monthExpression} as periodo, SUM(costo) as total")
             ->groupBy('periodo')->orderBy('periodo')->get();
 
-        $sensorReadings = LecturaIot::query()
+        $iotEnabled = config('iot.enabled');
+        $sensorReadings = $iotEnabled ? LecturaIot::query()
             ->where('fecha_medicion', '>=', $sevenDaysStart)
             ->where('fecha_medicion', '<=', $now)
             ->selectRaw('DATE(fecha_medicion) as fecha, tipo_medicion, unidad, AVG(valor) as promedio, COUNT(*) as lecturas')
-            ->groupBy('fecha', 'tipo_medicion', 'unidad')->orderBy('fecha')->get();
+            ->groupBy('fecha', 'tipo_medicion', 'unidad')->orderBy('fecha')->get() : collect();
 
         $sensorStaleMinutes = config('dashboard.sensor_stale_minutes');
-        $latestReadings = LecturaIot::query()
+        $latestReadings = $iotEnabled ? LecturaIot::query()
             ->select('mac_dispositivo', DB::raw('MAX(fecha_medicion) as ultima_lectura'))
             ->whereNotNull('mac_dispositivo')->where('mac_dispositivo', '<>', '')
-            ->groupBy('mac_dispositivo')->get();
+            ->groupBy('mac_dispositivo')->get() : collect();
         $latestReadings = $latestReadings->map(function ($sensor) use ($sensorStaleMinutes, $now, $databaseTimezone) {
             $lastReading = Carbon::parse($sensor->ultima_lectura, $databaseTimezone);
             $elapsedSeconds = $now->getTimestamp() - $lastReading->getTimestamp();
@@ -107,7 +108,7 @@ class DashboardApiController extends Controller
                     'lotes_activos' => (clone $activeLots)->count(),
                     'hectareas_cultivadas' => (clone $activeLots)->sum('hectareas'),
                     'inversion_total' => $activityInvestment,
-                    'registros_iot' => LecturaIot::query()->count(),
+                    'registros_iot' => $iotEnabled ? LecturaIot::query()->count() : 0,
                     'actividades' => Actividad::query()->count(),
                 ],
                 'estado_fincas' => $farmStates,
@@ -117,7 +118,7 @@ class DashboardApiController extends Controller
                 'sensores_siete_dias' => $sensorReadings,
                 'estado_sensores' => [
                     'identificados' => $latestReadings->count(),
-                    'criterio_disponible' => true,
+                    'criterio_disponible' => $iotEnabled,
                     'umbral_vigencia_minutos' => $sensorStaleMinutes,
                     'reporte_reciente' => $latestReadings->where('estado', 'reporte_reciente')->count(),
                     'sin_reporte_reciente' => $latestReadings->where('estado', 'sin_reporte_reciente')->count(),

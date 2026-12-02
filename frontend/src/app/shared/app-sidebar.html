@@ -3,13 +3,10 @@
     <a
       class="brand"
       [routerLink]="variant === 'admin' ? '/dashboard' : '/campo'"
-      aria-label="Aggrio, ir a mi panel"
-      ><span class="brand-mark" aria-hidden="true">A</span
-      ><span class="brand-name"
-        ><small>{{ variant === 'admin' ? 'Panel' : 'Mi campo' }}</small
-        ><strong>Aggrio</strong></span
-      ></a
+      aria-label="CAMPUS AGRO, ir a mi panel"
     >
+      <app-brand-logo [inverse]="true" [compact]="true" />
+    </a>
     <button
       class="theme-toggle"
       [class.dark]="theme.isDark()"
@@ -133,9 +130,16 @@
         <a class="nav-item" routerLink="/dashboard">Administración</a>
       }
     }
+  </nav>
+  <div class="sidebar-footer">
     <a class="nav-item" routerLink="/guia" routerLinkActive="active" (click)="expanded.set(false)"
       >Ayuda paso a paso</a
     >
-  </nav>
-  <app-session-menu />
+    <app-session-menu
+      [showAccount]="variant === 'producer'"
+      [accountActive]="activeSection === 'perfil'"
+      [accountDisabled]="disabled"
+      (accountSelected)="select('perfil')"
+    />
+  </div>
 </aside>

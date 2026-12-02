@@ -1,0 +1,43 @@
+<section class="accounts-overview" aria-labelledby="accounts-heading">
+  <header>
+    <h2 id="accounts-heading">Mis cuentas</h2>
+    <p>{{ scope() }}</p>
+  </header>
+  <div class="primary-values">
+    <article>
+      <span>Invertido en producción</span><strong>{{ currency('costos_produccion') }}</strong>
+    </article>
+    <article>
+      <span>Ventas registradas</span><strong>{{ currency('ventas') }}</strong>
+    </article>
+    <article class="result" [class.loss]="loss()">
+      <span>Ganancia de producción</span><strong>{{ currency('resultado') }}</strong>
+    </article>
+  </div>
+  <div class="investment">
+    <span>Total invertido, incluidos equipos</span
+    ><strong>{{ currency('desembolso_total') }}</strong>
+  </div>
+  <p class="account-note">
+    La ganancia es lo vendido menos los gastos de producción. El total invertido también incluye
+    equipos e infraestructura; no se descuentan de nuevo de esa ganancia.
+  </p>
+  @if (!cropSelected()) {
+    <p class="account-note">
+      Elige un cultivo en Cambiar selección para consultar sus cuentas. Los gastos sin asignar no se
+      cargan automáticamente a un cultivo.
+    </p>
+  }
+</section>
+<section class="payment-overview" aria-label="Pagos de las ventas seleccionadas">
+  <div>
+    <span>Ya te pagaron</span><strong>{{ currency('cobrado') }}</strong>
+  </div>
+  <div>
+    <span>Pendiente de las ventas seleccionadas</span
+    ><strong>{{ currency('por_cobrar_ventas_periodo') }}</strong>
+  </div>
+  <button type="button" (click)="payments.emit()">
+    Ver pagos recibidos <span aria-hidden="true">›</span>
+  </button>
+</section>

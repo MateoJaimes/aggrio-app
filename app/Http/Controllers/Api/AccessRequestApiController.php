@@ -31,7 +31,6 @@ class AccessRequestApiController extends Controller
             'message' => 'Solicitudes recuperadas con éxito.',
             'data' => AccessRequest::query()->latest()->get(),
             'delivery' => ['configured' => ! in_array(config('mail.default'), ['log', 'array', 'failover']),
-                'console_reset' => app()->environment('local') && config('invitations.console_enabled') && in_array(config('mail.default'), ['log', 'array']),
                 'local_preview' => app()->environment('local') && in_array(config('mail.default'), ['log', 'array'])],
         ]);
     }
@@ -80,21 +79,19 @@ class AccessRequestApiController extends Controller
     public function resend(Request $request, AccessRequest $accessRequest): JsonResponse
     {
         abort_unless($request->user()->isSuperAdmin(), 403);
-        $request->validate(['reset_password' => 'sometimes|boolean']);
-        $resetPassword = $request->boolean('reset_password');
-        abort_if($resetPassword && (! app()->environment('local') || ! config('invitations.console_enabled') || ! in_array(config('mail.default'), ['log', 'array'])), 403, 'La generación por consola solo está disponible en pruebas locales sin SMTP.');
+        $request->validate(['reset_password' => 'prohibited'], [
+            'reset_password.prohibited' => 'Reenvía las instrucciones por correo. El reinicio manual de contraseñas desde esta acción ya no está disponible.',
+        ]);
 
-        return DB::transaction(function () use ($accessRequest, $resetPassword) {
+        return DB::transaction(function () use ($accessRequest) {
             $r = AccessRequest::lockForUpdate()->findOrFail($accessRequest->id);
             abort_unless($r->status === 'approved', 409, 'Primero debes aprobar la solicitud.');
             abort_if($r->updated_at->gt(now()->subMinute()) && $r->invitation_status === 'queued', 429, 'La invitación está en cola. Espera un minuto antes de reenviar.');
             $user = User::where('email', $r->email)->lockForUpdate()->firstOrFail();
             abort_unless($user->role === UserRole::Productor, 403, 'Solo se puede generar acceso para productores.');
-            app(ProducerOnboarding::class)->prepare($r, $user, $resetPassword);
+            app(ProducerOnboarding::class)->prepare($r, $user);
 
-            return response()->json(['success' => true, 'data' => $r->fresh(), 'message' => $resetPassword
-                ? 'Nueva contraseña temporal generada. Se cerraron las sesiones anteriores. Aparecerá en la consola del trabajador al procesar la invitación.'
-                : 'Invitación encolada. Si aún usaba una contraseña temporal, la anterior queda invalidada.']);
+            return response()->json(['success' => true, 'data' => $r->fresh(), 'message' => 'Invitación encolada para envío por correo. Si aún usaba una contraseña temporal, la anterior queda invalidada.']);
         });
     }
 

@@ -1,6 +1,6 @@
 # Implementación de las semanas 3 y 4
 
-Revisión de implementación local del 24 de octubre de 2026. Se toma como alcance el plan histórico de AGGRIO APP: cuenta del productor, fincas, lotes, labores genéricas, monitoreo, evidencia, dashboard propio y formulario público. La hoja mantiene responsables humanos y tareas de aceptación desde la semana 5. Implementación local y pruebas automatizadas no equivalen a aprobación de producción.
+Revisión de implementación local del 24 de octubre de 2026. Se toma como alcance el plan histórico de CAMPUS AGRO · IA LAB, documentado originalmente como AGGRIO APP: cuenta del productor, fincas, lotes, labores genéricas, monitoreo, evidencia, dashboard propio y formulario público. La hoja mantiene responsables humanos y tareas de aceptación desde la semana 5. Implementación local y pruebas automatizadas no equivalen a aprobación de producción.
 
 ## Comportamiento implementado
 
@@ -55,7 +55,7 @@ Los trabajadores de correo/transcripción y el scheduler se gestionan por separa
 
 El código de las semanas 3 y 4 está implementado. La documentación formal de resultados, casos, incidencias y aceptación se preparará en la fase posterior; este documento describe funcionalidad y pendientes operativos.
 
-El refresh web HttpOnly con CSRF/origen y la administración de suspensión, reactivación y recuperación de cuentas también están implementados; consultar `cuentas-sesiones-y-permisos.md`. El cierre de integración mantiene la consola de dispositivos, CI, OpenAPI web, QA independiente, firmware real, entrega de correo, transcripción real, política de buckets, revisión de objetos históricos, restauración y despliegue. El producto vigente utiliza Angular para ambos roles. El almacenamiento local privado no valida por sí mismo una instalación de MinIO ni la disponibilidad del proveedor de transcripción.
+El refresh web HttpOnly con CSRF/origen y la administración de suspensión, reactivación y recuperación de cuentas están implementados. Consultar [cuentas, sesiones y permisos](cuentas-sesiones-y-permisos.md). El cierre de integración mantiene CI, OpenAPI web, QA independiente, entrega de correo, transcripción real, política de buckets, revisión de objetos históricos, restauración y despliegue. La consola de dispositivos y la validación de firmware pasan al [alcance de IoT para la V2](iot-v2.md). El producto vigente utiliza Angular para ambos roles. El almacenamiento local privado no valida por sí mismo una instalación de MinIO ni la disponibilidad del proveedor de transcripción.
 
 ```bash
 php vendor/phpunit/phpunit/phpunit --configuration phpunit.xml

@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION, setServerFieldErrors } from '../../../shared/field-validation';
 import { AdminSidebar } from '../../admin-sidebar';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
@@ -13,7 +14,7 @@ import { ActividadAdminService } from '../services/actividad-admin.service';
 @Component({
   selector: 'app-activity-form',
   standalone: true,
-  imports: [AdminSidebar, CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [...FIELD_VALIDATION, AdminSidebar, CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './activity-form.html',
   styleUrls: ['../../lots/pages/lots-shell.scss', '../../lots/pages/lot-form.scss', './activity-form.scss'],
 })
@@ -121,6 +122,7 @@ export class ActivityForm implements OnInit {
         this.router.navigate(['/activities']);
       },
       error: (error) => {
+        setServerFieldErrors(this.form, error);
         this.error.set(this.getErrorMessage(error, 'No se pudo guardar la actividad.'));
         this.isSaving.set(false);
       },

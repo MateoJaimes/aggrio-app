@@ -9,13 +9,13 @@
   font: inherit;
   background: var(--aggrio-surface);
 }
-.metadata-form select:focus, .metadata-form textarea:focus { outline: 0; border-color: #f16a6d; box-shadow: 0 0 0 3px rgba(241, 106, 109, .18); }
+.metadata-form select:focus, .metadata-form textarea:focus { outline: 0; border-color: var(--aggrio-focus); box-shadow: 0 0 0 3px var(--aggrio-focus-ring); }
 .metadata-form textarea { resize: vertical; }
 .empty-state { padding: 2rem 1.25rem; color: var(--aggrio-muted); text-align: center; }
 
 .evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1rem; padding: 1.25rem; }
 .evidence-card { overflow: hidden; border: 1px solid var(--aggrio-border); border-radius: .9rem; background: var(--aggrio-surface); box-shadow: 0 8px 18px rgba(15, 23, 42, .05); }
-.media-preview { display: flex; min-height: 160px; align-items: center; justify-content: center; gap: .55rem; color: var(--aggrio-muted); background: linear-gradient(135deg, #e0e7ff 0%, var(--aggrio-surface-muted) 100%); }
+.media-preview { display: flex; min-height: 160px; align-items: center; justify-content: center; gap: .55rem; color: var(--aggrio-muted); background: var(--aggrio-navy-soft); }
 .media-preview img { display: block; width: 100%; height: 160px; object-fit: cover; }
 .media-icon { font-size: 2rem; }
 .card-content { padding: 1rem; }
@@ -34,18 +34,18 @@
 .card-actions button:disabled { cursor: not-allowed; opacity: .6; }
 
 .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: grid; padding: 1rem; overflow-y: auto; place-items: center; background: rgba(15, 23, 42, .6); }
-.modal { width: min(100%, 1050px); max-height: calc(100vh - 2rem); overflow-y: auto; border-radius: 1rem; background: var(--aggrio-surface); box-shadow: 0 25px 50px rgba(15, 23, 42, .3); }
+.modal { width: min(100%, 1050px); max-height: calc(100vh - 2rem); overflow-y: auto; border-radius: var(--aggrio-card-radius); background: var(--aggrio-surface); box-shadow: 0 25px 50px rgba(15, 23, 42, .3); }
 .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.25rem; border-bottom: 1px solid var(--aggrio-border); }
 .modal-header h2 { margin: .2rem 0 0; font-size: 1.2rem; }
 .close { width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: .5rem; color: var(--aggrio-muted); cursor: pointer; font-size: 1.5rem; line-height: 1; background: var(--aggrio-surface-muted); box-shadow: none; }
 .detail-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 1.25rem; padding: 1.25rem; }
-.preview-pane { display: flex; min-height: 350px; flex-direction: column; align-items: stretch; justify-content: center; gap: 1rem; padding: 1rem; border-radius: .85rem; background: var(--aggrio-surface-muted); }
-.preview-pane img, .preview-pane video { width: 100%; max-height: 430px; object-fit: contain; border-radius: .6rem; }
+.preview-pane { display: flex; min-height: 350px; flex-direction: column; align-items: stretch; justify-content: center; gap: 1rem; padding: 1rem; border-radius: var(--aggrio-control-radius); background: var(--aggrio-surface-muted); }
+.preview-pane img, .preview-pane video { width: 100%; max-height: 430px; object-fit: contain; border-radius: var(--aggrio-control-radius); }
 .preview-pane audio { width: 100%; }
 .text-note, .file-placeholder { padding: 1.25rem; color: var(--aggrio-ink); line-height: 1.6; white-space: pre-wrap; }
 .file-placeholder { text-align: center; }
 .file-placeholder span { font-size: 3rem; }
-.open-file { display: inline-flex; align-self: center; padding: .7rem .9rem; border-radius: .7rem; color: var(--aggrio-primary-dark); font-weight: 700; text-decoration: none; background: #dbeafe; }
+.open-file { display: inline-flex; align-self: center; padding: .7rem .9rem; border-radius: var(--aggrio-control-radius); color: var(--aggrio-primary-dark); font-weight: 700; text-decoration: none; background: #dbeafe; }
 .metadata-pane { display: flex; flex-direction: column; gap: .8rem; }
 .metadata-row { padding-bottom: .7rem; border-bottom: 1px solid var(--aggrio-border); }
 .metadata-row span { display: block; margin-bottom: .25rem; color: var(--aggrio-muted); font-size: .76rem; font-weight: 700; letter-spacing: .04rem; text-transform: uppercase; }

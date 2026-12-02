@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\PublicAccessController;
 use App\Http\Controllers\Api\SecuritySettingsController;
 use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\WebSessionController;
+use App\Http\Middleware\RequireIotEnabled;
 use App\Models\UploadTicket;
 use App\Models\User;
 use App\Services\EvidenceService;
@@ -86,7 +87,7 @@ Route::middleware(['auth:sanctum', 'abilities:token:refresh', 'approved.account'
 
 // RUTA PARA EL SENSOR (POST): El hardware envía los datos aquí de forma directa.
 // No usa Sanctum: el sensor se identifica con su X-Device-Key (RF002).
-Route::middleware(['throttle:iot', 'iot.device'])
+Route::middleware([RequireIotEnabled::class, 'throttle:iot', 'iot.device'])
     ->post('/iot/lecturas', [LecturaIotApiController::class, 'store']);
 
 // RUTAS PROTEGIDAS (Requieren Token Bearer)
@@ -188,19 +189,20 @@ Route::middleware(['auth:sanctum', 'abilities:api:access', 'approved.account'])-
     Route::delete('/admin/actividades/{id}', [ActividadApiController::class, 'destroyAdmin']);
 
     // -- Módulo Superadmin: Lecturas IoT (Panel Angular / SA-HU004 RF003) --
-    Route::get('/admin/lecturas-iot', [LecturaIotApiController::class, 'indexAdmin']);
-    Route::post('/admin/lecturas-iot', [LecturaIotApiController::class, 'storeAdmin']);
-    Route::get('/admin/lecturas-iot/{id}', [LecturaIotApiController::class, 'showAdmin']);
-    Route::put('/admin/lecturas-iot/{id}', [LecturaIotApiController::class, 'updateAdmin']);
-    Route::delete('/admin/lecturas-iot/{id}', [LecturaIotApiController::class, 'destroyAdmin']);
+    Route::middleware(RequireIotEnabled::class)->group(function () {
+        Route::get('/admin/lecturas-iot', [LecturaIotApiController::class, 'indexAdmin']);
+        Route::post('/admin/lecturas-iot', [LecturaIotApiController::class, 'storeAdmin']);
+        Route::get('/admin/lecturas-iot/{id}', [LecturaIotApiController::class, 'showAdmin']);
+        Route::put('/admin/lecturas-iot/{id}', [LecturaIotApiController::class, 'updateAdmin']);
+        Route::delete('/admin/lecturas-iot/{id}', [LecturaIotApiController::class, 'destroyAdmin']);
 
-    // -- Módulo Superadmin: Dispositivos IoT y sus API keys (Panel Angular / RF002) --
-    Route::get('/admin/dispositivos-iot', [DispositivoIotApiController::class, 'indexAdmin']);
-    Route::post('/admin/dispositivos-iot', [DispositivoIotApiController::class, 'storeAdmin']);
-    Route::get('/admin/dispositivos-iot/{id}', [DispositivoIotApiController::class, 'showAdmin']);
-    Route::put('/admin/dispositivos-iot/{id}', [DispositivoIotApiController::class, 'updateAdmin']);
-    Route::post('/admin/dispositivos-iot/{id}/regenerar-key', [DispositivoIotApiController::class, 'regenerarKeyAdmin']);
-    Route::delete('/admin/dispositivos-iot/{id}', [DispositivoIotApiController::class, 'destroyAdmin']);
+        Route::get('/admin/dispositivos-iot', [DispositivoIotApiController::class, 'indexAdmin']);
+        Route::post('/admin/dispositivos-iot', [DispositivoIotApiController::class, 'storeAdmin']);
+        Route::get('/admin/dispositivos-iot/{id}', [DispositivoIotApiController::class, 'showAdmin']);
+        Route::put('/admin/dispositivos-iot/{id}', [DispositivoIotApiController::class, 'updateAdmin']);
+        Route::post('/admin/dispositivos-iot/{id}/regenerar-key', [DispositivoIotApiController::class, 'regenerarKeyAdmin']);
+        Route::delete('/admin/dispositivos-iot/{id}', [DispositivoIotApiController::class, 'destroyAdmin']);
+    });
 
     // -- Módulo Superadmin: Evidencia multimedia (Panel Angular / SA-HU004 RF004) --
     Route::get('/admin/archivos-multimedia', [MultimediaApiController::class, 'indexAdmin']);
@@ -238,6 +240,6 @@ Route::middleware(['auth:sanctum', 'abilities:api:access', 'approved.account'])-
     Route::post('/multimedia/subir', [MultimediaApiController::class, 'store'])->middleware('idempotent.write');
 
     // Flutter consulta las métricas del lote para dibujar las gráficas
-    Route::get('/lotes/{lote_id}/lecturas', [LecturaIotApiController::class, 'index']);
+    Route::get('/lotes/{lote_id}/lecturas', [LecturaIotApiController::class, 'index'])->middleware(RequireIotEnabled::class);
 
 });

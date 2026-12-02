@@ -1,0 +1,44 @@
+<section class="farm-summary" [attr.aria-labelledby]="'farm-name-' + farm().id">
+  <div class="summary-main">
+    <div class="farm-identity">
+      <span
+        class="status"
+        [class.pending]="farm().estado === 'pendiente'"
+        [class.rejected]="farm().estado === 'rechazado'"
+        >{{ statusLabel() }}</span
+      >
+      <h2 [id]="'farm-name-' + farm().id">{{ farm().nombre }}</h2>
+      @if (!farm().perfil_completo && farm().estado === 'aprobado') {
+        <p>Completa la ubicación y la superficie para empezar a organizar tus lotes.</p>
+      }
+    </div>
+    <dl class="surface-summary">
+      <div>
+        <dt>Superficie total</dt>
+        <dd>{{ (farm().hectareas_totales | number: '1.0-2') ?? '—' }} <span>ha</span></dd>
+      </div>
+      <div>
+        <dt>Superficie disponible</dt>
+        <dd>{{ (farm().hectareas_disponibles | number: '1.0-2') ?? '—' }} <span>ha</span></dd>
+      </div>
+    </dl>
+  </div>
+  @if (farm().estado === 'aprobado' && farm().perfil_completo && !editing()) {
+    <div class="farm-actions">
+      <button type="button" class="edit-button" [disabled]="busy()" (click)="editRequested.emit()">
+        Editar datos básicos
+      </button>
+      <button
+        type="button"
+        class="details-button"
+        [disabled]="busy()"
+        (click)="detailsRequested.emit()"
+      >
+        Otros datos de la finca
+        <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m7 4 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  }
+</section>

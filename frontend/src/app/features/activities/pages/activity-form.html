@@ -40,13 +40,13 @@
 
           <label class="field">
             <span>Fecha *</span>
-            <input type="date" formControlName="fecha" />
+            <input type="date" formControlName="fecha" [max]="today" />
             @if (form.controls.fecha.touched && form.controls.fecha.invalid) { <small class="field-error">Indica la fecha de la actividad.</small> }
           </label>
 
           <label class="field">
             <span>Costo (COP) *</span>
-            <input type="number" formControlName="costo" min="0" step="0.01" placeholder="0" />
+            <input type="number" formControlName="costo" min="0" max="99999999.99" step="0.01" placeholder="0" />
             @if (form.controls.costo.touched && form.controls.costo.invalid) { <small class="field-error">Indica un costo igual o mayor a cero.</small> }
           </label>
 

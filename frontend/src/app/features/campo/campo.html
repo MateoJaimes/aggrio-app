@@ -5,7 +5,7 @@
     [disabled]="busy()"
     (sectionChange)="selectTab($event)"
   />
-  <main>
+  <main [class.farm-page]="tab() === 'fincas'" [class.home-page]="tab() === 'resumen'" [class.account-page]="tab() === 'perfil'">
     <header class="page-heading">
       <div>
         <p class="eyebrow">Mi campo</p>
@@ -14,7 +14,7 @@
           {{
             tab() === 'resumen'
               ? 'Hola, ' + (auth.currentUser()?.name ?? '') + '. ¿Qué vas a registrar hoy?'
-              : 'Cada registro queda guardado en tu finca y su lote.'
+              : tab() === 'fincas' ? 'Organiza los datos de tu finca y los lugares donde trabajas.' : tab() === 'perfil' ? 'Tu información personal y las opciones de acceso, en un solo lugar.' : 'Cada registro queda guardado en tu finca y su lote.'
           }}
         </p>
       </div>
@@ -29,7 +29,7 @@
       }
     </header>
     @if (loading()) {
-      <p role="status">Cargando tu finca…</p>
+      <p role="status">{{ tab() === 'perfil' ? 'Cargando tu cuenta…' : 'Cargando tu finca…' }}</p>
     }
     @if (error()) {
       <p class="error" role="alert">{{ error() }}</p>
@@ -39,175 +39,18 @@
     }
     @switch (tab()) {
       @case ('resumen') {
-        @if (!loading()) {
-          @if (!farms().length) {
-            <section class="next-step">
-              <span class="step-number">1</span>
-              <div>
-                <h2>Empecemos por tu finca</h2>
-                <p>
-                  Solicita vincularla a tu cuenta. El administrador revisa el acceso; tú registras
-                  sus datos y el trabajo.
-                </p>
-              </div>
-              <button (click)="selectTab('fincas'); requestFarmOpen = true">
-                Registrar mi finca
-              </button>
-            </section>
-          } @else if (farm(); as f) {
-            @if (f.estado !== 'aprobado') {
-              <section class="next-step">
-                <span class="step-number">1</span>
-                <div>
-                  <h2>
-                    {{
-                      f.estado === 'rechazado'
-                        ? 'La finca necesita revisión'
-                        : 'Tu finca está en revisión'
-                    }}
-                  </h2>
-                  <p>
-                    El administrador revisa la vinculación de {{ f.nombre }}. Cuando la apruebe
-                    podrás continuar aquí.
-                  </p>
-                </div>
-                <button class="secondary" (click)="loadFarms()">Consultar estado</button>
-              </section>
-            } @else if (!f.perfil_completo) {
-              <section class="next-step">
-                <span class="step-number">2</span>
-                <div>
-                  <h2>Completa los datos de {{ f.nombre }}</h2>
-                  <p>
-                    Nombre, tamaño y ubicación son los datos básicos para empezar. Puedes completar
-                    los demás después.
-                  </p>
-                </div>
-                <button (click)="selectTab('fincas'); farmSetupStep = 0; farmEditorOpen = true">
-                  Preparar mi finca
-                </button>
-              </section>
-            } @else if (!activePlots().length) {
-              <section class="next-step">
-                <span class="step-number">3</span>
-                <div>
-                  <h2>Añade tu primer lote</h2>
-                  <p>
-                    Un lote es una parte de tu finca donde realizas el trabajo. Ponle un nombre que
-                    reconozcas y su tamaño.
-                  </p>
-                </div>
-                <button (click)="startPlot()">Crear mi primer lote</button>
-              </section>
-            } @else {
-              <section class="ready-banner">
-                <div>
-                  <small>Finca seleccionada</small>
-                  <h2>{{ f.nombre }}</h2>
-                  <p>Tu finca está lista para registrar cultivos y trabajo.</p>
-                </div>
-                <button class="secondary" (click)="selectTab('fincas')">Ver mi finca</button>
-              </section>
-            }
-          }
-        }
-        <div class="task-section">
-          <h2>¿Qué necesitas hacer?</h2>
-          <div class="task-grid">
-            <button
-              class="task-card"
-              [disabled]="!operational() || !activePlots().length"
-              (click)="goProduction('cultivos', true)"
-            >
-              <span class="task-icon">01</span><strong>Registrar un cultivo</strong
-              ><span>Lo que sembraste y en qué lote.</span><b aria-hidden="true">→</b>
-            </button>
-            <button
-              class="task-card"
-              [disabled]="!operational() || !activePlots().length"
-              (click)="goProduction('labores', true)"
-            >
-              <span class="task-icon">02</span><strong>Anotar el trabajo de hoy</strong
-              ><span>Riego, siembra, poda u otra labor.</span><b aria-hidden="true">→</b>
-            </button>
-            <button
-              class="task-card"
-              [disabled]="!operational()"
-              (click)="goProduction('costos', true)"
-            >
-              <span class="task-icon">03</span><strong>Anotar un gasto</strong
-              ><span>Insumos, jornales, maquinaria o compras.</span><b aria-hidden="true">→</b>
-            </button>
-            <button
-              class="task-card"
-              [disabled]="!operational() || !activePlots().length"
-              (click)="goProduction('cosechas', true)"
-            >
-              <span class="task-icon">04</span><strong>Registrar una cosecha</strong
-              ><span>La cantidad que recogiste de tu cultivo.</span><b aria-hidden="true">→</b>
-            </button>
-            <button
-              class="task-card"
-              [disabled]="!operational() || !activePlots().length"
-              (click)="goProduction('ventas', true)"
-            >
-              <span class="task-icon">05</span><strong>Anotar una venta</strong
-              ><span>Lo que vendiste y lo que te pagaron.</span><b aria-hidden="true">→</b>
-            </button>
-            <button class="task-card" (click)="goProduction('resumen')">
-              <span class="task-icon">06</span><strong>Ver mis cuentas</strong
-              ><span>Gastos, ventas y pagos pendientes.</span><b aria-hidden="true">→</b>
-            </button>
-          </div>
-        </div>
-        @if (summary()?.produccion; as p) {
-          <div class="summary-strip" aria-label="Resumen de mis cuentas">
-            <article>
-              <span>Gastos de producción</span
-              ><strong>{{
-                p.costos_produccion | currency: 'COP' : 'symbol-narrow' : '1.0-0'
-              }}</strong>
-            </article>
-            <article>
-              <span>Ventas registradas</span
-              ><strong>{{ p.ventas | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
-            </article>
-            <article>
-              <span>Resultado de ventas</span
-              ><strong>{{ p.resultado | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
-            </article>
-          </div>
-          <p class="hint">
-            Resultado de ventas = ventas menos gastos de producción. Los equipos e infraestructura
-            se muestran por separado en Mis cuentas.
-          </p>
-        }
-        <p class="help-line">
-          ¿Es tu primera vez? <a routerLink="/guia">Mira quién hace cada paso y cómo empezar.</a>
-        </p>
+        <app-producer-home [farm]="farm()" [hasFarms]="!!farms().length" [loading]="loading()" [busy]="busy()"
+          [operational]="operational()" [plotCount]="activePlots().length" [summary]="summary()" [charts]="operationCharts()" [iotEnabled]="iotEnabled"
+          (farmRegistration)="selectTab('fincas'); requestFarmOpen = true"
+          (farmPreparation)="selectTab('fincas'); farmSetupStep = 0; farmEditorOpen = true"
+          (firstPlot)="startPlot()" (viewFarm)="selectTab('fincas')" (refresh)="loadFarms()"
+          (record)="goProduction($event.section, $event.create)" />
       }
       @case ('fincas') {
         @if (farm(); as f) {
-          <section class="farm-overview">
-            <div>
-              <span class="status" [class.warning]="f.estado !== 'aprobado'">{{
-                label(f.estado)
-              }}</span>
-              <h2>{{ f.nombre }}</h2>
-              <p>
-                {{
-                  f.perfil_completo
-                    ? 'El administrador aprobó tu acceso. Tú organizas los lotes y registras el trabajo.'
-                    : 'Completa los datos básicos para poder crear tus lotes.'
-                }}
-              </p>
-            </div>
-            <div>
-              <strong>{{ f.hectareas_totales ?? '—' }} ha</strong><small>Superficie total</small
-              ><strong>{{ f.hectareas_disponibles | number: '1.0-2' }} ha</strong
-              ><small>Superficie disponible</small>
-            </div>
-          </section>
+          <app-farm-summary [farm]="f" [statusLabel]="label(f.estado)" [editing]="farmEditorOpen" [busy]="busy()"
+            (editRequested)="farmEditorOpen = true; farmSetupStep = 0"
+            (detailsRequested)="goProduction('parametros')" />
           @if (f.estado === 'aprobado') {
             @if (!f.perfil_completo || farmEditorOpen) {
               <section class="card form-card">
@@ -228,7 +71,8 @@
                       >Superficie total en hectáreas<input
                         name="farm-area"
                         type="number"
-                        min="0.01"
+                        [min]="minimumFarmArea()"
+                        max="999999.99"
                         step="0.01"
                         [(ngModel)]="farmForm.hectareas_totales"
                         required
@@ -296,22 +140,16 @@
                   </div>
                 </form>
               </section>
-            } @else {
-              <div class="actions section-actions">
-                <button class="secondary" (click)="farmEditorOpen = true; farmSetupStep = 0">
-                  Editar datos básicos</button
-                ><button class="text-action" (click)="goProduction('parametros')">
-                  Completar otros datos de la finca →
-                </button>
-              </div>
             }
             @if (f.perfil_completo) {
-              <div class="section-heading">
+              <div class="section-heading lots-heading">
                 <div>
-                  <h2>Mis lotes</h2>
-                  <p>Divide tu finca en lugares que puedas reconocer.</p>
+                  <h2>Mis lotes <span class="lot-count">{{ activePlots().length }}</span></h2>
+                  <p>Cada lote tiene su espacio y su historial de cultivos.</p>
                 </div>
-                <button (click)="startPlot()" [disabled]="busy()">Añadir lote</button>
+                @if (activePlots().length || plotEditorOpen) {
+                  <button (click)="startPlot()" [disabled]="busy()">Añadir lote</button>
+                }
               </div>
               @if (plotEditorOpen) {
                 <section class="card form-card">
@@ -331,16 +169,26 @@
                           type="number"
                           min="0.01"
                           step="0.01"
+                          [max]="plotAreaMaximum()" [appFieldError]="plotAreaError()"
+                          aria-describedby="plot-area-feedback"
                           [(ngModel)]="plotForm.hectareas"
                           required
-                      /></label>
+                      />
+                        <small id="plot-area-feedback">
+                          @if (productiveAreaLimit() !== null) {
+                            Área productiva de la finca: {{ productiveAreaLimit() | number: '1.0-4' }} ha.
+                          } @else {
+                            Define el área productiva en Datos de la finca para conocer este límite.
+                          }
+                        </small>
+                      </label>
                     </div>
                     <p class="hint">
                       El cultivo se registra en el siguiente paso. Así puedes cambiar de siembra sin
                       perder el historial del lote.
                     </p>
                     <div class="actions">
-                      <button [disabled]="plotEditor.invalid || busy()">Guardar lote</button
+                      <button [disabled]="plotEditor.invalid || busy() || !!plotAreaError()">Guardar lote</button
                       ><button
                         type="button"
                         class="secondary"
@@ -352,14 +200,16 @@
                   </form>
                 </section>
               }
-              <div class="lot-grid">
+              <div class="lot-list">
                 @for (l of activePlots(); track l.id) {
-                  <article class="card lot-card">
-                    <small>LOTE</small>
-                    <h3>{{ l.nombre }}</h3>
-                    <p>{{ l.hectareas | number: '1.0-2' }} hectáreas</p>
-                    <div class="actions">
-                      <button (click)="contextForPlot(l.id); goProduction('cultivos')">
+                  <article class="lot-card" [attr.aria-labelledby]="'lot-name-' + l.id">
+                    <div class="lot-identity">
+                      <span class="lot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 4h16v16H4zM4 10h16M10 10v10M10 15h10" /></svg></span>
+                      <h3 [id]="'lot-name-' + l.id">{{ l.nombre }}</h3>
+                    </div>
+                    <div class="lot-area"><small>Superficie</small><strong>{{ l.hectareas | number: '1.0-2' }} <span>ha</span></strong></div>
+                    <div class="lot-actions">
+                      <button class="open-crops" (click)="contextForPlot(l.id); goProduction('cultivos')">
                         Ver sus cultivos</button
                       ><button class="text-action" (click)="editPlot(l)">Editar lote</button>
                     </div>
@@ -374,7 +224,7 @@
                   </section>
                 }
               </div>
-              <details class="card">
+              <details class="farm-extra">
                 <summary>Fotos, mediciones y otros datos</summary>
                 <p>Consulta información complementaria cuando la necesites.</p>
                 <div class="actions">
@@ -404,7 +254,7 @@
             </section>
           }
         }
-        <details class="card" [open]="requestFarmOpen || !farms().length">
+        <details class="farm-extra" [class.card]="!farms().length" [open]="requestFarmOpen || !farms().length">
           <summary>{{ farms().length ? '¿Tienes otra finca?' : 'Vincular mi finca' }}</summary>
           <p>
             Registra el nombre una sola vez. El administrador aprobará la vinculación; después tú
@@ -443,12 +293,20 @@
             </select></label
           >
           <h2>Mediciones registradas</h2>
-          <p>Datos enviados por sensores o tomados en el campo.</p>
+          <p>Consulta las mediciones de campo del lote seleccionado.</p>
           <div class="form-grid">
             <label>Desde<input type="date" [(ngModel)]="filters.desde" /></label
-            ><label>Hasta<input type="date" [(ngModel)]="filters.hasta" /></label>
+            ><label>Hasta<input type="date" [(ngModel)]="filters.hasta" [min]="filters.desde || null" /></label>
+            <label>Tipo de medición
+              <select [(ngModel)]="filters.tipo_medicion">
+                <option value="">Todas</option>
+                @for (type of measurementTypes; track type.value) {
+                  <option [value]="type.value">{{ type.label }}</option>
+                }
+              </select>
+            </label>
           </div>
-          <button class="secondary" (click)="loadDetails()" [disabled]="!plotId">Consultar</button>
+          <button class="secondary" (click)="loadDetails()" [disabled]="!plotId || (!!filters.desde && !!filters.hasta && filters.hasta < filters.desde)">Consultar</button>
           @for (r of readings()?.data; track r.id) {
             <article class="record">
               <strong>{{ label(r.tipo_medicion) }}: {{ r.valor }} {{ r.unidad }}</strong
@@ -495,13 +353,16 @@
                   >Valor ({{ readingForm.unidad }})<input
                     name="reading-value"
                     type="number"
-                    step="any"
+                    [min]="measurementLimits().min"
+                    [max]="measurementLimits().max"
+                    step="0.01"
                     [(ngModel)]="readingForm.valor"
                     required /></label
                 ><label
                   >Fecha y hora<input
                     name="reading-time"
                     type="datetime-local"
+                    [max]="currentDateTime()"
                     [(ngModel)]="readingForm.fecha_medicion"
                     required /></label
                 ><label
@@ -584,11 +445,28 @@
           </form>
         </section>
         <section class="card">
-          <h2>Lo que has guardado</h2>
+          <div class="section-heading">
+            <h2>Lo que has guardado</h2>
+            <button class="secondary" (click)="loadEvidence(evidence()?.current_page ?? 1)"
+              [disabled]="!mediaForm.modelo_id">Actualizar evidencias</button>
+          </div>
           @for (a of evidence()?.data; track a.id) {
             <article class="record">
               <p>{{ a.contenido_texto || label(a.tipo_archivo) }}</p>
               <small>{{ a.created_at | date: 'medium' : '-0500' }}</small>
+              @if (a.tipo_archivo === 'audio') {
+                @switch (a.transcription_status) {
+                  @case ('pending') { <p class="hint">Transcripción en espera.</p> }
+                  @case ('processing') { <p class="hint">Transcribiendo el audio.</p> }
+                  @case ('failed') { <p class="hint">No se pudo transcribir el audio.</p> }
+                  @case ('completed') {
+                    <details>
+                      <summary>Ver transcripción</summary>
+                      <p>{{ a.transcription_text }}</p>
+                    </details>
+                  }
+                }
+              }
               @if (a.ruta_archivo) {
                 <button class="secondary" (click)="openEvidence(a)">Ver archivo</button>
               }
@@ -631,50 +509,9 @@
         }
       }
       @case ('perfil') {
-        <section class="card form-card">
-          <h2>Mis datos de contacto</h2>
-          <p>El administrador gestiona el acceso. Aquí puedes actualizar cómo te contactan.</p>
-          <form #profileEditor="ngForm" (ngSubmit)="saveProfile()">
-            <label
-              >Nombre<input
-                name="profile-name"
-                [(ngModel)]="profileName"
-                maxlength="255"
-                required /></label
-            ><label
-              >Teléfono<input
-                name="phone"
-                type="tel"
-                [(ngModel)]="profilePhone"
-                maxlength="30" /></label
-            ><label>Correo<input [value]="auth.currentUser()?.email" readonly /></label
-            ><button [disabled]="profileEditor.invalid || busy()">Guardar perfil</button>
-          </form>
-        </section>
-        @if (profile()?.registration; as r) {
-          <details class="card">
-            <summary>Datos con los que te registraste</summary>
-            <dl>
-              <div>
-                <dt>Documento</dt>
-                <dd>{{ r.id_type }} {{ r.id_number }}</dd>
-              </div>
-              <div>
-                <dt>Ubicación</dt>
-                <dd>{{ r.city }}, {{ r.department }}</dd>
-              </div>
-              <div>
-                <dt>Estado</dt>
-                <dd>{{ r.status === 'approved' ? 'Acceso aprobado' : r.status }}</dd>
-              </div>
-            </dl>
-          </details>
-        }
-        <section class="card">
-          <h2>Mi contraseña</h2>
-          <p>Usa una contraseña que solo tú conozcas.</p>
-          <a class="button secondary" routerLink="/auth/change-password">Cambiar mi contraseña</a>
-        </section>
+        <app-producer-account [profile]="profile()" [name]="profileName" [phone]="profilePhone"
+          [email]="profile()?.email || auth.currentUser()?.email || ''" [busy]="busy() || loading() || !profile()"
+          (nameChanged)="profileName = $event" (phoneChanged)="profilePhone = $event" (saveRequested)="saveProfile()" />
       }
     }
   </main>

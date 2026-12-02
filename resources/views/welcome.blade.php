@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f7fc">
-    <title>Aggrio</title>
+    <meta name="theme-color" content="#0f172a">
+    <title>CAMPUS AGRO · IA LAB</title>
     <meta name="description" content="Administra fincas, lotes, actividades y lecturas de campo desde una plataforma clara y centralizada.">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('css/aggrio-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
     <header class="site-header" id="navbar">
-        <a href="{{ url('/') }}" class="brand" aria-label="Aggrio, página principal">
-            <span class="brand-mark" aria-hidden="true">A</span>
-            <span class="brand-name">Aggrio</span>
+        <a href="{{ url('/') }}" class="brand" aria-label="CAMPUS AGRO, página principal">
+            <img class="brand-logo brand-logo-inverse" src="{{ asset('brand/campus-agro/campus-agro-horizontal-inverso.svg') }}" alt="CAMPUS AGRO · IA LAB" width="1220" height="220">
+            <img class="brand-logo brand-logo-principal" src="{{ asset('brand/campus-agro/campus-agro-horizontal-principal.svg') }}" alt="CAMPUS AGRO · IA LAB" width="1220" height="220">
         </a>
 
         <nav class="header-actions" aria-label="Navegación principal">
@@ -38,7 +39,6 @@
                 <p class="access-hint">¿Eres productor? Envía tu solicitud y te contactaremos con las instrucciones de acceso.</p>
                 <div class="hero-note"><span class="status-dot"></span> Información organizada para el trabajo diario en el campo</div>
             </div>
-            <div class="hero-mark" aria-hidden="true"><span>AG</span><small>GESTIÓN AGRÍCOLA</small></div>
         </section>
 
         <section class="features section" id="features">
@@ -70,7 +70,7 @@
         <section class="benefits section">
             <div class="benefits-visual">
                 <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1100&q=85" alt="Cultivo verde en una finca">
-                <div class="visual-caption"><span class="caption-mark">A</span><span><strong>Aggrio</strong><small>Gestión para el campo</small></span></div>
+                <div class="visual-caption"><img src="{{ asset('brand/campus-agro/campus-agro-horizontal-principal.svg') }}" alt="CAMPUS AGRO · IA LAB" width="1220" height="220"></div>
             </div>
             <div class="benefits-copy">
                 <p class="eyebrow">Información que acompaña tu trabajo</p>
@@ -78,7 +78,7 @@
                 <p class="benefits-intro">Centraliza los datos de tus fincas y consulta lo que necesitas para planear y dar seguimiento a las actividades.</p>
                 <ul class="benefit-list">
                     <li><span class="check" aria-hidden="true">✓</span><span>Consulta fincas, lotes y actividades desde el mismo panel.</span></li>
-                    <li><span class="check" aria-hidden="true">✓</span><span>Da seguimiento a lecturas y dispositivos IoT.</span></li>
+                    <li><span class="check" aria-hidden="true">✓</span><span>Registra y consulta mediciones de campo por lote.</span></li>
                     <li><span class="check" aria-hidden="true">✓</span><span>Conserva archivos y evidencias asociados al trabajo de campo.</span></li>
                 </ul>
                 <a class="text-link" href="{{ rtrim(config('app.frontend_url'), '/') }}/auth/login">Acceder a la plataforma <span aria-hidden="true">→</span></a>
@@ -87,9 +87,9 @@
 
         <section class="closing-cta">
             <div>
-                <p class="eyebrow">Aggrio</p>
+                <p class="eyebrow">CAMPUS AGRO</p>
                 <h2>Empieza con una gestión más organizada.</h2>
-                <p>Solicita tu acceso a Aggrio. Nuestro equipo revisará tus datos y te indicará cómo empezar.</p>
+                <p>Solicita tu acceso a CAMPUS AGRO. Nuestro equipo revisará tus datos y te indicará cómo empezar.</p>
             </div>
             <a class="button button-light" href="{{ rtrim(config('app.frontend_url'), '/') }}/solicitar-acceso">Solicitar acceso <span aria-hidden="true">→</span></a>
         </section>
@@ -98,9 +98,8 @@
     <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-about">
-                <a href="{{ url('/') }}" class="brand footer-brand" aria-label="Aggrio, página principal">
-                    <span class="brand-mark" aria-hidden="true">A</span>
-                    <span class="brand-name">Aggrio</span>
+                <a href="{{ url('/') }}" class="brand footer-brand" aria-label="CAMPUS AGRO, página principal">
+                    <img class="brand-logo" src="{{ asset('brand/campus-agro/campus-agro-horizontal-inverso.svg') }}" alt="CAMPUS AGRO · IA LAB" width="1220" height="220">
                 </a>
                 <p>Transformando el campo con tecnología de vanguardia y análisis predictivo para una agricultura sostenible.</p>
             </div>

@@ -6,7 +6,7 @@
       <div>
         <p class="eyebrow">Administración</p>
         <h1>Solicitudes de acceso</h1>
-        <p class="subtitle">Revisa las solicitudes de productores y decide su acceso a Aggrio.</p>
+        <p class="subtitle">Revisa las solicitudes de productores y decide su acceso a CAMPUS AGRO.</p>
       </div>
       <button
         type="button"
@@ -130,9 +130,6 @@
                       >
                         Reenviar acceso
                       </button>
-                      @if (consoleResetEnabled()) {
-                        <button type="button" class="link" [disabled]="processingId() === request.id" (click)="resend(request, true)">Generar contraseña temporal</button>
-                      }
                       @if (request.invitation_status === 'preview') {
                         <button type="button" class="link" (click)="previewInvitation(request)">
                           Ver correo de prueba

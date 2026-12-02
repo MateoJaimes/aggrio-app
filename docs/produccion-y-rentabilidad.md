@@ -31,7 +31,7 @@ Alcance aprobado el 27 de octubre de 2026. El módulo `/produccion` está dispon
 
 ## Desplegables y trazabilidad
 
-Se utilizan opciones fijas para clasificaciones, listas dependientes para finca/lote/cultivo/ciclo y listas con búsqueda para catálogos. Hay opciones iniciales de especies, variedades, unidades, calidades y departamentos. Los valores nuevos escritos se conservan como opciones reutilizables de la finca. Variedades, municipios y veredas admiten un padre para filtrar las opciones. Cantidades, precios, fechas, nombres y observaciones mantienen controles apropiados.
+Se utilizan opciones fijas para clasificaciones, listas dependientes para finca/lote/cultivo/ciclo y listas con búsqueda para catálogos. Hay opciones iniciales de especies, variedades, unidades, calidades y departamentos. Los valores nuevos escritos se conservan como opciones reutilizables de la finca. Departamentos y municipios utilizan el catálogo DIVIPOLA colombiano, con selección cerrada y municipio dependiente del departamento. Variedades y veredas mantienen su catálogo editable con un padre para filtrar las opciones. Cantidades, precios, fechas, nombres y observaciones mantienen controles apropiados.
 
 Fincas, lotes y registros tienen UUID y QR. El QR abre el registro sujeto a sesión y permisos. La trazabilidad muestra datos, relaciones, evidencias e historial. Las evidencias admiten notas, archivos y GPS opcional; la descarga exige autorización. También aparecen en la galería administrativa y su filtro de propietario.
 

@@ -47,7 +47,7 @@ class WebSession
         abort_unless($token && $token->tokenable, 401, 'Tu sesión terminó. Vuelve a iniciar sesión.');
         $user = $token->tokenable;
         if (! $user->isActive()) {
-            abort(response()->json(['success' => false, 'code' => 'account_suspended', 'message' => 'Tu cuenta está suspendida. Contacta al equipo de Aggrio.'], 403));
+            abort(response()->json(['success' => false, 'code' => 'account_suspended', 'message' => 'Tu cuenta está suspendida. Contacta al equipo de CAMPUS AGRO.'], 403));
         }
         abort_unless($user->isSuperAdmin() || AccessRequest::where('email', $user->email)->where('status', 'approved')->exists(), 403, 'Tu acceso no está aprobado.');
 

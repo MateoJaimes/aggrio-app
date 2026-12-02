@@ -29,6 +29,7 @@ describe('Operación del productor', () => {
               is_superadmin: false,
             }),
             isSuperAdmin: () => false,
+            updateContact: vi.fn(),
           },
         },
       ],
@@ -60,10 +61,10 @@ describe('Operación del productor', () => {
     });
     http.expectOne(`${base}/campo/dashboard`).flush({
       data: {
-        kpis: { fincas: 1 },
-        estado_fincas: [],
-        cultivos_hectareas: [],
-        inversion_actividad: [],
+        kpis: { fincas: 1, lotes_activos: 1, hectareas_cultivadas: 2, actividades: 3, inversion_total: 0, registros_iot: 4 },
+        estado_fincas: [{ estado: 'aprobado', total: 1 }],
+        cultivos_hectareas: [{ tipo_cultivo: 'Cacao', hectareas: 2 }],
+        inversion_actividad: [{ tipo_actividad: 'riego', total: 0 }],
         inversion_mensual: [],
         sensores_siete_dias: [],
         estado_sensores: [],
@@ -98,6 +99,58 @@ describe('Operación del productor', () => {
     fixture.destroy();
     sessionStorage.clear();
   });
+  it('marca las hectáreas del lote y bloquea el envío por encima del área productiva', async () => {
+    const c = fixture.componentInstance;
+    c.farms.update((farms) => farms.map((farm) => ({ ...farm, parametros: { area_productiva: 6 } })));
+    c.tab.set('fincas');
+    c.startPlot();
+    c.plotForm.nombre = 'Nuevo lote';
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const input = fixture.nativeElement.querySelector('input[name="plot-area"]') as HTMLInputElement;
+    const save = fixture.nativeElement.querySelector('form button:not([type="button"])') as HTMLButtonElement;
+    input.value = '6.01';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(input.max).toBe('6');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.classList.contains('field-invalid')).toBe(true);
+    expect(fixture.nativeElement.querySelector('#plot-area-feedback').textContent).toContain('6 ha');
+    expect(save.disabled).toBe(true);
+    c.savePlot();
+    http.expectNone((request) => request.method === 'POST' || request.method === 'PUT');
+    input.value = '6';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(c.plotAreaError()).toBeNull();
+    expect(input.getAttribute('aria-invalid')).toBeNull();
+    expect(save.disabled).toBe(false);
+    input.value = '5.99';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(c.plotAreaError()).toBeNull();
+  });
+
+  it('recalcula el límite al editar o cambiar de finca y respeta un área productiva de cero', () => {
+    const c = fixture.componentInstance;
+    const farm = c.farm()!;
+    c.farms.set([
+      { ...farm, parametros: { area_productiva: '1.99' } },
+      { ...farm, id: 3, parametros: { area_productiva: 0 } },
+      { ...farm, id: 4, parametros: { area_productiva: 2 } },
+    ]);
+    c.editPlot(c.plots()[0]);
+    expect(c.plotAreaError()).toContain('1,99 ha');
+    c.farmId = 3;
+    expect(c.productiveAreaLimit()).toBe(0);
+    expect(c.plotAreaError()).toContain('0 ha');
+    c.farmId = 4;
+    expect(c.plotAreaError()).toBeNull();
+  });
   it('muestra el contexto y las pantallas propias sin menú de administración', () => {
     expect(fixture.nativeElement.textContent).toContain('Mi finca');
     expect(fixture.nativeElement.textContent).toContain('¿Qué necesitas hacer?');
@@ -108,12 +161,121 @@ describe('Operación del productor', () => {
   });
   it('abre Mi cuenta desde el mismo menú visual que utiliza la administración', () => {
     const button = Array.from(
-      fixture.nativeElement.querySelectorAll('app-sidebar nav button'),
+      fixture.nativeElement.querySelectorAll('app-sidebar app-session-menu button'),
     ).find((element: any) => element.textContent.includes('Mi cuenta')) as HTMLButtonElement;
     button.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.tab()).toBe('perfil');
-    expect(fixture.nativeElement.textContent).toContain('Guardar perfil');
+    expect(fixture.nativeElement.textContent).toContain('Guardar cambios');
+  });
+  it('guarda los datos de contacto desde la nueva vista sin modificar correo ni permisos', async () => {
+    const c = fixture.componentInstance;
+    c.tab.set('perfil');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const view = fixture.nativeElement as HTMLElement;
+    const name = view.querySelector<HTMLInputElement>('input[name="profile-name"]')!;
+    const phone = view.querySelector<HTMLInputElement>('input[name="phone"]')!;
+    name.value = 'Ana del campo'; name.dispatchEvent(new Event('input'));
+    phone.value = '+57 300 123 4567'; phone.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(view.querySelector<HTMLInputElement>('#account-email')?.readOnly).toBe(true);
+    view.querySelector<HTMLButtonElement>('app-producer-account button[type="submit"]')!.click();
+    const request = http.expectOne(`${base}/campo/perfil`);
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual({ name: 'Ana del campo', phone: '+57 300 123 4567' });
+    request.flush({ data: { name: 'Ana del campo', phone: '+57 300 123 4567', email: 'producer@example.test' } });
+    http.expectOne(`${base}/campo/dashboard`).flush({ data: c.summary() });
+    fixture.detectChanges();
+    expect(TestBed.inject(AuthService).updateContact).toHaveBeenCalledWith('Ana del campo', '+57 300 123 4567');
+    expect(c.profile()?.name).toBe('Ana del campo');
+    expect(view.querySelector('.profile-heading h2')?.textContent).toContain('Ana del campo');
+    expect(view.querySelector<HTMLAnchorElement>('.password-link')?.getAttribute('href')).toBe('/auth/change-password');
+  });
+  it('marca en rojo un teléfono inválido y permite dejar vacío el campo opcional', async () => {
+    fixture.componentInstance.tab.set('perfil');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const view = fixture.nativeElement as HTMLElement;
+    const phone = view.querySelector<HTMLInputElement>('input[name="phone"]')!;
+    const save = view.querySelector<HTMLButtonElement>('app-producer-account button[type="submit"]')!;
+    phone.value = 'teléfono inválido'; phone.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(save.disabled).toBe(true);
+    expect(phone.getAttribute('aria-invalid')).toBe('true');
+    phone.value = ''; phone.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(save.disabled).toBe(false);
+    expect(phone.getAttribute('aria-invalid')).toBeNull();
+    http.expectNone(request => request.method === 'PUT');
+  });
+  it('muestra seis indicadores, las gráficas operativas y los estados sin datos', () => {
+    const view = fixture.nativeElement as HTMLElement;
+    expect(view.querySelectorAll('.operation-summary .summary-strip article')).toHaveLength(6);
+    expect(view.querySelector('.operation-summary')?.textContent).toContain('Mediciones manuales');
+    expect(view.querySelectorAll('.operation-charts h3')).toHaveLength(4);
+    expect(view.querySelector('.operation-charts')?.textContent).toContain('Cacao');
+    expect(view.querySelector('.operation-charts')?.textContent).toContain('Sin registros');
+  });
+  it('mantiene los seis accesos del Inicio, sus formularios y el contexto de finca y lote', async () => {
+    const navigation = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const destinations = [
+      ['Registrar un cultivo', 'cultivos', true], ['Anotar el trabajo de hoy', 'labores', true],
+      ['Registrar una cosecha', 'cosechas', true], ['Anotar un gasto', 'costos', true],
+      ['Anotar una venta', 'ventas', true], ['Ver mis cuentas', 'resumen', false],
+    ] as const;
+    for (const [label, section, create] of destinations) {
+      const button = [...fixture.nativeElement.querySelectorAll('app-producer-home .task-link')]
+        .find((button: any) => button.textContent.includes(label)) as HTMLButtonElement;
+      expect(button.disabled).toBe(false);
+      button.click(); await fixture.whenStable();
+      expect(navigation).toHaveBeenLastCalledWith(['/produccion'], expect.objectContaining({
+        queryParams: expect.objectContaining({ seccion: section, finca: 1, lote: 2, nuevo: create ? 1 : null }),
+      }));
+    }
+    fixture.componentInstance.farms.update((farms) => farms.map((farm) => ({ ...farm, estado: 'pendiente' })));
+    fixture.detectChanges();
+    const buttons = [...fixture.nativeElement.querySelectorAll('app-producer-home .task-link')] as HTMLButtonElement[];
+    expect(buttons.filter((button) => button.disabled)).toHaveLength(5);
+    expect(buttons.find((button) => button.textContent?.includes('Ver mis cuentas'))?.disabled).toBe(false);
+  });
+  it('conserva los pasos de vincular, completar la finca y crear el primer lote desde Inicio', () => {
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const c = fixture.componentInstance, farm = c.farm()!;
+    const click = (text: string) => {
+      const button = [...fixture.nativeElement.querySelectorAll('app-producer-home button')]
+        .find((button: any) => button.textContent.includes(text)) as HTMLButtonElement;
+      button.click(); fixture.detectChanges();
+    };
+    c.farms.set([]); c.plots.set([]); fixture.detectChanges();
+    click('Registrar mi finca');
+    expect(c.tab()).toBe('fincas'); expect(c.requestFarmOpen).toBe(true);
+    c.tab.set('resumen'); c.farms.set([{ ...farm, perfil_completo: false }]); fixture.detectChanges();
+    click('Preparar mi finca');
+    expect(c.tab()).toBe('fincas'); expect(c.farmEditorOpen).toBe(true); expect(c.farmSetupStep).toBe(0);
+    c.tab.set('resumen'); c.farms.set([farm]); fixture.detectChanges();
+    click('Crear mi primer lote');
+    expect(c.tab()).toBe('fincas'); expect(c.plotEditorOpen).toBe(true);
+    http.expectNone((request) => request.method === 'POST' || request.method === 'PUT');
+  });
+  it('presenta la transcripción del audio por separado de la nota original', () => {
+    const campo = fixture.componentInstance;
+    campo.evidence.set({
+      data: [{
+        id: 18, tipo_archivo: 'audio', contenido_texto: 'Nota original', ruta_archivo: 'audio.m4a',
+        categoria: 'seguimiento', peso_bytes: 500, created_at: '2026-10-24T12:00:00Z',
+        transcription_status: 'completed', transcription_text: 'Texto transcrito',
+      }],
+      current_page: 1, last_page: 1, total: 1,
+    });
+    campo.selectTab('evidencia');
+    fixture.detectChanges();
+    const record = fixture.nativeElement.querySelector('.record') as HTMLElement;
+    expect(record.textContent).toContain('Nota original');
+    expect(record.querySelector('details')?.textContent).toContain('Texto transcrito');
   });
   it('permite recorrer las pantallas del productor y consultar sus datos registrados', () => {
     const c = fixture.componentInstance;

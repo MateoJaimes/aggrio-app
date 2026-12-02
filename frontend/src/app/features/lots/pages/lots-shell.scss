@@ -44,7 +44,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: .85rem;
+  border-radius: var(--aggrio-control-radius);
   font: inherit;
 }
 
@@ -54,7 +54,7 @@ button.primary {
   border: 0;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--aggrio-primary) 0%, var(--aggrio-primary-dark) 100%);
+  background: var(--aggrio-button-background);
   box-shadow: 0 10px 20px rgba(236, 28, 33, .2);
   text-decoration: none;
 }
@@ -72,7 +72,7 @@ button.primary {
   padding: 1rem 1.1rem;
   margin-bottom: 1rem;
   border: 1px solid transparent;
-  border-radius: .85rem;
+  border-radius: var(--aggrio-control-radius);
 }
 
 .alert.error { color: var(--aggrio-danger); border-color: var(--aggrio-danger-border); background: var(--aggrio-danger-background); }

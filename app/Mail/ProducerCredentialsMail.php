@@ -28,7 +28,7 @@ class ProducerCredentialsMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '¡Bienvenido a Aggrio! Tus credenciales de acceso',
+            subject: '¡Bienvenido a CAMPUS AGRO! Tus credenciales de acceso',
         );
     }
 
@@ -39,6 +39,7 @@ class ProducerCredentialsMail extends Mailable
     {
         return new Content(
             view: 'emails.producer-credentials',
+            text: 'emails.producer-credentials-text',
         );
     }
 

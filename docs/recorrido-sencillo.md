@@ -1,4 +1,4 @@
-# Recorrido sencillo de AGGRIO
+# Recorrido sencillo de CAMPUS AGRO · IA LAB
 
 ## Quién hace cada paso
 

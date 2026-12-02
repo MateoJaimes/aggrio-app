@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { inject } from '@angular/core';
 import { AuthService } from './core/auth/auth.service';
 import { adminGuard, authGuard } from './core/auth/auth.guard';
+import { environment } from '../environments/environment';
 
 export const routes: Routes = [
   {
@@ -64,6 +65,7 @@ export const routes: Routes = [
   },
   {
     path: 'iot',
+    canMatch: [() => environment.iotEnabled],
     loadChildren: () => import('./features/iot/iot.routes').then((m) => m.iotRoutes),
   },
   {

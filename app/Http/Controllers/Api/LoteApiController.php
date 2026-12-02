@@ -209,7 +209,7 @@ class LoteApiController extends Controller
         return $request->validate([
             'finca_id' => 'required|integer|exists:fincas,id',
             'nombre' => 'required|string|max:255',
-            'hectareas' => 'required|numeric|min:0.01',
+            'hectareas' => 'required|numeric|min:0.01|max:999999.99|decimal:0,2',
             'tipo_cultivo' => 'required|string|max:255',
             'variedad' => 'nullable|string|max:255',
             'fecha_siembra' => 'nullable|date|before_or_equal:today',

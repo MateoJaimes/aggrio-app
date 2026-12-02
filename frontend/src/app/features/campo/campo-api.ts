@@ -11,6 +11,7 @@ export interface Farm {
   latitud: number | null;
   longitud: number | null;
   hectareas_totales: number | null;
+  parametros?: { area_productiva?: number | string | null } | null;
   tipo_suelo: string | null;
   perfil_completo: boolean;
   hectareas_disponibles: number;

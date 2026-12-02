@@ -70,7 +70,7 @@ class PasswordResetController extends Controller
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
-                abort_unless($user->isActive(), 403, 'La cuenta está suspendida. Contacta al equipo de Aggrio.');
+                abort_unless($user->isActive(), 403, 'La cuenta está suspendida. Contacta al equipo de CAMPUS AGRO.');
                 $user->forceFill([
                     'password' => Hash::make($password),
                     'must_change_password' => false,

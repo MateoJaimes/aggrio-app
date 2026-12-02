@@ -9,6 +9,10 @@ export function fieldHelpText(
     .toLowerCase();
   const rules: [RegExp, string][] = [
     [
+      /lote de material vegetal/,
+      'Es el lote de semillas, plántulas, colinos, injertos o estacas usado en la siembra, con su proveedor y referencia de origen. Si el selector está vacío, usa Registrar material vegetal. Puedes registrar primero su variedad desde ese mismo formulario.',
+    ],
+    [
       /dosis utilizada|unidad de la dosis/,
       'Copia la dosis realmente utilizada y su unidad según la etiqueta y la recomendación técnica. No confundas la dosis con la cantidad total de producto. La app no recomienda dosis.',
     ],
@@ -333,8 +337,12 @@ export function fieldHelpText(
       'Número del documento de identidad de la persona, tal como aparece en el documento.',
     ],
     [
-      /departamento|municipio|ciudad|vereda|pais/,
-      'Selecciona o escribe la ubicación real de la finca o de la persona, según este formulario.',
+      /departamento|municipio|ciudad|pais/,
+      'Las fincas están en Colombia. Selecciona primero el departamento y después uno de sus municipios.',
+    ],
+    [
+      /vereda/,
+      'Selecciona o escribe la vereda donde se encuentra la finca.',
     ],
     [
       /unidad/,

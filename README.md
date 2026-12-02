@@ -1,4 +1,16 @@
-# Aggrio
+# CAMPUS AGRO
+
+**IA LAB**
+
+## Entrega V1
+
+La V1 incluye los paneles de Superadmin y productor, gestión de accesos y cuentas, fincas y lotes, cultivos y planes de siembra, labores, riegos, sanidad, cosechas, ventas, pagos, reportes y evidencia privada, con la identidad visual CAMPUS AGRO · IA LAB.
+
+La transcripción automática de audios queda fuera de esta entrega. Los archivos de audio pueden conservarse como evidencia; activar un proveedor de transcripción corresponde a una versión posterior. La integración con sensores IoT también pertenece a V2 y permanece desactivada por defecto.
+
+La publicación de este código en GitHub no configura el servidor de producción. El despliegue requiere HTTPS, variables de entorno propias, almacenamiento persistente, trabajadores de cola, scheduler y respaldos. Las credenciales reales se mantienen en `.env`, excluido de Git; el archivo `.env.example` se completa en cada entorno.
+
+Correo: [configuración del remitente SMTP, contraseña y cola de invitaciones](docs/configuracion-correo.md).
 
 Seguridad del superadmin: [Configuración, aplicaciones autenticadoras y navegadores recordados](docs/configuracion-y-dispositivos.md), disponible en `/configuracion`.
 
@@ -6,7 +18,7 @@ Gestión de producción integrada en `/produccion`: [parametrización, cultivos,
 
 Documentación vigente: [cuentas, sesiones y permisos](docs/cuentas-sesiones-y-permisos.md), [implementación de semanas 3 y 4](docs/implementation-weeks-3-4.md) y [diseño compartido](docs/design-system.md). La documentación formal de pruebas se actualizará en la fase posterior.
 
-Plataforma digital de trazabilidad e inteligencia agrícola (sector cacaotero). Centraliza el registro de fincas, lotes, actividades, evidencia multimedia georreferenciada y lecturas de sensores IoT.
+Plataforma digital de trazabilidad e inteligencia agrícola (sector cacaotero). La V1 centraliza fincas, lotes, actividades, evidencia multimedia georreferenciada y mediciones manuales de campo. La [integración con sensores IoT](docs/iot-v2.md) está prevista para la V2.
 
 Este repositorio contiene el **backend API** (Laravel, en la raíz del repo) y el **frontend** (Angular, en `frontend/`). Angular ofrece administración y el espacio propio del productor en `/campo`; Laravel no expone un panel administrativo web.
 
@@ -47,7 +59,7 @@ Al abrir `http://localhost:8000`, Laravel muestra la landing con acceso al login
 ```bash
 cd frontend
 npm install
-ng serve                # http://localhost:4200
+npm start               # http://localhost:4200; sincroniza la identidad visual
 ```
 
 Angular usa la regla `/api/**` de `proxy.conf.json` para reenviar las rutas de la API hacia `http://127.0.0.1:8000`. Si frontend y API se sirven desde orígenes distintos, configura los orígenes permitidos en el entorno del backend.
@@ -86,7 +98,8 @@ El espacio Angular del productor también dispone de carga multipart privada por
 | Lotes (lots) | `GET/POST /api/campo/fincas/{finca}/lotes` · `PUT /api/campo/fincas/{finca}/lotes/{id}` · `DELETE /api/campo/lotes/{id}` archiva |
 | Actividades (activities) | `GET/POST /api/campo/lotes/{lote}/actividades` |
 | Multimedia | `POST /api/minio/presigned-url` · `POST /api/multimedia/subir` · `POST /api/fincas/{id}/multimedia` |
-| IoT | `POST /api/iot/lecturas` (identidad técnica `X-Device-Key`; obligatoria en producción) · `GET/POST /api/campo/lotes/{lote}/lecturas` (historia propia y registro manual) |
+| Mediciones del lote (V1) | `GET/POST /api/campo/lotes/{lote}/lecturas` (consulta y registro manual) |
+| Sensores IoT (V2) | `POST /api/iot/lecturas` y administración de dispositivos. Desactivados por defecto. Ver el [alcance de la V2](docs/iot-v2.md). |
 
 Esta tabla resume el contrato web actual. `/api/campo/*` incluye todos los estados de finca, perfil, edición/archivo de lotes, monitoreo paginado, evidencia privada y dashboard propio. El alta pública usa `POST /api/access-requests`. La referencia de implementación y las tareas de cierre están en [Semanas 3 y 4](docs/implementation-weeks-3-4.md).
 
@@ -120,8 +133,8 @@ Angular contiene el panel administrativo y Mi campo, con navegación y permisos 
 ## Comandos útiles
 
 ```bash
-ng serve                    # levantar Angular en desarrollo
-ng build                    # build de producción, sale en frontend/dist/
+npm start                   # levantar Angular y sincronizar los logos
+npm run build               # build de producción con los logos, sale en frontend/dist/
 ng generate component features/estates/pages/estate-list   # scaffolding respetando la convención de naming
 ng test                     # tests unitarios (Vitest)
 php artisan serve            # levantar el backend

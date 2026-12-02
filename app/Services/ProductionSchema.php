@@ -10,7 +10,17 @@ class ProductionSchema
 
     public static function field(string $key, string $label, string $type = 'text', bool $required = false, array|string $options = [], ?string $show = null): array
     {
-        return compact('key', 'label', 'type', 'required', 'options', 'show');
+        $constraints = match ($type) {
+            'number' => ['min' => 0, 'max' => 999999999, 'step' => 0.0001],
+            'money' => ['min' => 0, 'max' => 999999999, 'step' => 0.01],
+            'integer' => ['min' => 0, 'max' => 999999999, 'step' => 1],
+            'temperature' => ['min' => -50, 'max' => 65, 'step' => 'any'],
+            'latitude' => ['min' => -90, 'max' => 90, 'step' => 'any'],
+            'longitude' => ['min' => -180, 'max' => 180, 'step' => 'any'],
+            default => [],
+        };
+
+        return compact('key', 'label', 'type', 'required', 'options', 'show', 'constraints');
     }
 
     public static function definitions(): array
@@ -90,8 +100,8 @@ class ProductionSchema
             'cultivos' => ['label' => 'Cultivos y plantaciones', 'fields' => [
                 $f('lote_id', 'Lote', 'relation', true, 'lotes'),
                 $f('tipo', 'Duración del cultivo', 'select', true, ['transitorio', 'permanente', 'semipermanente']),
-                $f('especie', 'Especie', 'catalog', true, 'especies'), $f('variedad', 'Variedad o material', 'catalog', false, 'variedades'),
                 $f('material_id', 'Lote de material vegetal', 'relation', false, 'material_vegetal'),
+                $f('especie', 'Especie', 'catalog', true, 'especies'), $f('variedad', 'Variedad o material', 'catalog', false, 'variedades'),
                 $f('proveedor', 'Proveedor', 'catalog', false, 'proveedores'), $f('origen', 'Origen del material'), $f('lote_semilla', 'Lote de semilla o vivero'),
                 $f('numero_plantas', 'Número de plantas o plántulas', 'integer'), $f('area', 'Área sembrada (ha)', 'number', true),
                 $f('densidad', 'Densidad (plantas/ha)', 'number'), $f('sistema', 'Sistema', 'select', true, ['monocultivo', 'asociado', 'agroforestal']),
@@ -221,8 +231,8 @@ class ProductionSchema
                 $f('textura', 'Textura de la muestra', 'select', false, self::soilTextures()),
             ]],
             'catalogos' => ['label' => 'Opciones de los desplegables', 'fields' => [
-                $f('catalogo', 'Catálogo', 'select', true, ['especies', 'variedades', 'proveedores', 'responsables', 'recursos', 'unidades', 'calidades', 'destinos', 'compradores', 'laboratorios', 'departamentos', 'municipios', 'veredas']),
-                $f('padre', 'Especie, departamento o municipio del que depende'),
+                $f('catalogo', 'Catálogo', 'select', true, ['especies', 'variedades', 'proveedores', 'responsables', 'recursos', 'unidades', 'calidades', 'destinos', 'compradores', 'laboratorios', 'veredas']),
+                $f('padre', 'Especie o municipio del que depende'),
             ]],
         ];
     }
@@ -323,7 +333,8 @@ class ProductionSchema
             'variedades' => ['Café' => ['Castillo', 'Caturra', 'Colombia'], 'Cacao' => ['CCN51', 'ICS95'], 'Aguacate' => ['Hass', 'Lorena']],
             'unidades' => ['kg', 't', 'g', 'litro', 'ml', 'unidad', 'hora', 'jornal', 'hectarea', 'viaje', 'kWh', 'm3'],
             'calidades' => ['Primera', 'Segunda', 'Industrial'],
-            'departamentos' => ['Amazonas', 'Antioquia', 'Arauca', 'Atlántico', 'Bogotá D.C.', 'Bolívar', 'Boyacá', 'Caldas', 'Caquetá', 'Casanare', 'Cauca', 'Cesar', 'Chocó', 'Córdoba', 'Cundinamarca', 'Guainía', 'Guaviare', 'Huila', 'La Guajira', 'Magdalena', 'Meta', 'Nariño', 'Norte de Santander', 'Putumayo', 'Quindío', 'Risaralda', 'San Andrés y Providencia', 'Santander', 'Sucre', 'Tolima', 'Valle del Cauca', 'Vaupés', 'Vichada'],
+            'departamentos' => ColombiaLocations::departments(),
+            'municipios' => ColombiaLocations::municipalitiesByDepartment(),
         ];
     }
 }

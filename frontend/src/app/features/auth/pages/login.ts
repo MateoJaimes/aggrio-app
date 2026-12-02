@@ -1,3 +1,5 @@
+import { FIELD_VALIDATION } from '../../../shared/field-validation';
+import { BrandLogo } from '../../../shared/brand-logo';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +14,7 @@ import { errorMessage } from '../error-message';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [...FIELD_VALIDATION, BrandLogo, CommonModule, FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrls: ['./auth-shell.scss', './login.scss'],
 })
@@ -30,14 +32,14 @@ export class Login {
   readonly error = signal('');
   readonly notice = signal(
     this.route.snapshot.queryParamMap.get('suspended')
-      ? 'Tu cuenta está suspendida. Contacta al equipo de Aggrio para revisar tu acceso.'
+      ? 'Tu cuenta está suspendida. Contacta al equipo de CAMPUS AGRO para revisar tu acceso.'
       : this.route.snapshot.queryParamMap.get('expired')
         ? 'Tu sesión expiró. Vuelve a iniciar sesión.'
         : '',
   );
 
   constructor() {
-    this.title.setTitle('Aggrio | Login');
+    this.title.setTitle('CAMPUS AGRO · IA LAB | Login');
   }
 
   togglePassword(): void {

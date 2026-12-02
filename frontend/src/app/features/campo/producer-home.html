@@ -1,0 +1,202 @@
+@if (!loading()) {
+  @if (!hasFarms()) {
+    <section class="next-step">
+      <span class="step-number">1</span>
+      <div>
+        <h2>Empecemos por tu finca</h2>
+        <p>
+          Solicita vincularla a tu cuenta. Después de la aprobación podrás registrar sus datos y el
+          trabajo.
+        </p>
+      </div>
+      <button type="button" (click)="farmRegistration.emit()">Registrar mi finca</button>
+    </section>
+  } @else if (farm(); as f) {
+    @if (f.estado !== 'aprobado') {
+      <section class="next-step">
+        <span class="step-number">1</span>
+        <div>
+          <h2>
+            {{
+              f.estado === 'rechazado' ? 'La finca necesita revisión' : 'Tu finca está en revisión'
+            }}
+          </h2>
+          <p>
+            El administrador revisa la vinculación de {{ f.nombre }}. Cuando la apruebe podrás
+            continuar aquí.
+          </p>
+        </div>
+        <button type="button" class="secondary" (click)="refresh.emit()">Consultar estado</button>
+      </section>
+    } @else if (!f.perfil_completo) {
+      <section class="next-step">
+        <span class="step-number">2</span>
+        <div>
+          <h2>Completa los datos de {{ f.nombre }}</h2>
+          <p>
+            Nombre, superficie y ubicación son lo primero. Los demás datos puedes completarlos
+            después.
+          </p>
+        </div>
+        <button type="button" (click)="farmPreparation.emit()">Preparar mi finca</button>
+      </section>
+    } @else if (!plotCount()) {
+      <section class="next-step">
+        <span class="step-number">3</span>
+        <div>
+          <h2>Añade tu primer lote</h2>
+          <p>
+            Identifica una parte de tu finca con un nombre y su superficie para empezar a registrar
+            el trabajo.
+          </p>
+        </div>
+        <button type="button" (click)="firstPlot.emit()">Crear mi primer lote</button>
+      </section>
+    } @else {
+      <section class="farm-context" aria-label="Tu finca seleccionada">
+        <div>
+          <small>Finca seleccionada</small>
+          <h2>{{ f.nombre }}</h2>
+          <p>
+            {{ plotCount() }} {{ plotCount() === 1 ? 'lote' : 'lotes' }}
+            <span aria-hidden="true">·</span> {{ f.hectareas_totales | number: '1.0-2' }} ha de
+            superficie total
+          </p>
+        </div>
+        <button type="button" class="context-button" (click)="viewFarm.emit()">
+          Ver mi finca
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path d="m7 4 6 6-6 6" />
+          </svg>
+        </button>
+      </section>
+    }
+  }
+}
+
+<section class="task-section" aria-labelledby="home-tasks-heading">
+  <h2 id="home-tasks-heading">¿Qué necesitas hacer?</h2>
+  <div class="task-groups">
+    @for (group of taskGroups; track group.title) {
+      <section class="task-group" [attr.aria-label]="group.title">
+        <header>
+          <h3>{{ group.title }}</h3>
+          <p>{{ group.description }}</p>
+        </header>
+        @for (task of group.tasks; track task.section) {
+          <button
+            type="button"
+            class="task-link"
+            [disabled]="disabled(task)"
+            (click)="record.emit({ section: task.section, create: task.create })"
+          >
+            <span class="task-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" width="23" height="23"><path [attr.d]="task.icon" /></svg
+            ></span>
+            <span class="task-copy"
+              ><strong>{{ task.label }}</strong
+              ><small>{{ task.description }}</small></span
+            >
+            <svg class="task-chevron" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="m7 4 6 6-6 6" />
+            </svg>
+          </button>
+        }
+      </section>
+    }
+  </div>
+</section>
+
+@if (summary()?.produccion; as p) {
+  <section class="money-summary" aria-labelledby="home-money-heading">
+    <header>
+      <h2 id="home-money-heading">Así van tus cuentas</h2>
+      <small>Todas tus fincas</small>
+    </header>
+    <div class="money-values" aria-label="Resumen de mis cuentas">
+      <article>
+        <span>Gastos de producción</span
+        ><strong>{{ p.costos_produccion | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
+      </article>
+      <article>
+        <span>Ventas registradas</span
+        ><strong>{{ p.ventas | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
+      </article>
+      <article>
+        <span>Resultado de ventas</span
+        ><strong [class.negative]="p.resultado < 0">{{
+          p.resultado | currency: 'COP' : 'symbol-narrow' : '1.0-0'
+        }}</strong>
+      </article>
+    </div>
+    <p class="money-note">
+      El resultado es ventas menos gastos de producción. Los equipos e infraestructura se consultan
+      por separado en Mis cuentas.
+    </p>
+  </section>
+}
+
+@if (summary(); as data) {
+  <details class="operation-summary">
+    <summary>
+      <span
+        ><strong>Resumen de mi operación</strong
+        ><small>Indicadores y gráficas de todas tus fincas</small></span
+      ><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d="m5 7.5 5 5 5-5" />
+      </svg>
+    </summary>
+    <div class="summary-strip" aria-label="Indicadores de mi operación">
+      <article>
+        <span>Fincas</span><strong>{{ data.kpis['fincas'] | number }}</strong>
+      </article>
+      <article>
+        <span>Lotes activos</span><strong>{{ data.kpis['lotes_activos'] | number }}</strong>
+      </article>
+      <article>
+        <span>Superficie cultivada</span
+        ><strong>{{ data.kpis['hectareas_cultivadas'] | number: '1.0-2' }} ha</strong>
+      </article>
+      <article>
+        <span>Actividades registradas</span><strong>{{ data.kpis['actividades'] | number }}</strong>
+      </article>
+      <article>
+        <span>Costo de actividades</span
+        ><strong>{{
+          data.kpis['inversion_total'] | currency: 'COP' : 'symbol-narrow' : '1.0-2'
+        }}</strong>
+      </article>
+      <article>
+        <span>{{ iotEnabled() ? 'Mediciones registradas' : 'Mediciones manuales' }}</span
+        ><strong>{{ data.kpis['registros_iot'] | number }}</strong>
+      </article>
+    </div>
+    <div class="operation-charts">
+      @for (chart of charts(); track chart.title) {
+        <article class="chart">
+          <h3>{{ chart.title }}</h3>
+          <ul class="operation-series">
+            @for (row of chart.rows; track row.label) {
+              <li>
+                <span>{{ row.label }}</span
+                ><strong>
+                  @if (chart.unit === 'COP') {
+                    {{ row.value | currency: 'COP' : 'symbol-narrow' : '1.0-2' }}
+                  } @else {
+                    {{ row.value | number: '1.0-2' }}{{ chart.unit === 'ha' ? ' ha' : '' }}
+                  }
+                </strong>
+                <div class="operation-bar" aria-hidden="true">
+                  <span [style.width.%]="(row.value / chartMaximum(chart)) * 100"></span>
+                </div>
+              </li>
+            } @empty {
+              <li class="empty">Sin registros para este indicador.</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </details>
+}
+<p class="help-line">¿Es tu primera vez? <a routerLink="/guia">Mira cómo empezar</a></p>

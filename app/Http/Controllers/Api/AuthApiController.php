@@ -66,7 +66,7 @@ class AuthApiController extends Controller
         }
 
         if (! $user->isActive()) {
-            return response()->json(['success' => false, 'code' => 'account_suspended', 'message' => 'Tu cuenta está suspendida. Contacta al equipo de Aggrio para revisar tu acceso.'], 403);
+            return response()->json(['success' => false, 'code' => 'account_suspended', 'message' => 'Tu cuenta está suspendida. Contacta al equipo de CAMPUS AGRO para revisar tu acceso.'], 403);
         }
 
         // 2. Los productores necesitan una solicitud de acceso aprobada.

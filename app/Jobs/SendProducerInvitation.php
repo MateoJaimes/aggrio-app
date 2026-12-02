@@ -24,6 +24,8 @@ class SendProducerInvitation implements ShouldQueue
 
     public function __construct(public int $requestId, public string $version)
     {
+        $this->onConnection(config('mail.invitation_queue_connection')
+            ?: (app()->environment('local') ? 'deferred' : config('queue.default')));
         $this->onQueue('invitations');
     }
 
@@ -34,7 +36,7 @@ class SendProducerInvitation implements ShouldQueue
 
     public function handle(): void
     {
-        $consoleInvitation = DB::transaction(function () {
+        DB::transaction(function () {
             $r = AccessRequest::lockForUpdate()->find($this->requestId);
             if (! $r || $r->status !== 'approved' || $r->invitation_version !== $this->version || in_array($r->invitation_status, ['sent', 'preview', 'completed'])) {
                 return;
@@ -47,10 +49,11 @@ class SendProducerInvitation implements ShouldQueue
             }
             $mail = new ProducerInvitationMail($user->name, rtrim(config('app.frontend_url'), '/').'/auth/login',
                 $user->email, $user->must_change_password ? $r->invitation_secret : null,
-                $user->temporary_password_expires_at?->toIso8601String());
+                $user->temporary_password_expires_at?->toIso8601String(), $r->landname);
             $localPreview = app()->environment('local') && in_array(config('mail.default'), ['log', 'array']);
             // A log transport must never be presented as delivery or leak a credential to logs.
             if ($localPreview) {
+                $mail->with(['preview' => true]);
                 if (! Storage::disk('local')->put('mail-previews/invitation-'.$r->id.'.html', $mail->render())) {
                     throw new \RuntimeException('No se pudo guardar el correo de prueba.');
                 }
@@ -63,20 +66,7 @@ class SendProducerInvitation implements ShouldQueue
             $r->forceFill(['invitation_status' => $localPreview ? 'preview' : 'sent', 'invitation_sent_at' => now(),
                 'invitation_attempted_at' => now(), 'invitation_attempts' => $r->invitation_attempts + 1,
                 'invitation_secret' => null])->save();
-
-            return $localPreview && config('invitations.console_enabled') ? $mail : null;
         });
-
-        if ($consoleInvitation && app()->runningInConsole()) {
-            $clean = fn (?string $value) => preg_replace('/[\x00-\x1F\x7F]/u', '', $value ?? '');
-            echo PHP_EOL.'[AGGRIO · ACCESO DE PRUEBA LOCAL]'.PHP_EOL;
-            echo 'Correo: '.$clean($consoleInvitation->email).PHP_EOL;
-            echo $consoleInvitation->temporaryPassword
-                ? 'Contraseña temporal: '.$clean($consoleInvitation->temporaryPassword).PHP_EOL.'Vence: '.$clean($consoleInvitation->expiresAt).PHP_EOL
-                : 'Cuenta existente: utiliza su contraseña personal. No se ha cambiado.'.PHP_EOL;
-            echo 'Panel: '.$clean($consoleInvitation->url).PHP_EOL;
-            echo 'La contraseña temporal debe cambiarse en el primer acceso. No se envió correo real.'.PHP_EOL.PHP_EOL;
-        }
     }
 
     public function failed(?\Throwable $exception): void

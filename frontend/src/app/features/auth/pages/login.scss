@@ -1,15 +1,12 @@
 .login-shell {
   min-height: 100dvh;
   background:
-    linear-gradient(90deg, rgba(10, 22, 39, .7), rgba(10, 22, 39, .28)),
+    linear-gradient(90deg, rgba(10, 22, 39, 0.7), rgba(10, 22, 39, 0.28)),
     var(--aggrio-cover-image) center 52% / cover no-repeat #172b3e;
 }
 .login-shell .auth-card {
   background: var(--aggrio-surface);
-  box-shadow: 0 24px 70px rgba(3, 10, 22, .3);
-}
-.login-shell .brand-mark {
-  background: linear-gradient(135deg, #f16a6d, var(--aggrio-primary));
+  box-shadow: 0 24px 70px rgba(3, 10, 22, 0.3);
 }
 .home-link {
   margin: 0.8rem 0 0;
@@ -23,7 +20,7 @@
   padding: 0.6rem 1rem;
   border: 1px solid var(--aggrio-border);
   border-radius: var(--aggrio-control-radius);
-  color: var(--aggrio-primary);
+  color: var(--aggrio-link);
   background: var(--aggrio-primary-soft);
   font-size: 0.84rem;
   font-weight: 700;

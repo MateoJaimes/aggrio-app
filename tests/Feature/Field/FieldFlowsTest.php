@@ -61,8 +61,46 @@ class FieldFlowsTest extends TestCase
         $this->postJson('/api/campo/fincas/'.$f->id.'/lotes', ['nombre' => 'Exceso', 'hectareas' => 0.01, 'tipo_cultivo' => 'Cacao'])->assertUnprocessable();
     }
 
+    public function test_plot_area_is_limited_by_productive_area_on_create_and_edit(): void
+    {
+        $this->farm->forceFill(['parametros' => ['area_productiva' => 6]])->save();
+        $url = '/api/campo/fincas/'.$this->farm->id.'/lotes';
+        $body = ['nombre' => 'Nuevo lote', 'hectareas' => 6.01];
+        $this->getJson('/api/campo/fincas')->assertOk()->assertJsonPath('data.0.parametros.area_productiva', 6);
+        $this->postJson($url, $body)->assertUnprocessable()->assertJsonValidationErrors('hectareas');
+        $this->assertDatabaseCount('lotes', 1);
+        $this->putJson($url.'/'.$this->plot->id, $body)->assertUnprocessable()->assertJsonValidationErrors('hectareas');
+        $this->assertEquals(2, $this->plot->fresh()->hectareas);
+        $this->putJson($url.'/'.$this->plot->id, array_replace($body, ['hectareas' => 6]))->assertOk();
+        $this->putJson($url.'/'.$this->plot->id, array_replace($body, ['hectareas' => 5.99]))->assertOk();
+        $this->assertEquals(5.99, $this->plot->fresh()->hectareas);
+    }
+
+    public function test_reserved_areas_keep_four_decimal_precision_when_creating_plots(): void
+    {
+        $farm = Finca::create(['user_id' => $this->producer->id, 'nombre' => 'Reserva precisa', 'estado' => 'aprobado', 'latitud' => 8, 'longitud' => -73, 'hectareas_totales' => 3]);
+        $farm->forceFill(['parametros' => ['area_conservacion' => 0.2001]])->save();
+        $url = '/api/campo/fincas/'.$farm->id.'/lotes';
+        $this->postJson($url, ['nombre' => 'Exceso pequeño', 'hectareas' => 2.80])->assertUnprocessable()->assertJsonValidationErrors('hectareas');
+        $this->postJson($url, ['nombre' => 'Dentro del límite', 'hectareas' => 2.79])->assertCreated();
+    }
+
+    public function test_admin_cannot_bypass_productive_area_and_zero_is_a_real_limit(): void
+    {
+        $this->farm->forceFill(['parametros' => ['area_productiva' => 3]])->save();
+        Sanctum::actingAs(User::factory()->create(['role' => UserRole::Superadmin]), ['api:access']);
+        $body = ['finca_id' => $this->farm->id, 'nombre' => 'Lote', 'hectareas' => 3.01, 'tipo_cultivo' => 'Cacao', 'estado' => 'disponible'];
+        $this->postJson('/api/admin/lotes', $body)->assertUnprocessable()->assertJsonValidationErrors('hectareas');
+        $this->putJson('/api/admin/lotes/'.$this->plot->id, $body)->assertUnprocessable()->assertJsonValidationErrors('hectareas');
+        $this->postJson('/api/admin/lotes', array_replace($body, ['hectareas' => 3]))->assertCreated();
+        $this->farm->forceFill(['parametros' => ['area_productiva' => 0]])->save();
+        $this->postJson('/api/admin/lotes', array_replace($body, ['hectareas' => 0.01]))->assertUnprocessable()->assertJsonValidationErrors('hectareas');
+    }
+
     public function test_device_event_retries_do_not_duplicate_telemetry_or_change_original_value(): void
     {
+        config(['iot.enabled' => true]);
+
         $device = new DispositivoIot(['nombre' => 'Prueba', 'lote_id' => $this->plot->id]);
         $key = $device->asignarNuevaKey();
         $device->save();
@@ -71,6 +109,37 @@ class FieldFlowsTest extends TestCase
         $this->postJson('/api/iot/lecturas', $data, ['X-Device-Key' => $key])->assertCreated()->assertJsonPath('data.id', $first->json('data.id'));
         $this->postJson('/api/iot/lecturas', array_replace($data, ['valor' => 23]), ['X-Device-Key' => $key])->assertConflict();
         $this->assertDatabaseCount('lecturas_iot', 1);
+    }
+
+    public function test_v1_blocks_iot_but_keeps_manual_lot_measurements(): void
+    {
+        $reading = [
+            'tipo_medicion' => 'temperatura',
+            'valor' => 22.5,
+            'unidad' => '°C',
+            'fecha_medicion' => now()->subMinute()->toIso8601String(),
+        ];
+        $device = new DispositivoIot(['nombre' => 'Sensor V2', 'lote_id' => $this->plot->id]);
+        $key = $device->asignarNuevaKey();
+        $device->save();
+        $this->plot->lecturasIot()->create($reading + ['origen' => 'dispositivo', 'dispositivo_id' => $device->id]);
+
+        $this->postJson('/api/iot/lecturas', $reading, ['X-Device-Key' => $key])->assertNotFound();
+        $this->getJson('/api/lotes/'.$this->plot->id.'/lecturas')->assertNotFound();
+
+        $path = '/api/campo/lotes/'.$this->plot->id.'/lecturas';
+        $this->postJson($path, $reading + ['motivo' => 'Medición en campo'])
+            ->assertCreated()->assertJsonPath('data.origen', 'manual');
+        $this->getJson($path)->assertOk()->assertJsonCount(1, 'data.data')
+            ->assertJsonPath('data.data.0.origen', 'manual');
+        $this->assertDatabaseCount('lecturas_iot', 2);
+
+        Sanctum::actingAs(User::factory()->create(['role' => UserRole::Superadmin]), ['api:access']);
+        $this->getJson('/api/admin/lecturas-iot')->assertNotFound();
+        $this->getJson('/api/admin/dispositivos-iot')->assertNotFound();
+        $this->getJson('/api/admin/dashboard')->assertOk()
+            ->assertJsonPath('data.estado_sensores.criterio_disponible', false)
+            ->assertJsonPath('data.estado_sensores.ultima_lectura_por_dispositivo', []);
     }
 
     public function test_transcription_does_not_overwrite_original_notes_and_is_idempotent(): void

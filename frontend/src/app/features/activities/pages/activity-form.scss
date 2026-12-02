@@ -4,7 +4,7 @@ textarea {
   box-sizing: border-box;
   padding: .85rem .9rem;
   border: 1px solid var(--aggrio-border);
-  border-radius: .75rem;
+  border-radius: var(--aggrio-control-radius);
   color: var(--aggrio-ink);
   font: inherit;
   resize: vertical;
@@ -13,6 +13,6 @@ textarea {
 
 textarea:focus {
   outline: 0;
-  border-color: #f16a6d;
-  box-shadow: 0 0 0 4px rgba(241, 106, 109, .18);
+  border-color: var(--aggrio-focus);
+  box-shadow: 0 0 0 4px var(--aggrio-focus-ring);
 }

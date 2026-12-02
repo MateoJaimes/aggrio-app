@@ -1,0 +1,227 @@
+:host {
+  display: block;
+  margin: 1.4rem 0 1.8rem;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+.context-selection {
+  border-block: 1px solid var(--aggrio-border);
+  margin-bottom: 1.4rem;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.context-title {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.context-title small {
+  font-size: 0.75rem;
+  color: var(--aggrio-muted);
+}
+.context-title strong {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.context-action {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--aggrio-ink);
+}
+.context-action svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.when-open {
+  display: none;
+}
+[open] .when-open {
+  display: inline;
+}
+[open] .when-closed {
+  display: none;
+}
+[open] svg {
+  transform: rotate(180deg);
+}
+.archive-indicator {
+  color: var(--aggrio-muted);
+  font-weight: 400;
+}
+.context-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.25rem 0 1.1rem;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-control-radius);
+  color: var(--aggrio-ink);
+  background: var(--aggrio-control-background);
+}
+.archive-toggle {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  font-weight: 500;
+}
+.archive-toggle input {
+  width: 1rem;
+  height: 1rem;
+}
+.navigation {
+  border: 1px solid var(--aggrio-border);
+  border-radius: var(--aggrio-card-radius);
+  background: var(--aggrio-surface);
+  overflow: hidden;
+}
+.group-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--aggrio-border);
+}
+.group-navigation.single-level {
+  border-bottom: 0;
+}
+button {
+  cursor: pointer;
+  text-align: left;
+  color: var(--aggrio-ink);
+}
+.group-navigation button {
+  position: relative;
+  padding: 1rem 1.2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--aggrio-surface-muted);
+}
+.group-navigation button + button {
+  border-left: 1px solid var(--aggrio-border);
+}
+.group-navigation button.selected {
+  background: var(--aggrio-surface);
+}
+.group-navigation button.selected::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  bottom: -1px;
+  left: 1.2rem;
+  right: 1.2rem;
+  background: var(--aggrio-action);
+  border-radius: 3px;
+}
+strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+button small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--aggrio-muted);
+}
+.section-navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+  padding: 0.9rem;
+}
+.section-navigation button {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--aggrio-control-radius);
+  background: transparent;
+}
+.section-navigation button.current {
+  background: var(--aggrio-primary-soft);
+  border-color: var(--aggrio-border);
+}
+.section-navigation button.current strong {
+  color: var(--aggrio-link);
+}
+.section-navigation button:hover,
+.group-navigation button:hover {
+  background: var(--aggrio-control-background);
+}
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--aggrio-focus);
+  outline-offset: -3px;
+}
+@media (max-width: 600px) {
+  :host {
+    margin-block: 1rem 1.4rem;
+  }
+  summary {
+    align-items: flex-start;
+  }
+  .context-action {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 9rem;
+    font-size: 0.75rem;
+  }
+  .archive-indicator {
+    width: 100%;
+    text-align: right;
+  }
+  .context-fields,
+  .section-navigation {
+    grid-template-columns: 1fr;
+  }
+  .group-navigation button {
+    padding: 0.85rem 0.65rem;
+  }
+  .group-navigation strong {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .group-navigation small {
+    display: none;
+  }
+  .group-navigation button.selected::after {
+    left: 0.65rem;
+    right: 0.65rem;
+  }
+  .section-navigation {
+    gap: 0.35rem;
+    padding: 0.6rem;
+  }
+}

@@ -1,3 +1,4 @@
+import { FIELD_VALIDATION, setServerFieldErrors } from '../../../shared/field-validation';
 import { AdminSidebar } from '../../admin-sidebar';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, OnDestroy, signal } from '@angular/core';
@@ -13,7 +14,7 @@ import { MultimediaAdminService } from '../services/multimedia-admin.service';
 @Component({
   selector: 'app-multimedia-gallery',
   standalone: true,
-  imports: [AdminSidebar, CommonModule, DatePipe, ReactiveFormsModule],
+  imports: [...FIELD_VALIDATION, AdminSidebar, CommonModule, DatePipe, ReactiveFormsModule],
   templateUrl: './multimedia-gallery.html',
   styleUrls: ['../../lots/pages/lots-shell.scss', '../../lots/pages/lot-list.scss', './multimedia-gallery.scss'],
 })
@@ -169,6 +170,7 @@ export class MultimediaGallery implements OnInit, OnDestroy {
         this.isSaving.set(false);
       },
       error: (error) => {
+        setServerFieldErrors(this.metadataForm, error);
         this.error.set(this.getErrorMessage(error, 'No se pudieron actualizar los datos del archivo.'));
         this.isSaving.set(false);
       },

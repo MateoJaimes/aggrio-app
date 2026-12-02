@@ -41,7 +41,7 @@ class SuperadminSeeder extends Seeder
         }
 
         User::create([
-            'name' => env('SUPERADMIN_NAME', 'Superadmin Aggrio'),
+            'name' => env('SUPERADMIN_NAME', 'Superadmin CAMPUS AGRO'),
             'email' => $email,
             'password' => Hash::make($password),
             'role' => UserRole::Superadmin,
